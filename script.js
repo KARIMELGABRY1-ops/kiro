@@ -101,6 +101,40 @@
     });
   }
 
+
+  /* poster price calculator */
+  (function () {
+    var qty = document.getElementById("qty");
+    if (!qty) return;
+    var rateEl = document.getElementById("calcRate");
+    var totalEl = document.getElementById("calcTotal");
+    var go = document.getElementById("calcGo");
+    function rate(n) { return n <= 5 ? 150 : (n <= 20 ? 100 : 75); }
+    function render() {
+      var n = Math.max(1, Math.min(200, parseInt(qty.value, 10) || 1));
+      qty.value = n;
+      var r = rate(n);
+      rateEl.textContent = "سعر البوستر: " + r + " جنيه";
+      totalEl.textContent = (n * r).toLocaleString("en-US");
+    }
+    qty.addEventListener("input", render);
+    qty.addEventListener("change", render);
+    document.querySelectorAll(".qty-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        qty.value = (parseInt(qty.value, 10) || 1) + parseInt(b.getAttribute("data-step"), 10);
+        render();
+      });
+    });
+    if (go) go.addEventListener("click", function () {
+      var n = parseInt(qty.value, 10) || 1;
+      var note = document.querySelector('#quoteForm textarea[name="note"]');
+      if (note) note.value = "عايز " + n + " بوستر — الإجمالي " + (n * rate(n)).toLocaleString("en-US") + " جنيه حسب الحاسبة.";
+      var order = document.getElementById("order");
+      if (order) order.scrollIntoView({ behavior: "smooth" });
+    });
+    render();
+  })();
+
   /* year */
   var copy = document.querySelector(".foot-bottom span");
   if (copy) copy.textContent = copy.textContent.replace("2026", new Date().getFullYear());
