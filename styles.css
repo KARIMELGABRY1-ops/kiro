@@ -493,3 +493,35 @@ main>.sec:first-child,main>.quote:first-child{padding-top:clamp(126px,14vw,168px
   .pc,.pc-more{flex:0 0 clamp(62px,17vw,84px)}
   .calc-out{border:0;padding:0;border-top:1px solid var(--line);padding-top:22px}
 }
+
+/* ---------- people strips (teachers + centres) ---------- */
+.people-top{padding-top:clamp(96px,11vw,122px)}
+.strip{position:relative;overflow:hidden;padding:10px 0 12px}
+.strip-label{max-width:var(--max);margin:14px auto 2px;padding:0 clamp(18px,4vw,52px);font-size:12px;letter-spacing:.16em;color:rgba(255,180,0,.75);font-weight:700}
+.strip-centres{border-bottom:0}
+.strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:clamp(30px,7vw,90px);z-index:2;pointer-events:none}
+.strip::before{inset-inline-start:0;background:linear-gradient(to right,var(--ink),transparent)}
+.strip::after{inset-inline-end:0;background:linear-gradient(to left,var(--ink),transparent)}
+.strip-track{display:flex;gap:14px;width:max-content;padding-inline:14px;animation:stripMove 42s linear infinite}
+.strip-centres .strip-track{animation-duration:52s;animation-direction:reverse}
+html[dir="rtl"] .strip-track{animation-name:stripMoveRTL}
+@keyframes stripMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes stripMoveRTL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.strip:hover .strip-track{animation-play-state:paused}
+.pcard{display:flex;align-items:center;gap:13px;flex:0 0 auto;width:auto;min-width:clamp(196px,20vw,232px);
+  padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(150deg,rgba(255,180,0,.06),rgba(255,255,255,.02));
+  transition:border-color .25s,transform .25s var(--ease)}
+html[dir="rtl"] .pcard{padding:8px 8px 8px 14px}
+.pcard:hover{border-color:rgba(255,180,0,.45);transform:translateY(-2px)}
+.pcard-img{width:66px;height:66px;border-radius:13px;overflow:hidden;flex:0 0 auto;background:var(--red)}
+.pcard-img img{width:100%;height:100%;object-fit:cover}
+.pcard-body{display:flex;flex-direction:column;line-height:1.4;min-width:0}
+.pcard-body b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard-body small{color:var(--muted);font-size:12px}
+.pcard.is-empty{opacity:.6;border-style:dashed;justify-content:center;color:var(--muted);font-size:14px}
+.strip-note{max-width:var(--max);margin:14px auto 0;padding:0 clamp(18px,4vw,52px);
+  color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center}
+.people-top + .hero{padding-top:clamp(34px,5vw,60px)}
+@media (prefers-reduced-motion: reduce){.strip-track{animation:none}}
+@media(max-width:760px){.people-top{padding-top:104px}.pcard{width:190px}.strip-track{gap:10px}}
