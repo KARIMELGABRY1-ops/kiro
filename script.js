@@ -127,12 +127,29 @@
     });
     if (go) go.addEventListener("click", function () {
       var n = parseInt(qty.value, 10) || 1;
-      var note = document.querySelector('#quoteForm textarea[name="note"]');
-      if (note) note.value = "عايز " + n + " بوستر — الإجمالي " + (n * rate(n)).toLocaleString("en-US") + " جنيه حسب الحاسبة.";
-      var order = document.getElementById("order");
-      if (order) order.scrollIntoView({ behavior: "smooth" });
+      window.location.href = "order.html?qty=" + n;
     });
     render();
+  })();
+
+  /* order page: carry the calculator hand-off and the chosen package */
+  (function () {
+    if (!form) return;
+    var params = new URLSearchParams(window.location.search);
+    var qtyParam = parseInt(params.get("qty"), 10);
+    if (qtyParam > 0 && qtyParam <= 200) {
+      var r = qtyParam <= 5 ? 150 : (qtyParam <= 20 ? 100 : 75);
+      var noteEl = form.querySelector('textarea[name="note"]');
+      if (noteEl && !noteEl.value) {
+        noteEl.value = "عايز " + qtyParam + " بوستر — الإجمالي " + (qtyParam * r).toLocaleString("en-US") + " جنيه حسب الحاسبة.";
+      }
+    }
+    var planParam = params.get("plan");
+    if (planParam && planSelect) {
+      for (var i = 0; i < planSelect.options.length; i++) {
+        if (planSelect.options[i].value.indexOf(planParam) === 0) { planSelect.value = planSelect.options[i].value; break; }
+      }
+    }
   })();
 
   /* year */
