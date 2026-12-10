@@ -1,0 +1,107 @@
+(function () {
+  "use strict";
+  var PHONE = "201055663606";
+
+  /* header state */
+  var head = document.querySelector(".site-head");
+  function onScroll() {
+    if (window.scrollY > 24) head.classList.add("scrolled");
+    else head.classList.remove("scrolled");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* mobile nav */
+  var burger = document.getElementById("burger");
+  var nav = document.getElementById("nav");
+  if (burger && nav) {
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        nav.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  /* reveal on scroll */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* floating preview on service rows */
+  var peek = document.getElementById("peek");
+  var rows = document.querySelectorAll(".index-row");
+  if (peek && window.matchMedia("(hover:hover) and (min-width:1081px)").matches) {
+    var img = peek.querySelector("img");
+    rows.forEach(function (row) {
+      row.addEventListener("mouseenter", function () {
+        var src = row.getAttribute("data-img");
+        if (src) img.src = src;
+        peek.classList.add("on");
+      });
+      row.addEventListener("mouseleave", function () { peek.classList.remove("on"); });
+      row.addEventListener("mousemove", function (e) {
+        peek.style.left = e.clientX + "px";
+        peek.style.top = e.clientY + "px";
+      });
+    });
+  }
+
+  /* plan buttons preselect the package */
+  var form = document.getElementById("quoteForm");
+  var planSelect = form ? form.querySelector('select[name="plan"]') : null;
+  document.querySelectorAll("[data-plan]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (planSelect) planSelect.value = btn.getAttribute("data-plan");
+    });
+  });
+
+  /* quote form -> whatsapp */
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var get = function (n) {
+        var el = form.querySelector('[name="' + n + '"]');
+        return el ? el.value.trim() : "";
+      };
+      var name = get("name");
+      if (!name) {
+        var nameInput = form.querySelector('[name="name"]');
+        nameInput.focus();
+        nameInput.style.borderColor = "#b0121c";
+        return;
+      }
+      var lines = [
+        "السلام عليكم، عايز عرض سعر لباقة إدارة صفحة.",
+        "الاسم: " + name,
+        "المادة: " + (get("subject") || "—"),
+        "الصفحة: " + (get("page") || "—"),
+        "الباقة: " + (get("plan") || "مش متأكد لسه")
+      ];
+      var note = get("note");
+      if (note) lines.push("ملاحظات: " + note);
+      window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+    });
+  }
+
+  /* year */
+  var copy = document.querySelector(".foot-bottom span");
+  if (copy) copy.textContent = copy.textContent.replace("2026", new Date().getFullYear());
+})();
