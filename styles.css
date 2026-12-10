@@ -439,3 +439,54 @@ main>.sec:first-child,main>.quote:first-child{padding-top:clamp(126px,14vw,168px
 .page-cta{padding:clamp(16px,2.4vw,28px) clamp(18px,4vw,52px) clamp(70px,9vw,110px)}
 .page-cta-in{max-width:var(--max);margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:26px 28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,rgba(133,0,0,.3),rgba(255,180,0,.06))}
 .page-cta p{font-family:"Amiri",serif;font-size:clamp(22px,2.6vw,30px);margin-inline-end:auto}
+
+/* ---------- calculator: poster cards ---------- */
+.calc-box{grid-template-columns:1.05fr .95fr;align-items:start;border-radius:22px;gap:clamp(18px,3vw,34px)}
+.calc-stage{
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,24px);
+  background:
+    radial-gradient(120% 100% at 50% 0%,rgba(133,0,0,.28),transparent 68%),
+    rgba(255,255,255,.02);
+  min-height:clamp(220px,26vw,320px);
+}
+.calc-grid{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:clamp(7px,1vw,11px);max-width:100%}
+.pc{
+  position:relative;flex:0 0 clamp(80px,8.4vw,116px);aspect-ratio:3/4;border-radius:9px;overflow:hidden;
+  border:1px solid rgba(255,180,0,.34);background:#1b0309;
+  box-shadow:0 10px 20px rgba(0,0,0,.5);
+  animation:pcIn .42s var(--ease) both;
+}
+.pc:nth-child(3n){animation-name:pcInB}
+.pc img{width:100%;height:100%;object-fit:cover}
+.pc i{
+  position:absolute;inset-block-start:5px;inset-inline-start:5px;font-style:normal;
+  font-size:10px;font-weight:700;line-height:1.7;color:#2a0308;background:var(--gold);
+  border-radius:999px;padding:0 6px;
+}
+@keyframes pcIn{from{opacity:0;transform:translateY(16px) scale(.84) rotate(-5deg)}to{opacity:1;transform:none}}
+@keyframes pcInB{from{opacity:0;transform:translateY(16px) scale(.84) rotate(5deg)}to{opacity:1;transform:none}}
+.pc-more{
+  display:grid;place-items:center;flex:0 0 clamp(80px,8.4vw,116px);aspect-ratio:3/4;border-radius:9px;
+  border:1px dashed rgba(255,180,0,.55);background:rgba(255,180,0,.08);
+  color:var(--gold);font-weight:900;font-size:clamp(13px,1.5vw,18px);
+  animation:pcIn .42s var(--ease) both;
+}
+.calc-panel{display:flex;flex-direction:column}
+.calc-label{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.qty-val{
+  min-width:88px;text-align:center;font-size:40px;font-weight:900;color:var(--gold);
+  line-height:1;font-variant-numeric:tabular-nums;
+}
+.qty-btn{width:48px;height:48px;border-radius:50%;font-size:24px;background:rgba(255,255,255,.03);
+  transition:border-color .2s,color .2s,transform .2s var(--ease)}
+.qty-btn:hover{transform:translateY(-1px)}
+.qty-btn:active{transform:scale(.94)}
+.tiers-mini li{transition:color .2s,border-color .2s}
+.tiers-mini li.on{color:var(--cream);border-bottom-color:rgba(255,180,0,.5)}
+.tiers-mini li.on b{color:var(--gold)}
+.calc-out{border:0;padding:0;margin-top:22px}
+@media(max-width:860px){
+  .calc-stage{min-height:clamp(200px,52vw,300px)}
+  .calc-out{border:0;padding:0;border-top:1px solid var(--line);padding-top:22px}
+}

@@ -102,20 +102,61 @@
   }
 
 
-  /* poster price calculator */
+  /* poster price calculator — one card per poster */
   (function () {
     var qty = document.getElementById("qty");
     if (!qty) return;
+    var grid = document.getElementById("calcGrid");
+    var qtyVal = document.getElementById("qtyVal");
     var rateEl = document.getElementById("calcRate");
     var totalEl = document.getElementById("calcTotal");
+    var tiers = document.getElementById("calcTiers");
     var go = document.getElementById("calcGo");
+    var ART = ["p1", "p2", "p3", "p4", "p5", "p6"];
+    var MAX_DRAWN = 9;
     function rate(n) { return n <= 5 ? 150 : (n <= 20 ? 100 : 75); }
+    function makeCard(n, i) {
+      var el = document.createElement("div");
+      el.className = "pc";
+      var img = document.createElement("img");
+      img.src = "assets/img/" + ART[i % ART.length] + ".webp";
+      img.alt = "";
+      img.width = 300; img.height = 400;
+      var tag = document.createElement("i");
+      tag.textContent = n;
+      el.appendChild(img);
+      el.appendChild(tag);
+      return el;
+    }
+    function draw(n) {
+      if (!grid) return;
+      var shown = Math.min(n, MAX_DRAWN);
+      var more = grid.querySelector(".pc-more");
+      if (more) more.parentNode.removeChild(more);
+      var cards = grid.querySelectorAll(".pc");
+      for (var i = cards.length; i < shown; i++) grid.appendChild(makeCard(i + 1, i));
+      for (var j = cards.length - 1; j >= shown; j--) grid.removeChild(cards[j]);
+      if (n > MAX_DRAWN) {
+        var badge = document.createElement("div");
+        badge.className = "pc-more";
+        badge.textContent = "+" + (n - MAX_DRAWN);
+        grid.appendChild(badge);
+      }
+    }
     function render() {
       var n = Math.max(1, Math.min(200, parseInt(qty.value, 10) || 1));
       qty.value = n;
       var r = rate(n);
+      if (qtyVal) qtyVal.textContent = n;
       rateEl.textContent = "سعر البوستر: " + r + " جنيه";
       totalEl.textContent = (n * r).toLocaleString("en-US");
+      if (tiers) {
+        var t = n <= 5 ? 1 : (n <= 20 ? 2 : 3);
+        tiers.querySelectorAll("li").forEach(function (li) {
+          li.classList.toggle("on", parseInt(li.getAttribute("data-tier"), 10) === t);
+        });
+      }
+      draw(n);
     }
     qty.addEventListener("input", render);
     qty.addEventListener("change", render);

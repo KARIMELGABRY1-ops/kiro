@@ -44,27 +44,31 @@
   <div class="sec-head">
     <span class="num">05</span>
     <h2>احسب سعر البوسترات</h2>
-    <p>حدد عدد البوسترات وشوف الإجمالي على طول. السعر بيتغير حسب الشريحة.</p>
+    <p>كل بوستر بتضيفه بيظهر قدامك. زوّد وشوف الإجمالي بيتغير على طول.</p>
   </div>
   <div class="calc-box">
-    <div class="calc-controls">
-      <label for="qty">عدد البوسترات</label>
-      <div class="qty-row">
-        <button type="button" class="qty-btn" data-step="-1" aria-label="أقل">−</button>
-        <input id="qty" type="number" min="1" max="200" step="1" value="4" inputmode="numeric">
-        <button type="button" class="qty-btn" data-step="1" aria-label="أكتر">+</button>
-      </div>
-      <ul class="tiers-mini">
-        <li><span>1 – 5 بوسترات</span><b>150 جنيه للبوستر</b></li>
-        <li><span>6 – 20 بوستر</span><b>100 جنيه للبوستر</b></li>
-        <li><span>أكتر من 20</span><b>75 جنيه للبوستر</b></li>
-      </ul>
+    <div class="calc-stage">
+      <div class="calc-grid" id="calcGrid" aria-hidden="true"></div>
     </div>
-    <div class="calc-out">
-      <p class="calc-rate" id="calcRate">سعر البوستر: 150 جنيه</p>
-      <p class="calc-total"><span>الإجمالي</span><b id="calcTotal">600</b><span class="c">جنيه</span></p>
-      <button type="button" class="btn btn-gold" id="calcGo">كمّل الطلب</button>
-      <p class="calc-note">الباقات الأكبر أو المخصصة بتتفق على واتساب — ابعتلنا التفاصيل وإحنا نرد عليك.</p>
+    <div class="calc-panel">
+      <span class="calc-label">عدد البوسترات</span>
+      <div class="qty-row">
+        <button type="button" class="qty-btn" data-step="-1" aria-label="بوستر أقل">−</button>
+        <span class="qty-val" id="qtyVal">4</span>
+        <button type="button" class="qty-btn" data-step="1" aria-label="بوستر أكتر">+</button>
+        <input id="qty" type="hidden" value="4">
+      </div>
+      <ul class="tiers-mini" id="calcTiers">
+        <li data-tier="1"><span>1 – 5 بوسترات</span><b>150 جنيه للبوستر</b></li>
+        <li data-tier="2"><span>6 – 20 بوستر</span><b>100 جنيه للبوستر</b></li>
+        <li data-tier="3"><span>أكتر من 20</span><b>75 جنيه للبوستر</b></li>
+      </ul>
+      <div class="calc-out">
+        <p class="calc-rate" id="calcRate">سعر البوستر: 150 جنيه</p>
+        <p class="calc-total"><span>الإجمالي</span><b id="calcTotal">600</b><span class="c">جنيه</span></p>
+        <button type="button" class="btn btn-gold" id="calcGo">كمّل الطلب</button>
+        <p class="calc-note">الباقات الأكبر أو المخصصة بتتفق على واتساب — ابعتلنا التفاصيل وإحنا نرد عليك.</p>
+      </div>
     </div>
   </div>
 </section><section class="page-cta"><div class="page-cta-in">
