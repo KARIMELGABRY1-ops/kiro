@@ -139,7 +139,7 @@
       if (n > MAX_DRAWN) {
         var badge = document.createElement("div");
         badge.className = "pc-more";
-        badge.textContent = "+" + (n - MAX_DRAWN);
+        badge.innerHTML = '<span dir="ltr">+' + (n - MAX_DRAWN) + "</span>";
         grid.appendChild(badge);
       }
     }

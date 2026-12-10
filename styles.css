@@ -487,6 +487,9 @@ main>.sec:first-child,main>.quote:first-child{padding-top:clamp(126px,14vw,168px
 .tiers-mini li.on b{color:var(--gold)}
 .calc-out{border:0;padding:0;margin-top:22px}
 @media(max-width:860px){
-  .calc-stage{min-height:clamp(200px,52vw,300px)}
+  .calc-box{grid-template-columns:1fr}
+  .calc-stage{min-height:clamp(180px,46vw,280px);order:0}
+  .calc-panel{order:1}
+  .pc,.pc-more{flex:0 0 clamp(62px,17vw,84px)}
   .calc-out{border:0;padding:0;border-top:1px solid var(--line);padding-top:22px}
 }
