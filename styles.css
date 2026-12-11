@@ -379,10 +379,10 @@ h1 .l3{font-size:clamp(34px,4.4vw,62px);color:var(--cream);opacity:.92;margin-to
 /* ---------- offer band ---------- */
 .offer-band{position:fixed;top:0;right:0;left:0;height:40px;z-index:55;overflow:hidden;
   background:linear-gradient(90deg,#850000,#b0121c 55%,#850000);display:flex;align-items:center}
-.band-track{display:flex;align-items:center;gap:22px;white-space:nowrap;width:max-content;animation:bandslide 26s linear infinite}
+.band-track{display:flex;align-items:center;gap:22px;white-space:nowrap;width:max-content;animation:bandslide 70s linear infinite}
 .band-track span{font-size:14px;font-weight:800;color:#fff5e6;letter-spacing:.01em}
 .band-track i{font-style:normal;color:var(--gold);font-size:12px}
-@keyframes bandslide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes bandslide{from{transform:translateX(12.5%)}to{transform:translateX(0)}}
 .site-head{top:40px}
 .hero{padding-top:172px}
 @media(max-width:760px){.offer-band{height:36px}.site-head{top:36px}.band-track span{font-size:13px}.hero{padding-top:150px}}
