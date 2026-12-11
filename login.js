@@ -5,6 +5,30 @@ var SUPABASE_URL = "https://slxcpdfglnfehivzjfex.supabase.co";
 var SUPABASE_KEY = "sb_publishable_AedAmgyK6CtcrXn-STPVew_oBGLf_cQ";
 var sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true } });
 
+/* "remember me": a session cookie marks a login that should end with the browser */
+function hasSessionCookie() {
+  try {
+    return document.cookie.split("; ").some(function (c) { return c.indexOf("kiro_s=") === 0; });
+  } catch (e) { return false; }
+}
+function setSessionCookie(on) {
+  try {
+    document.cookie = on ? "kiro_s=1;path=/;SameSite=Lax" : "kiro_s=;path=/;SameSite=Lax;Max-Age=0";
+  } catch (e) {}
+}
+function applyRemember(remember) {
+  try {
+    if (remember) {
+      localStorage.removeItem("kiro_ephemeral");
+      setSessionCookie(false);
+    } else {
+      setSessionCookie(true);
+      if (hasSessionCookie()) localStorage.setItem("kiro_ephemeral", "1");
+      else localStorage.removeItem("kiro_ephemeral");
+    }
+  } catch (e) {}
+}
+
 function $(id) { return document.getElementById(id); }
 var LANG = "ar";
 var MSG = {
@@ -111,7 +135,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       return;
     }
     try { sessionStorage.setItem("kiro_login_at", String(Date.now())); } catch (e) {}
-    if (!$("loginRemember").checked) { try { sessionStorage.setItem("kiro_no_remember", "1"); } catch (e) {} }
+    applyRemember(!$("loginRemember") || $("loginRemember").checked);
     say(t("ok"));
     setTimeout(function () { window.location.href = "account.html"; }, 700);
   });
@@ -119,6 +143,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   var g = $("loginGoogle");
   if (g) g.addEventListener("click", async function () {
     g.disabled = true;
+    applyRemember(!$("loginRemember") || $("loginRemember").checked);
     var back = window.location.origin + window.location.pathname.replace(/login\.html$/, "account.html");
     var r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back, queryParams: { prompt: "select_account" } } });
     if (r.error) { g.disabled = false; say(t("googlebad"), true); }
@@ -131,9 +156,4 @@ document.addEventListener("DOMContentLoaded", async function () {
     var r = await sb.auth.resetPasswordForEmail(id, { redirectTo: window.location.origin + window.location.pathname });
     say(r.error ? t("forgotbad") : t("forgotok"), !!r.error);
   });
-
-  // no "remember me" -> drop the session when this tab closes
-  try {
-    if (!sessionStorage.getItem("kiro_no_remember")) return;
-  } catch (e) {}
 });

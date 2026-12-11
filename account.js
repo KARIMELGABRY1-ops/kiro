@@ -319,10 +319,28 @@ async function loadAdmin() {
   };
 }
 
+function hasSessionCookie() {
+  try {
+    return document.cookie.split("; ").some(function (c) { return c.indexOf("kiro_s=") === 0; });
+  } catch (e) { return false; }
+}
+function clearRemember() {
+  try { localStorage.removeItem("kiro_ephemeral"); } catch (e) {}
+  try { document.cookie = "kiro_s=;path=/;SameSite=Lax;Max-Age=0"; } catch (e) {}
+}
+
 async function refresh() {
   var sess = (await sb.auth.getSession()).data.session;
   show($("accLoading"), false);
   if (!sess) {
+    window.location.replace("login.html");
+    return;
+  }
+  var eph = false;
+  try { eph = localStorage.getItem("kiro_ephemeral") === "1"; } catch (e) {}
+  if (eph && !hasSessionCookie()) {
+    await sb.auth.signOut();
+    clearRemember();
     window.location.replace("login.html");
     return;
   }
@@ -404,7 +422,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   var out = $("accOut");
-  if (out) out.addEventListener("click", async function () { await sb.auth.signOut(); location.reload(); });
+  if (out) out.addEventListener("click", async function () { await sb.auth.signOut(); clearRemember(); location.reload(); });
 
   refresh();
 });
