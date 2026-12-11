@@ -327,7 +327,7 @@ async function refresh() {
     return;
   }
   var user = sess.user;
-  var res = await sb.from("teacher_dashboard").select("*").limit(1);
+  var res = await sb.from("teacher_dashboard").select("*").eq("user_id", user.id).limit(1);
   if (res.error) { msg($("accMsg"), "مش قادرين نقرا حسابك دلوقتي: " + res.error.message, true); show($("accSignin"), true); return; }
   if (res.data && res.data.length) {
     var subs = await sb.from("subscriptions").select("price_paid_egp,status,created_at,packages(name_ar)").order("created_at", { ascending: false });
@@ -370,10 +370,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var ins = await sb.from("teachers").insert(payload).select("id").limit(1);
     if (ins.error) { fm.className = "acc-msg bad"; fm.textContent = "مش قادرين نحفظ: " + ins.error.message; return; }
     if (typedRef) {
-      var ref = await sb.from("teachers").select("id").eq("referral_code", typedRef).limit(1);
-      if (!ref.error && ref.data && ref.data.length && ref.data[0].id !== ins.data[0].id) {
+      var refId = (await sb.rpc("referrer_id", { p_code: typedRef })).data;
+      if (refId && refId !== ins.data[0].id) {
         await sb.from("referrals").insert({
-          referrer_teacher_id: ref.data[0].id,
+          referrer_teacher_id: refId,
           referred_teacher_id: ins.data[0].id,
           referral_code: typedRef,
           status: "pending",

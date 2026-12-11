@@ -49,12 +49,14 @@ async function ensureTeacher(user, extra) {
   var me = ins.data[0];
   var refCode = (extra.referral_code || "").trim().toUpperCase();
   if (refCode) {
-    var ref = await sb.from("teachers").select("id").eq("referral_code", refCode).limit(1);
-    if (!ref.error && ref.data && ref.data.length && ref.data[0].id !== me.id) {
+    var refId = (await sb.rpc("referrer_id", { p_code: refCode })).data;
+    if (refId && refId !== me.id) {
       await sb.from("referrals").insert({
-        referrer_teacher_id: ref.data[0].id,
+        referrer_teacher_id: refId,
         referred_teacher_id: me.id,
-        referral_code: refCode
+        referral_code: refCode,
+        status: "pending",
+        source: "signup_link"
       });
     }
   }
