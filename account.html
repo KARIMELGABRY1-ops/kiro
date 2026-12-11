@@ -49,16 +49,17 @@
   <div class="sec-head">
     <span class="num">★</span>
     <h2>حساب المدرس</h2>
-    <p>ادخل بحساب جوجل تشوف باقتك ونقاطك وكود الترشيح بتاعك.</p>
+    <p>ادخل تشوف باقتك ونقاطك وكود الترشيح بتاعك.</p>
   </div>
 
   <div class="acc-box" id="accBox">
     <div class="acc-loading" id="accLoading">بنجهّز حسابك…</div>
 
     <div class="acc-signin" id="accSignin" hidden>
-      <h3>ادخل بحساب جوجل</h3>
-      <p>بنستخدم جوجل بس عشان نعرف مين انت. مش بنشوف باسورد ولا بنبعت رسايل من حسابك.</p>
+      <h3>ادخل بحسابك</h3>
+      <p>تقدر تدخل بحساب جوجل أو بالإيميل والباسورد اللي عملت بيهم الحساب. مش بنشوف باسورد ولا بنبعت رسايل من حسابك.</p>
       <button class="btn btn-gold" id="accGoogle" type="button">الدخول بحساب جوجل</button>
+      <a class="btn btn-ghost" href="signup.html">حساب جديد</a>
       <p class="acc-fine">بالدخول انت موافق على <a href="privacy.html">سياسة الخصوصية</a>.</p>
     </div>
 
@@ -88,33 +89,101 @@
         <div class="acc-stat"><small>مكافآت</small><b id="accRewards">0</b></div>
         <div class="acc-stat"><small>باقات نشطة</small><b id="accSubs">0</b></div>
       </div>
+
       <div class="acc-ref">
         <small>كود الترشيح بتاعك</small>
         <div class="acc-ref-row"><b id="accCode" dir="ltr">—</b><button class="btn btn-line" id="accCopy" type="button">انسخ الكود</button></div>
         <div class="acc-ref-row"><b id="accLink" dir="ltr" style="font-size:13.5px;letter-spacing:0;word-break:break-all">—</b><button class="btn btn-gold" id="accCopyLink" type="button">انسخ اللينك</button></div>
-        <p>ابعت اللينك أو الكود لأي مدرس. أول ما يعمل حساب بيهم، الترشيح بيتسجل باسمك، والنقطة بتتحسبلك بعد ما يدفع.</p>
+        <p>ابعت اللينك لمدرس لسه بيعمل حساب، أو ابعت الكود لمدرس عنده حساب خليه يفعّله من صفحته. الترشيح بيتسجل باسمك على طول، والنقطة بتتحسبلك بعد ما الدفع يتأكد.</p>
+        <div class="acc-act">
+          <small>عندك كود من مدرس تاني؟ اكتبه وفعّله</small>
+          <div class="acc-ref-row">
+            <input id="accActCode" placeholder="K-XXXXXX" dir="ltr" autocomplete="off">
+            <button class="btn btn-gold" id="accActBtn" type="button">فعّل الكود</button>
+          </div>
+          <p class="acc-msg" id="accActMsg" hidden></p>
+        </div>
       </div>
+
+      <div class="acc-list">
+        <h4>الترشيحات اللي جاية منك</h4>
+        <ul id="accRefList"><li class="acc-empty">مفيش ترشيحات لسه.</li></ul>
+      </div>
+
+      <div class="acc-list">
+        <h4>عروضك</h4>
+        <ul id="accOfferList"><li class="acc-empty">مفيش عروض لسه.</li></ul>
+      </div>
+
       <div class="acc-list">
         <h4>باقاتك</h4>
         <ul id="accSubList"><li class="acc-empty">مفيش باقات لسه.</li></ul>
       </div>
+
       <div class="acc-list">
         <h4>مكافآتك</h4>
         <ul id="accRewardList"><li class="acc-empty">مفيش مكافآت لسه.</li></ul>
       </div>
+
       <div class="acc-admin" id="accAdmin" hidden>
         <h3>لوحة الإدارة</h3>
-        <p>أكّد الترشيح بعد ما الدفع يتأكد. اختار الباقة واكتب المبلغ اللي اتدفع، والنقطة بتتحسب للمدرس اللي رشّح لوحده.</p>
+
+        <h4 class="acc-admin-h">ترشيحات مستنية التأكيد</h4>
+        <p class="acc-admin-p">أكّد الترشيح بعد ما الدفع يتأكد. اختار الباقة واكتب المبلغ اللي اتدفع، والنقطة بتتحسب للمدرس اللي رشّح لوحده.</p>
         <ul id="accPending"><li class="acc-empty">مفيش ترشيحات مستنية.</li></ul>
+
+        <h4 class="acc-admin-h">منح خدمة مقابل ١٠ نقاط</h4>
+        <div class="acc-grid">
+          <select id="accAwardTeacher"></select>
+          <select id="accAwardService"></select>
+          <input id="accAwardNote" placeholder="ملاحظة (اختياري)">
+          <button class="mini" id="accAwardSave" type="button">امنح الخدمة</button>
+        </div>
+        <p class="acc-msg" id="accAwardMsg" hidden></p>
+
+        <h4 class="acc-admin-h">كوبونات</h4>
+        <div class="acc-grid">
+          <input id="accCpnCode" placeholder="الكود" dir="ltr" autocomplete="off">
+          <input id="accCpnPercent" inputmode="numeric" placeholder="٪ الخصم">
+          <input id="accCpnNote" placeholder="ملاحظة (اختياري)">
+          <button class="mini" id="accCpnSave" type="button">أنشئ كوبون</button>
+        </div>
+        <ul id="accCpnList"><li class="acc-empty">مفيش كوبونات لسه.</li></ul>
+        <div class="acc-cpn-msg" id="accCpnMsgBox" hidden>
+          <small>الرسالة الجاهزة للكوبون</small>
+          <textarea id="accCpnMsg" rows="3" readonly dir="rtl"></textarea>
+          <button class="mini" id="accCpnCopy" type="button">انسخ الرسالة</button>
+        </div>
+
+        <h4 class="acc-admin-h">عرض لمدرس</h4>
+        <div class="acc-grid">
+          <select id="accOffTeacher"></select>
+          <input id="accOffTitle" placeholder="اسم العرض">
+          <input id="accOffPercent" inputmode="numeric" placeholder="٪ (اختياري)">
+          <input id="accOffAmount" inputmode="numeric" placeholder="مبلغ بالجنيه (اختياري)">
+          <input id="accOffNote" placeholder="ملاحظة (اختياري)">
+          <button class="mini" id="accOffSave" type="button">احفظ العرض</button>
+        </div>
+        <ul id="accOffList"><li class="acc-empty">مفيش عروض لسه.</li></ul>
+
         <h4 class="acc-admin-h">خصم لمدرس</h4>
-        <div class="acc-disc">
+        <div class="acc-grid">
           <select id="accDiscTeacher"></select>
           <input id="accDiscPercent" inputmode="numeric" placeholder="٪ الخصم">
           <input id="accDiscNote" placeholder="ملاحظة (اختياري)">
           <button class="mini" id="accDiscSave" type="button">احفظ الخصم</button>
         </div>
         <p class="acc-msg" id="accDiscMsg" hidden></p>
+
+        <h4 class="acc-admin-h">كل المدرسين</h4>
+        <div class="acc-dir-wrap">
+          <table class="acc-dir" id="accDir">
+            <thead><tr><th>الاسم</th><th>الموبايل</th><th>المادة</th><th>الإيميل</th><th>الباقة</th><th>النقاط</th><th>الحالة</th><th>الصفحة</th></tr></thead>
+            <tbody><tr><td colspan="8">—</td></tr></tbody>
+          </table>
+        </div>
       </div>
+
       <button class="btn btn-ghost" id="accOut" type="button">خروج</button>
     </div>
 
