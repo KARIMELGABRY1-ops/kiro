@@ -60,7 +60,11 @@ function setLang(lang) {
   try { localStorage.setItem("kiro_lang", lang); } catch (e) {}
 }
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
+  try {
+    var s0 = await sb.auth.getSession();
+    if (s0 && s0.data && s0.data.session) { window.location.replace("account.html"); return; }
+  } catch (e) {}
   try {
     var saved = localStorage.getItem("kiro_lang");
     if (saved === "en") setLang("en");
