@@ -915,3 +915,16 @@ html[dir="rtl"] .reel-who{padding:8px 8px 8px 14px}
   .login-card{max-width:none}
   .login-wrap{padding-top:clamp(88px,22vw,104px)}
 }
+
+/* login art panel: light beige with burgundy depth, dark text stays readable */
+.login-art{
+  background:linear-gradient(158deg,#f9f2e7 0%,#f2e4d2 46%,#e9d2ba 78%,#dcbfa4 100%);
+  border-color:rgba(43,3,12,.14);
+  box-shadow:0 30px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.65)
+}
+.login-art-glow{background:radial-gradient(60% 60% at 50% 100%,rgba(133,0,0,.28),transparent 72%)}
+.login-art-mark{color:rgba(133,0,0,.12)}
+.login-art-logo{width:clamp(84px,9vw,116px)}
+.login-art-line{color:#2b030c}
+.login-art-list li{color:#4a0b14}
+.login-ico svg,.login-eye svg{display:block}
