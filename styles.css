@@ -523,5 +523,32 @@ html[dir="rtl"] .pcard{padding:8px 8px 8px 14px}
 .strip-note{max-width:var(--max);margin:14px auto 0;padding:0 clamp(18px,4vw,52px);
   color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center}
 .people-top + .hero{padding-top:clamp(34px,5vw,60px)}
+
+/* ---------- reels showcase ---------- */
+.reel-show{max-width:var(--max);margin:clamp(34px,4.4vw,58px) auto 0;display:grid;
+  grid-template-columns:1fr auto;gap:clamp(24px,4vw,58px);align-items:center}
+.reel-copy{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.reel-tag{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold);
+  border:1px solid rgba(255,180,0,.4);border-radius:999px;padding:5px 12px}
+.reel-copy h3{font-family:"Amiri",serif;font-size:clamp(24px,2.6vw,34px);font-weight:700}
+.reel-copy p{color:var(--muted);font-size:15.5px;line-height:1.8;max-width:44ch}
+.reel-who{display:flex;align-items:center;gap:11px;margin-top:4px;padding:8px 14px 8px 8px;
+  border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);
+  transition:border-color .25s}
+html[dir="rtl"] .reel-who{padding:8px 8px 8px 14px}
+.reel-who:hover{border-color:rgba(255,180,0,.45)}
+.reel-who img{width:46px;height:46px;border-radius:11px;object-fit:cover;background:var(--red)}
+.reel-who span{display:flex;flex-direction:column;line-height:1.4}
+.reel-who b{font-size:14.5px}
+.reel-who small{color:var(--muted);font-size:12px}
+.reel-phone{margin:0;width:clamp(216px,25vw,296px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;
+  border:1px solid var(--line);background:#000;box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.reel-video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+@media(max-width:760px){
+  .reel-show{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px}
+  .reel-copy{align-items:center}
+  .reel-phone{width:min(74vw,268px)}
+}
+
 @media (prefers-reduced-motion: reduce){.strip-track{animation:none}}
 @media(max-width:760px){.people-top{padding-top:104px}.pcard{width:190px}.strip-track{gap:10px}}
