@@ -40,7 +40,7 @@
     <a href="notes.html">ملازم</a>
     <a href="work.html">أعمالنا</a>
     <a href="faq.html">أسئلة</a>
-  <a href="account.html">حسابي</a></nav>
+  <a href="signup.html">حساب جديد</a><a href="account.html">حسابي</a></nav>
   <a class="btn btn-line" href="order.html">اطلب دلوقتي</a>
   <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
 </header>
@@ -69,6 +69,7 @@
       <label>رقم الموبايل<input name="phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
       <label>المادة<input name="subject" placeholder="مثال: رياضيات"></label>
       <label>لينك صفحتك على فيسبوك<input name="page_url" inputmode="url" placeholder="https://facebook.com/..."></label>
+      <label>كود ترشيح (لو حد قالك عليه)<input name="referral_code" placeholder="K-XXXXXX" dir="ltr"></label>
       <button class="btn btn-gold" type="submit">احفظ بياناتي</button>
       <p class="acc-msg" id="accFormMsg" hidden></p>
     </form>
@@ -89,8 +90,9 @@
       </div>
       <div class="acc-ref">
         <small>كود الترشيح بتاعك</small>
-        <div class="acc-ref-row"><b id="accCode" dir="ltr">—</b><button class="btn btn-line" id="accCopy" type="button">انسخ</button></div>
-        <p>ابعت الكود لأي مدرس. لما يحجز بيه، النقاط بتتحسب على حسابك.</p>
+        <div class="acc-ref-row"><b id="accCode" dir="ltr">—</b><button class="btn btn-line" id="accCopy" type="button">انسخ الكود</button></div>
+        <div class="acc-ref-row"><b id="accLink" dir="ltr" style="font-size:13.5px;letter-spacing:0;word-break:break-all">—</b><button class="btn btn-gold" id="accCopyLink" type="button">انسخ اللينك</button></div>
+        <p>ابعت اللينك أو الكود لأي مدرس. أول ما يعمل حساب بيهم، الترشيح بيتسجل باسمك، والنقطة بتتحسبلك بعد ما يدفع.</p>
       </div>
       <div class="acc-list">
         <h4>باقاتك</h4>
@@ -99,6 +101,19 @@
       <div class="acc-list">
         <h4>مكافآتك</h4>
         <ul id="accRewardList"><li class="acc-empty">مفيش مكافآت لسه.</li></ul>
+      </div>
+      <div class="acc-admin" id="accAdmin" hidden>
+        <h3>لوحة الإدارة</h3>
+        <p>أكّد الترشيح بعد ما الدفع يتأكد. اختار الباقة واكتب المبلغ اللي اتدفع، والنقطة بتتحسب للمدرس اللي رشّح لوحده.</p>
+        <ul id="accPending"><li class="acc-empty">مفيش ترشيحات مستنية.</li></ul>
+        <h4 class="acc-admin-h">خصم لمدرس</h4>
+        <div class="acc-disc">
+          <select id="accDiscTeacher"></select>
+          <input id="accDiscPercent" inputmode="numeric" placeholder="٪ الخصم">
+          <input id="accDiscNote" placeholder="ملاحظة (اختياري)">
+          <button class="mini" id="accDiscSave" type="button">احفظ الخصم</button>
+        </div>
+        <p class="acc-msg" id="accDiscMsg" hidden></p>
       </div>
       <button class="btn btn-ghost" id="accOut" type="button">خروج</button>
     </div>

@@ -65,6 +65,68 @@ async function loadDashboard(row, user, subs, rws, refs) {
   });
 }
 
+
+async function loadAdmin() {
+  var adm = await sb.from("admins").select("user_id").limit(1);
+  if (adm.error || !adm.data || !adm.data.length) return;
+  var box = $("accAdmin");
+  if (!box) return;
+  box.hidden = false;
+  var [pend, names, pkgs] = await Promise.all([
+    sb.rpc("admin_pending_referrals"),
+    sb.rpc("admin_referral_names"),
+    sb.from("packages").select("id,name_ar,price_egp").eq("is_active", true).order("sort_order")
+  ]);
+  var rows = (pend && pend.data) || [];
+  var nm = {};
+  ((names && names.data) || []).forEach(function (n) { nm[n.id] = n; });
+  var options = ((pkgs && pkgs.data) || []).map(function (p) {
+    return '<option value="' + p.id + '" data-price="' + p.price_egp + '">' + p.name_ar + " — " + p.price_egp + " جنيه</option>";
+  }).join("");
+  var tch = await sb.rpc("admin_teachers");
+  var selT = $("accDiscTeacher");
+  if (selT && tch && tch.data) {
+    selT.innerHTML = tch.data.map(function (t) {
+      return '<option value="' + t.id + '">' + t.name + " — " + (t.code || "") + "</option>";
+    }).join("");
+  }
+  if ($("accDiscSave")) $("accDiscSave").onclick = async function () {
+    var m = $("accDiscMsg");
+    var pct = parseInt($("accDiscPercent").value, 10);
+    if (!selT.value || !pct) { m.hidden = false; m.className = "acc-msg bad"; m.textContent = "اختار مدرس واكتب نسبة الخصم."; return; }
+    var r = await sb.rpc("admin_set_discount", { p_teacher: selT.value, p_percent: pct, p_note: $("accDiscNote").value.trim() });
+    m.hidden = false;
+    m.className = "acc-msg" + (r.error ? " bad" : "");
+    m.textContent = r.error ? ("مش اتحفظ: " + r.error.message) : "الخصم اتحفظ.";
+    if (!r.error) { $("accDiscPercent").value = ""; $("accDiscNote").value = ""; }
+  };
+  var ul = $("accPending");
+  ul.innerHTML = "";
+  if (!rows.length) { ul.innerHTML = '<li class="acc-empty">مفيش ترشيحات مستنية.</li>'; return; }
+  rows.forEach(function (r) {
+    var n = nm[r.id] || {};
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="who"></span><select class="pkg">' + options + "</select>" +
+                   '<input class="amt" inputmode="numeric" placeholder="المبلغ"><button class="mini">أكّد</button>';
+    li.querySelector(".who").textContent = (n.referrer || "—") + " ← " + (n.referred || r.referral_code || "—");
+    var sel = li.querySelector(".pkg"), amt = li.querySelector(".amt"), btn = li.querySelector(".mini");
+    sel.addEventListener("change", function () {
+      var opt = sel.options[sel.selectedIndex];
+      if (!amt.value) amt.value = opt.getAttribute("data-price") || "";
+    });
+    btn.addEventListener("click", async function () {
+      var pkg = sel.value, amount = parseInt(amt.value, 10);
+      if (!pkg || !amount) { btn.textContent = "ناقص"; return; }
+      btn.disabled = true; btn.textContent = "…";
+      var rpc = await sb.rpc("admin_confirm_referral", { p_ref: r.id, p_package: pkg, p_amount: amount });
+      if (rpc.error) { btn.textContent = "خطأ"; btn.disabled = false; return; }
+      btn.textContent = "اتأكد";
+      setTimeout(function () { refresh(); }, 900);
+    });
+    ul.appendChild(li);
+  });
+}
+
 async function refresh() {
   var sess = (await sb.auth.getSession()).data.session;
   show($("accLoading"), false);
@@ -76,6 +138,7 @@ async function refresh() {
   var res = await sb.from("teacher_dashboard").select("*").limit(1);
   if (res.error) { msg("مش قادرين نقرا حسابك دلوقتي: " + res.error.message, true); show($("accSignin"), true); return; }
   if (res.data && res.data.length) {
+    loadAdmin();
     var bundle = await Promise.all([
       sb.from("subscriptions").select("price_paid_egp,status,created_at,packages(name_ar)").order("created_at", { ascending: false }),
       sb.from("rewards").select("reward_type,status,points_spent,created_at").order("created_at", { ascending: false }),
@@ -117,8 +180,19 @@ document.addEventListener("DOMContentLoaded", function () {
       page_url: form.page_url.value.trim() || null,
       referral_code: code()
     };
+    var typedRef = (form.referral_code && form.referral_code.value || "").trim().toUpperCase();
     var ins = await sb.from("teachers").insert(payload).select("id").limit(1);
     if (ins.error) { fm.className = "acc-msg bad"; fm.textContent = "مش قادرين نحفظ: " + ins.error.message; return; }
+    if (typedRef) {
+      var ref = await sb.from("teachers").select("id").eq("referral_code", typedRef).limit(1);
+      if (!ref.error && ref.data && ref.data.length && ref.data[0].id !== ins.data[0].id) {
+        await sb.from("referrals").insert({
+          referrer_teacher_id: ref.data[0].id,
+          referred_teacher_id: ins.data[0].id,
+          referral_code: typedRef
+        });
+      }
+    }
     fm.textContent = "اتحفظ. بنجهّز لوحتك…";
     await refresh();
   });
