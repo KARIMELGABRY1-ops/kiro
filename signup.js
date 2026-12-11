@@ -34,6 +34,7 @@ async function ensureTeacher(user, extra) {
   var refCode = (extra.referral_code || "").trim().toUpperCase();
   if (refCode) {
     var refId = (await sb.rpc("referrer_id", { p_code: refCode })).data;
+    try { localStorage.removeItem("kiro_ref"); } catch (e) {}
     if (refId && refId !== me.id) {
       await sb.from("referrals").insert({
         referrer_teacher_id: refId,
@@ -50,6 +51,7 @@ async function ensureTeacher(user, extra) {
 async function applyRefFromUrl() {
   var ref = (new URLSearchParams(window.location.search).get("ref") || "").trim().toUpperCase();
   if (!ref) return;
+  try { localStorage.setItem("kiro_ref", ref); } catch (e) {}
   var f = $("suForm");
   var field = f.querySelector('[name="referral_code"]');
   if (field) field.value = ref;

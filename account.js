@@ -104,7 +104,7 @@ async function loadDashboard(row, user, subs) {
       msg(m, errs[d.error] || "مش قادرين نفعّل الكود.", true);
       return;
     }
-    msg(m, "اتفعّل. الترشيح اتسجل باسم " + (d.referrer || "المدرس") + " ومستني تأكيد الدفع.");
+    msg(m, "اتفعّل. اتسجل باسم " + (d.referrer || "المدرس") + " والنقطة اتحسبت على طول.");
     $("accActCode").value = "";
     refresh();
   };
@@ -345,7 +345,16 @@ async function refresh() {
   }
   show($("accForm"), true); show($("accSignin"), false); show($("accDash"), false);
   var f = $("accForm");
-  f.full_name.value = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || "";
+  var md = user.user_metadata || {};
+  if (!f.full_name.value) f.full_name.value = md.full_name || md.name || "";
+  if (md.phone && !f.phone.value) f.phone.value = md.phone;
+  if (md.subject && !f.subject.value) f.subject.value = md.subject;
+  if (md.page_url && !f.page_url.value) f.page_url.value = md.page_url;
+  if (f.referral_code && !f.referral_code.value) {
+    var stashed = "";
+    try { stashed = localStorage.getItem("kiro_ref") || ""; } catch (e) {}
+    f.referral_code.value = String(md.referral_code || stashed || "").trim().toUpperCase();
+  }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -389,6 +398,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
       }
     }
+    try { localStorage.removeItem("kiro_ref"); } catch (e) {}
     fm.textContent = "اتحفظ. بنجهّز لوحتك…";
     await refresh();
   });
