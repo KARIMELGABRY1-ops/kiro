@@ -928,3 +928,8 @@ html[dir="rtl"] .reel-who{padding:8px 8px 8px 14px}
 .login-art-line{color:#2b030c}
 .login-art-list li{color:#4a0b14}
 .login-ico svg,.login-eye svg{display:block}
+
+/* login art: centre the block vertically */
+.login-art{align-items:center}
+.login-art-logo{margin-bottom:14px}
+.login-art-line{margin:0 0 16px}
