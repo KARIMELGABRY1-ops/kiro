@@ -323,7 +323,7 @@ async function refresh() {
   var sess = (await sb.auth.getSession()).data.session;
   show($("accLoading"), false);
   if (!sess) {
-    show($("accSignin"), true); show($("accForm"), false); show($("accDash"), false);
+    window.location.replace("login.html");
     return;
   }
   var user = sess.user;
