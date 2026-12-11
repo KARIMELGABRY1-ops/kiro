@@ -823,3 +823,12 @@ html[dir="rtl"] .reel-who{padding:8px 8px 8px 14px}
   .acc-admin #accPending li{grid-template-columns:1fr 1fr;gap:8px}
   .acc-ref-row{flex-wrap:wrap}
 }
+
+/* admin controls: even heights, no clipped selects */
+.acc-grid{align-items:center}
+.acc-grid input,.acc-grid select{height:46px;border-radius:12px;padding:0 12px;line-height:1.2}
+.acc-grid select{width:100%;text-overflow:ellipsis}
+.acc-grid .mini{height:46px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:12px}
+.acc-admin #accPending select,.acc-admin #accPending input{height:42px}
+.acc-admin #accPending .mini{height:42px;padding:0 16px;border-radius:10px}
+@media(max-width:520px){.acc-grid{grid-template-columns:1fr}}
