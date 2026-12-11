@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حساب المدرس — KIRO Creative Agency</title>
+<meta name="description" content="ادخل بحساب جوجل تشوف باقتك ونقاطك وكود الترشيح بتاعك.">
+<meta property="og:title" content="حساب المدرس — KIRO Creative Agency">
+<meta property="og:description" content="باقات تصميم وهوية صفحات المدرسين بأسعار واضحة بالجنيه المصري.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="offer-band" aria-label="عرض باقة الجنى">
+  <div class="band-track">
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+  </div>
+</div>
+
+<header class="site-head" id="top">
+  <a class="brand" href="index.html" aria-label="KIRO Creative Agency">
+    <img src="assets/img/logo.png" alt="" width="42" height="42">
+    <span class="brand-txt"><b>KIRO</b><small>Creative Agency</small></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="packages.html">الباقات</a>
+    <a href="services.html">خدمات فردية</a>
+    <a href="reels.html">ريلز</a>
+    <a href="notes.html">ملازم</a>
+    <a href="work.html">أعمالنا</a>
+    <a href="faq.html">أسئلة</a>
+  <a href="account.html">حسابي</a></nav>
+  <a class="btn btn-line" href="order.html">اطلب دلوقتي</a>
+  <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
+</header>
+<main>
+<section class="sec account" id="account">
+  <div class="sec-head">
+    <span class="num">★</span>
+    <h2>حساب المدرس</h2>
+    <p>ادخل بحساب جوجل تشوف باقتك ونقاطك وكود الترشيح بتاعك.</p>
+  </div>
+
+  <div class="acc-box" id="accBox">
+    <div class="acc-loading" id="accLoading">بنجهّز حسابك…</div>
+
+    <div class="acc-signin" id="accSignin" hidden>
+      <h3>ادخل بحساب جوجل</h3>
+      <p>بنستخدم جوجل بس عشان نعرف مين انت. مش بنشوف باسورد ولا بنبعت رسايل من حسابك.</p>
+      <button class="btn btn-gold" id="accGoogle" type="button">الدخول بحساب جوجل</button>
+      <p class="acc-fine">بالدخول انت موافق على <a href="privacy.html">سياسة الخصوصية</a>.</p>
+    </div>
+
+    <form class="acc-form" id="accForm" hidden>
+      <h3>كمّل بياناتك</h3>
+      <p>لسه معندناش حساب ليك. املا الخانات دي ونجهّز لوحتك.</p>
+      <label>الاسم بالكامل<input name="full_name" required autocomplete="name"></label>
+      <label>رقم الموبايل<input name="phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+      <label>المادة<input name="subject" placeholder="مثال: رياضيات"></label>
+      <label>لينك صفحتك على فيسبوك<input name="page_url" inputmode="url" placeholder="https://facebook.com/..."></label>
+      <button class="btn btn-gold" type="submit">احفظ بياناتي</button>
+      <p class="acc-msg" id="accFormMsg" hidden></p>
+    </form>
+
+    <div class="acc-dash" id="accDash" hidden>
+      <div class="acc-top">
+        <div class="acc-hello">
+          <span class="acc-ava" id="accAva">K</span>
+          <div><b id="accName">—</b><small id="accMail">—</small></div>
+        </div>
+        <span class="acc-badge" id="accStatus">—</span>
+      </div>
+      <div class="acc-stats">
+        <div class="acc-stat"><small>النقاط</small><b id="accPoints">0</b></div>
+        <div class="acc-stat"><small>ترشيحات اتأكدت</small><b id="accRefs">0</b></div>
+        <div class="acc-stat"><small>مكافآت</small><b id="accRewards">0</b></div>
+        <div class="acc-stat"><small>باقات نشطة</small><b id="accSubs">0</b></div>
+      </div>
+      <div class="acc-ref">
+        <small>كود الترشيح بتاعك</small>
+        <div class="acc-ref-row"><b id="accCode" dir="ltr">—</b><button class="btn btn-line" id="accCopy" type="button">انسخ</button></div>
+        <p>ابعت الكود لأي مدرس. لما يحجز بيه، النقاط بتتحسب على حسابك.</p>
+      </div>
+      <div class="acc-list">
+        <h4>باقاتك</h4>
+        <ul id="accSubList"><li class="acc-empty">مفيش باقات لسه.</li></ul>
+      </div>
+      <div class="acc-list">
+        <h4>مكافآتك</h4>
+        <ul id="accRewardList"><li class="acc-empty">مفيش مكافآت لسه.</li></ul>
+      </div>
+      <button class="btn btn-ghost" id="accOut" type="button">خروج</button>
+    </div>
+
+    <p class="acc-msg" id="accMsg" hidden></p>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-top">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="46" height="46"><span class="brand-txt"><b>KIRO</b><small>Creative Agency</small></span></a>
+    <p class="foot-tag">سيب التصميم علينا.</p>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 KIRO Creative Agency</span>
+    <a href="https://www.behance.net/gallery/256569251/_" target="_blank" rel="noopener">Behance</a>
+    <a href="https://wa.me/201055663606" target="_blank" rel="noopener">واتساب</a>
+    <a href="privacy.html">الخصوصية</a>
+    <span>الأسعار بالجنيه المصري · الجيزة، مصر</span>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script type="module" src="account.js"></script>
+</body>
+</html>
