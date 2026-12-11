@@ -1,37 +1,21 @@
-/* KIRO — sign up / sign in page */
+/* KIRO — create account page (sign-in lives on login.html) */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 var sb = createClient("https://slxcpdfglnfehivzjfex.supabase.co", "sb_publishable_AedAmgyK6CtcrXn-STPVew_oBGLf_cQ",
   { auth: { flowType: "pkce", detectSessionInUrl: true } });
 
 var $ = function (id) { return document.getElementById(id); };
-var mode = "signup";
 
 function msg(text, bad) {
   var el = $("suMsg");
+  if (!el) return;
   el.textContent = text || "";
   el.hidden = !text;
   el.className = "su-msg" + (bad ? " bad" : "");
 }
 
-function setMode(next) {
-  mode = next;
-  var isSignup = next === "signup";
-  $("tabSignup").classList.toggle("on", isSignup);
-  $("tabSignin").classList.toggle("on", !isSignup);
-  var f = $("suForm");
-  ["full_name", "phone", "subject", "page_url", "referral_code"].forEach(function (n) {
-    var row = f.querySelector('[name="' + n + '"]');
-    var label = row.closest("label");
-    if (label) label.hidden = !isSignup;
-  });
-  f.querySelector('[name="password"]').setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
-  f.querySelector(".su-submit").textContent = isSignup ? "اعمل حسابي" : "ادخل على حسابي";
-  msg("");
-}
-
 async function ensureTeacher(user, extra) {
-  var r = await sb.from("teachers").select("id, referral_code").limit(1);
+  var r = await sb.from("teachers").select("id, referral_code").eq("user_id", user.id).limit(1);
   if (r.error) throw r.error;
   if (r.data && r.data.length) return r.data[0];
   var code = "K-" + Math.random().toString(36).slice(2, 8).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
@@ -78,15 +62,12 @@ async function applyRefFromUrl() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  setMode("signup");
   applyRefFromUrl();
-  $("tabSignup").addEventListener("click", function () { setMode("signup"); });
-  $("tabSignin").addEventListener("click", function () { setMode("signin"); });
 
   $("suGoogle").addEventListener("click", async function () {
     var back = window.location.origin + window.location.pathname.replace(/signup\.html$/, "account.html");
     var r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back, queryParams: { prompt: "select_account" } } });
-    if (r.error) msg("الدخول بجوجل مش شغال دلوقتي: " + r.error.message, true);
+    if (r.error) msg("التسجيل بجوجل مش شغال دلوقتي: " + r.error.message, true);
   });
 
   $("suForm").addEventListener("submit", async function (e) {
@@ -96,12 +77,6 @@ document.addEventListener("DOMContentLoaded", function () {
     var password = f.password.value;
     msg("لحظة…");
     try {
-      if (mode === "signin") {
-        var si = await sb.auth.signInWithPassword({ email: email, password: password });
-        if (si.error) throw si.error;
-        window.location.href = "account.html";
-        return;
-      }
       var extra = {
         full_name: f.full_name.value.trim(),
         phone: f.phone.value.trim(),
@@ -128,6 +103,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   sb.auth.getSession().then(function (r) {
-    if (r.data && r.data.session) msg("انت داخل بالفعل. تقدر تروح لحسابك من غير ما تسجل تاني.");
+    if (r.data && r.data.session) msg("انت داخل بالفعل. تقدر تروح لحسابك على طول.");
   });
 });
