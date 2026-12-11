@@ -502,11 +502,11 @@ main>.sec:first-child,main>.quote:first-child{padding-top:clamp(126px,14vw,168px
 .strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:clamp(30px,7vw,90px);z-index:2;pointer-events:none}
 .strip::before{inset-inline-start:0;background:linear-gradient(to right,var(--ink),transparent)}
 .strip::after{inset-inline-end:0;background:linear-gradient(to left,var(--ink),transparent)}
-.strip-track{display:flex;gap:14px;width:max-content;padding-inline:14px;animation:stripMove 42s linear infinite}
-.strip-centres .strip-track{animation-duration:56s}
+.strip-track{display:flex;gap:14px;width:max-content;padding-inline:14px;animation:stripMove 70s linear infinite}
+.strip-centres .strip-track{animation-duration:54s}
 html[dir="rtl"] .strip-track{animation-name:stripMoveRTL}
-@keyframes stripMove{from{transform:translateX(-25%)}to{transform:translateX(0)}}
-@keyframes stripMoveRTL{from{transform:translateX(25%)}to{transform:translateX(0)}}
+@keyframes stripMove{from{transform:translateX(-12.5%)}to{transform:translateX(0)}}
+@keyframes stripMoveRTL{from{transform:translateX(12.5%)}to{transform:translateX(0)}}
 .strip:hover .strip-track{animation-play-state:paused}
 .pcard{display:flex;align-items:center;gap:13px;flex:0 0 auto;width:auto;min-width:clamp(196px,20vw,232px);
   padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:16px;
