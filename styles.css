@@ -832,3 +832,7 @@ html[dir="rtl"] .reel-who{padding:8px 8px 8px 14px}
 .acc-admin #accPending select,.acc-admin #accPending input{height:42px}
 .acc-admin #accPending .mini{height:42px;padding:0 16px;border-radius:10px}
 @media(max-width:520px){.acc-grid{grid-template-columns:1fr}}
+
+/* admin account: admin panel only, no teacher dashboard blocks */
+.acc-dash.is-admin .acc-teacher{display:none}
+.acc-dash.is-admin{padding-top:4px}

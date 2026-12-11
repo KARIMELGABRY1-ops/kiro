@@ -63,7 +63,7 @@ async function loadDashboard(row, user, subs) {
   var refs = (await sb.rpc("my_referrals")).data || [];
   $("accRefs").textContent = refs.filter(function (r) { return r.status === "confirmed" || r.confirmed_at; }).length;
   list($("accRefList"), refs, "مفيش ترشيحات لسه.", function (r) {
-    var st = REF_STATUS[r.status] || r.status;
+    var st = r.status === "confirmed" && r.source === "code_activation" ? "اتفعّل — النقطة اتحسبت" : (REF_STATUS[r.status] || r.status);
     var who = r.referred_name || r.referred_code || "مدرس";
     var extra = r.package_name ? " — " + r.package_name + " " + (r.amount_paid_egp || 0) + " جنيه" : "";
     return [who, st + extra];
@@ -330,9 +330,17 @@ async function refresh() {
   var res = await sb.from("teacher_dashboard").select("*").eq("user_id", user.id).limit(1);
   if (res.error) { msg($("accMsg"), "مش قادرين نقرا حسابك دلوقتي: " + res.error.message, true); show($("accSignin"), true); return; }
   if (res.data && res.data.length) {
+    var adm = await sb.from("admins").select("user_id").limit(1);
+    var isAdmin = !(adm.error || !adm.data || !adm.data.length);
+    var dash = $("accDash");
+    if (dash) dash.classList.toggle("is-admin", isAdmin);
+    if (isAdmin) {
+      show($("accSignin"), false); show($("accForm"), false); show(dash, true); show($("accLoading"), false);
+      await loadAdmin();
+      return;
+    }
     var subs = await sb.from("subscriptions").select("price_paid_egp,status,created_at,packages(name_ar)").order("created_at", { ascending: false });
     await loadDashboard(res.data[0], user, (subs && subs.data) || []);
-    loadAdmin();
     return;
   }
   show($("accForm"), true); show($("accSignin"), false); show($("accDash"), false);
