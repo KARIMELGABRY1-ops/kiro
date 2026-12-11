@@ -37,7 +37,7 @@ button{font-family:inherit}
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;
   border:1px solid transparent;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s;
-  cursor:pointer;white-space:nowrap;
+  cursor:pointer;white-space:nowrap;background:transparent;appearance:none;font-family:inherit;
 }
 .btn-gold{background:var(--gold);color:#2b030c}
 .btn-gold:hover{transform:translateY(-2px);background:#ffc633}
