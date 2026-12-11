@@ -220,7 +220,7 @@ async function loadAdmin() {
     if (r.error) { msg(m, "مش اتحفظ: " + r.error.message, true); return; }
     var d = r.data || {};
     if (!d.ok) {
-      msg(m, d.error === "not_enough_points" ? ("المدرس عنده " + (d.points || 0) + " نقطة بس، محتاج ١٠." : "مش قادرين نمنح الخدمة."), true);
+      msg(m, d.error === "not_enough_points" ? ("المدرس عنده " + (d.points || 0) + " نقطة بس، محتاج ١٠.") : "مش قادرين نمنح الخدمة.", true);
       return;
     }
     msg(m, "اتمنحت: " + d.service + ". فاضل للمدرس " + d.points_left + " نقطة.");
