@@ -23,7 +23,7 @@ function code() {
 }
 var STATUS = { pending: "قيد المراجعة", approved: "معتمد", blocked: "موقوف" };
 
-async function loadDashboard(row, user) {
+async function loadDashboard(row, user, subs, rws, refs) {
   show($("accSignin"), false); show($("accForm"), false); show($("accDash"), true); show($("accLoading"), false);
   $("accName").textContent = row.full_name || "—";
   $("accMail").textContent = row.email || user.email || "—";
@@ -31,9 +31,9 @@ async function loadDashboard(row, user) {
   $("accStatus").textContent = STATUS[row.status] || row.status || "—";
   $("accStatus").className = "acc-badge st-" + (row.status || "pending");
   $("accPoints").textContent = row.points_total || 0;
-  $("accRefs").textContent = row.referrals_converted || 0;
-  $("accRewards").textContent = row.rewards_count || 0;
-  $("accSubs").textContent = row.active_subs || 0;
+  $("accRefs").textContent = (refs || []).filter(function (r) { return !!r.converted_at; }).length;
+  $("accRewards").textContent = (rws || []).filter(function (w) { return w.status !== "cancelled"; }).length;
+  $("accSubs").textContent = (subs || []).filter(function (x) { return x.status === "reserved" || x.status === "active"; }).length;
   $("accCode").textContent = row.referral_code || "—";
   $("accCopy").onclick = function () {
     var t = row.referral_code || "";
@@ -41,26 +41,26 @@ async function loadDashboard(row, user) {
     $("accCopy").textContent = "اتنسخ";
     setTimeout(function () { $("accCopy").textContent = "انسخ"; }, 1600);
   };
-  var subs = row.subscriptions || [];
+  subs = subs || [];
   var sl = $("accSubList");
   sl.innerHTML = "";
   if (!subs.length) { sl.innerHTML = '<li class="acc-empty">مفيش باقات لسه.</li>'; }
   else subs.forEach(function (s) {
     var li = document.createElement("li");
     li.innerHTML = "<b></b><span></span>";
-    li.querySelector("b").textContent = s.package || "باقة";
-    li.querySelector("span").textContent = (s.price || 0).toLocaleString("en-US") + " جنيه — " + (s.status === "active" ? "شغالة" : s.status === "reserved" ? "محجوزة" : s.status === "completed" ? "خلصت" : "ملغية");
+    li.querySelector("b").textContent = (s.packages && s.packages.name_ar) || "باقة";
+    li.querySelector("span").textContent = (s.price_paid_egp || 0).toLocaleString("en-US") + " جنيه — " + (s.status === "active" ? "شغالة" : s.status === "reserved" ? "محجوزة" : s.status === "completed" ? "خلصت" : "ملغية");
     sl.appendChild(li);
   });
-  var rw = row.rewards || [];
+  var rw = rws || [];
   var rl = $("accRewardList");
   rl.innerHTML = "";
   if (!rw.length) { rl.innerHTML = '<li class="acc-empty">مفيش مكافآت لسه.</li>'; }
   else rw.forEach(function (w) {
     var li = document.createElement("li");
     li.innerHTML = "<b></b><span></span>";
-    li.querySelector("b").textContent = w.reward === "free_poster" ? "بوستر مجاني" : (w.reward || "مكافأة");
-    li.querySelector("span").textContent = (w.status === "delivered" ? "اتسلّمت" : w.status === "cancelled" ? "ملغية" : "قيد التنفيذ") + " — " + (w.points || 0) + " نقطة";
+    li.querySelector("b").textContent = w.reward_type === "free_poster" ? "بوستر مجاني" : (w.reward_type || "مكافأة");
+    li.querySelector("span").textContent = (w.status === "delivered" ? "اتسلّمت" : w.status === "cancelled" ? "ملغية" : "قيد التنفيذ") + " — " + (w.points_spent || 0) + " نقطة";
     rl.appendChild(li);
   });
 }
@@ -75,7 +75,16 @@ async function refresh() {
   var user = sess.user;
   var res = await sb.from("teacher_dashboard").select("*").limit(1);
   if (res.error) { msg("مش قادرين نقرا حسابك دلوقتي: " + res.error.message, true); show($("accSignin"), true); return; }
-  if (res.data && res.data.length) { await loadDashboard(res.data[0], user); return; }
+  if (res.data && res.data.length) {
+    var bundle = await Promise.all([
+      sb.from("subscriptions").select("price_paid_egp,status,created_at,packages(name_ar)").order("created_at", { ascending: false }),
+      sb.from("rewards").select("reward_type,status,points_spent,created_at").order("created_at", { ascending: false }),
+      sb.from("referrals").select("converted_at")
+    ]);
+    await loadDashboard(res.data[0], user,
+      (bundle[0] && bundle[0].data) || [], (bundle[1] && bundle[1].data) || [], (bundle[2] && bundle[2].data) || []);
+    return;
+  }
   show($("accForm"), true); show($("accSignin"), false); show($("accDash"), false);
   var f = $("accForm");
   f.full_name.value = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || "";
