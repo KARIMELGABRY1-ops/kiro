@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=de7c1e9a">
+<link rel="stylesheet" href="styles.css?v=ed38e474">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script src="i18n.js?v=2977f474" defer></script>
 </head>
@@ -135,7 +135,21 @@
         <ul id="accRewardList"><li class="acc-empty">مفيش مكافآت لسه.</li></ul>
       </div>
 
-      <div class="acc-admin" id="accAdmin" hidden>
+      
+      <div class="acc-perks" id="accPerks">
+        <h3 class="acc-perks-h">عروضك وهداياك</h3>
+        <div class="acc-guide">
+          <h4>إزاي تستخدم العرض أو الهدية؟</h4>
+          <ol>
+            <li>اختار الباقة اللي عايزها من القايمة تحت. السعر اللي جنبها هو السعر بعد الخصم.</li>
+            <li>دوس «اطلب بالخصم». هتفتحلك رسالة واتساب فيها اسم الباقة والسعر القديم والجديد وكود العرض.</li>
+            <li>ابعت الرسالة زي ما هي. إحنا بنرد عليك ونبدأ الشغل على طول.</li>
+          </ol>
+          <p class="acc-guide-note">الهدية معناها خدمة أو باقة من غير فلوس. لو عندك هدية هتلاقيها فوق بنفس الطريقة.</p>
+        </div>
+        <div id="accPerkList" class="acc-perk-list"><p class="acc-empty">بنحمّل عروضك…</p></div>
+      </div>
+<div class="acc-admin" id="accAdmin" hidden>
         <h3>لوحة الإدارة</h3>
 
         <h4 class="acc-admin-h">ترشيحات مستنية التأكيد</h4>
@@ -217,7 +231,7 @@
   </div>
 </footer>
 <script src="script.js?v=af0a2dc8"></script>
-<script type="module" src="account.js?v=2a72c00e"></script>
+<script type="module" src="account.js?v=804347d6"></script>
 <script>
 (function () {
   var t = setTimeout(function () {
@@ -232,5 +246,6 @@
   document.addEventListener("kiro:acc-ready", function () { clearTimeout(t); });
 })();
 </script>
+<script type="module" src="perks.js?v=e45bac0d"></script>
 </body>
 </html>

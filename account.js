@@ -121,6 +121,80 @@ async function loadDashboard(row, user, subs) {
   };
 }
 
+
+/* ---------- perks: offers, coupons and gifts the teacher can actually use ---------- */
+function waPerk(p, pkg, final) {
+  var isEn = document.documentElement.getAttribute("lang") === "en";
+  var name = pkg.name_ar;
+  var disc = p.percent ? p.percent + (isEn ? "% off" : "٪ خصم") : (p.amount ? p.amount + (isEn ? " EGP off" : " جنيه خصم") : (isEn ? "gift" : "هدية"));
+  var lines = isEn ? [
+    "Hello 👋",
+    "I'd like to order *" + name + "* from KIRO Creative Agency.",
+    (final === 0 ? "This is my gift from KIRO: " : "My offer: ") + (p.title || "") + " (" + disc + ")",
+    final === 0 ? "Total: gift, nothing to pay." : "Price after the discount: EGP " + final + " (was EGP " + pkg.price_egp + ").",
+    "Can we start?"
+  ] : [
+    "السلام عليكم 👋",
+    "عايز أطلب *" + name + "* من KIRO Creative Agency.",
+    (final === 0 ? "دي هدية من كيرو: " : "العرض بتاعي: ") + (p.title || "") + " (" + disc + ")",
+    final === 0 ? "الإجمالي: هدية، مفيش فلوس." : "السعر بعد الخصم: " + final + " جنيه (بدل " + pkg.price_egp + ").",
+    "ممكن نبدأ؟"
+  ];
+  return "https://wa.me/201055663606?text=" + encodeURIComponent(lines.join("\n"));
+}
+
+async function loadPerks() {
+  var box = $("accPerkList");
+  if (!box) return;
+  var pr = await sb.rpc("my_perks");
+  var perks = (pr && pr.data) || [];
+  var pk = ((await sb.from("packages").select("id,name_ar,price_egp").eq("is_active", true).order("sort_order")).data) || [];
+  var live = perks.filter(function (p) { return p.state !== "used"; });
+  box.innerHTML = "";
+  if (!live.length) {
+    box.innerHTML = '<p class="acc-empty">' + T("مفيش عروض أو هدايا دلوقتي.") + "</p>";
+    return;
+  }
+  live.forEach(function (p) {
+    var card = document.createElement("div");
+    card.className = "acc-perk";
+    var head = document.createElement("div");
+    head.className = "acc-perk-head";
+    head.innerHTML = "<b></b><span></span>";
+    head.querySelector("b").textContent = p.title || T("عرض");
+    head.querySelector("span").textContent = p.percent ? p.percent + T("٪ خصم") : (p.amount ? p.amount + T(" جنيه خصم") : T("هدية من كيرو"));
+    card.appendChild(head);
+    if (p.note) {
+      var n = document.createElement("p");
+      n.className = "acc-perk-note";
+      n.textContent = p.note;
+      card.appendChild(n);
+    }
+    var rows = document.createElement("div");
+    rows.className = "acc-perk-rows";
+    pk.forEach(function (pkg) {
+      var final = p.percent ? Math.round(pkg.price_egp * (100 - p.percent) / 100)
+        : (p.amount ? Math.max(0, pkg.price_egp - p.amount) : 0);
+      var row = document.createElement("div");
+      row.className = "acc-perk-row";
+      row.innerHTML = "<span class='nm'></span><span class='pr'></span><a class='btn btn-gold mini' target='_blank' rel='noopener'></a>";
+      row.querySelector(".nm").textContent = pkg.name_ar;
+      row.querySelector(".pr").textContent = final === 0
+        ? T("ببلاش")
+        : final.toLocaleString("en-US") + T(" جنيه") + " (" + pkg.price_egp.toLocaleString("en-US") + ")";
+      var a = row.querySelector("a");
+      a.href = waPerk(p, pkg, final);
+      a.textContent = final === 0 ? T("استلم هديتك") : T("اطلب بالخصم");
+      a.addEventListener("click", function () {
+        sb.rpc("perk_mark", { p_kind: p.kind, p_ref: p.ref_id, p_action: "used" });
+      });
+      rows.appendChild(row);
+    });
+    card.appendChild(rows);
+    box.appendChild(card);
+  });
+}
+
 /* ---------- admin ---------- */
 function couponMessage(c) {
   var pct = c.percent ? c.percent + T("٪") : "";
@@ -386,6 +460,7 @@ async function refreshInner() {
   if (res.data && res.data.length) {
     var subs = await sb.from("subscriptions").select("price_paid_egp,status,created_at,packages(name_ar)").order("created_at", { ascending: false });
     await loadDashboard(res.data[0], user, (subs && subs.data) || []);
+    await loadPerks();
     return;
   }
   show($("accForm"), true); show($("accSignin"), false); show($("accDash"), false);

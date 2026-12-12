@@ -1800,3 +1800,41 @@ html[data-theme="light"] .poster-d::after{
 .su-code-hint b{color:var(--cream);direction:ltr;display:inline-block}
 #suCode{letter-spacing:.28em;font-size:20px;text-align:center;font-weight:700}
 #suResend{margin-top:12px}
+
+/* ---------- perks: what the teacher actually received ---------- */
+.acc-perks{margin-top:22px}
+.acc-perks-h{font-family:"Amiri",serif;font-size:22px;margin-bottom:10px}
+.acc-guide{border:1px solid rgba(var(--gold-rgb),.28);border-radius:14px;padding:14px 18px;margin-bottom:16px;background:rgba(var(--gold-rgb),.05)}
+.acc-guide h4{font-size:15px;color:var(--gold);margin-bottom:8px}
+.acc-guide ol{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:7px}
+.acc-guide li{font-size:13.5px;line-height:1.85;color:var(--cream)}
+.acc-guide-note{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.8}
+.acc-perk-list{display:flex;flex-direction:column;gap:14px}
+.acc-perk{border:1px solid rgba(var(--cream-rgb),.14);border-radius:14px;padding:14px 16px;background:rgba(var(--ink-rgb),.32)}
+.acc-perk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.acc-perk-head b{font-size:15px;color:var(--cream)}
+.acc-perk-head span{font-size:12.5px;color:var(--gold);border:1px solid rgba(var(--gold-rgb),.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.acc-perk-note{font-size:13px;color:var(--muted);margin-bottom:10px}
+.acc-perk-rows{display:flex;flex-direction:column;gap:8px}
+.acc-perk-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;border-top:1px solid rgba(var(--cream-rgb),.08);padding-top:8px}
+.acc-perk-row .nm{font-size:13.5px;color:var(--cream)}
+.acc-perk-row .pr{font-size:13px;color:var(--gold);white-space:nowrap}
+.acc-perk-row .mini{padding:7px 14px;font-size:12.5px;text-decoration:none}
+@media(max-width:560px){.acc-perk-row{grid-template-columns:1fr auto}.acc-perk-row .mini{grid-column:1/-1;justify-self:stretch;text-align:center}}
+
+/* ---------- perks popup ---------- */
+.perk-pop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(10,4,6,.62);backdrop-filter:blur(6px);animation:perkIn .24s ease both}
+.perk-pop.out{opacity:0;transition:opacity .22s ease}
+@keyframes perkIn{from{opacity:0}to{opacity:1}}
+.perk-pop-card{position:relative;max-width:440px;width:100%;border-radius:20px;padding:26px 24px 20px;text-align:center;
+  border:1px solid rgba(var(--gold-rgb),.4);background:linear-gradient(180deg,rgba(58,16,22,.96),rgba(30,10,14,.98));
+  box-shadow:0 30px 80px rgba(0,0,0,.55);animation:perkCard .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes perkCard{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.perk-pop-x{position:absolute;top:10px;inset-inline-end:12px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(var(--cream-rgb),.2);background:transparent;color:var(--cream);font-size:19px;line-height:1;cursor:pointer}
+.perk-pop-kicker{display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(var(--gold-rgb),.4);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.perk-pop-title{font-family:"Amiri",serif;font-size:26px;color:var(--cream);margin-bottom:8px}
+.perk-pop-sub{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:18px}
+.perk-pop-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.perk-pop-fine{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.7}
+[data-theme="light"] .perk-pop-card{background:linear-gradient(180deg,rgba(255,251,246,.98),rgba(246,238,230,.99));box-shadow:0 30px 80px rgba(60,20,25,.25)}
+@media(max-width:480px){.perk-pop-card{padding:22px 18px 18px}.perk-pop-title{font-size:22px}}
