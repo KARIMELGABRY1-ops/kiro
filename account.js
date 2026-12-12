@@ -364,6 +364,7 @@ async function refreshInner() {
   var isAdmin = !(adm.error || !adm.data || !adm.data.length);
   var dash = $("accDash");
   if (dash) dash.classList.toggle("is-admin", isAdmin);
+  if ($("accBox")) $("accBox").classList.toggle("is-admin", isAdmin);
   if (isAdmin) {
     show($("accSignin"), false); show($("accForm"), false); show(dash, true); show($("accLoading"), false);
     if (res.data && res.data.length) {

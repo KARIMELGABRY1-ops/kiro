@@ -1793,3 +1793,4 @@ html[data-theme="light"] .poster-d::after{
 .acc-dir{min-width:860px}
 .acc-dir tbody tr:hover{background:rgba(var(--gold-rgb),.06)}
 .acc-dir-wrap{overscroll-behavior-x:contain}
+.acc-box.is-admin{max-width:1120px}
