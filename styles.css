@@ -1321,3 +1321,6 @@ html[dir="rtl"] .strip-track{animation-name:stripMoveRTL2}
 .sec>.reel-show{max-width:min(var(--max),900px);grid-template-columns:minmax(0,1fr) clamp(240px,27vw,320px)}
 .reel-copy{border-inline-end:1px solid rgba(248,240,228,.1);padding-inline-end:clamp(18px,2.6vw,40px)}
 @media(max-width:900px){.reel-copy{border-inline-end:0;padding-inline-end:0}}
+
+/* 11c. stepper: - on the left, + on the right, the pair aligned with the label */
+.qty-row{direction:rtl;flex-direction:row-reverse;justify-content:flex-end}
