@@ -1676,3 +1676,55 @@ html[data-theme="light"] .plan-featured .price b .n{color:#7d0d14}
 .pref-login .ico{width:17px;height:17px;display:block}
 .pref-login:hover{border-color:rgba(var(--gold-rgb),.62);color:var(--gold);background:rgba(var(--gold-rgb),.10)}
 html[data-theme="light"] .pref-login:hover{color:#7d0d14;border-color:rgba(138,15,22,.45);background:rgba(138,15,22,.06)}
+
+/* ================= package pyramid ================= */
+@media(min-width:761px){
+  .plan-grid{
+    grid-template-columns:repeat(3,1fr);
+    gap:clamp(10px,1.5vw,24px);
+    align-items:end;
+    position:relative;
+    padding-block:44px 14px;
+    isolation:isolate;
+  }
+  .plan-grid::before{
+    content:"";position:absolute;inset:auto 4% -6px;height:62%;z-index:0;pointer-events:none;
+    background:radial-gradient(58% 100% at 50% 100%,rgba(var(--gold-rgb),.13),transparent 72%);
+  }
+  .plan-grid>.plan{
+    --scale:.958;--lift:18px;
+    transform-origin:center bottom;
+    z-index:1;
+  }
+  .plan-grid>.plan-featured{
+    --scale:1.06;--lift:-16px;
+    z-index:3;
+    box-shadow:0 42px 90px -54px rgba(0,0,0,.85);
+  }
+  .plan-grid>.plan.reveal{transform:translateY(calc(26px + var(--lift))) scale(var(--scale))}
+  .plan-grid>.plan.reveal.in{transform:translateY(var(--lift)) scale(var(--scale))}
+  .plan-grid>.plan:hover{--lift:-6px}
+  .plan-grid>.plan:first-child:hover,
+  .plan-grid>.plan:last-child:hover{--lift:11px}
+  .plan-grid>.plan-featured:hover{--lift:-24px}
+}
+@media(min-width:1000px){
+  .plan-grid>.plan{--scale:.945;--lift:22px}
+  .plan-grid>.plan-featured{--scale:1.075;--lift:-20px}
+}
+@media(max-width:760px){
+  .plan-grid{gap:14px;align-items:stretch}
+  .plan-grid::before{display:none}
+  .plan-grid>.plan{--scale:1;--lift:0;transform-origin:center top}
+  .plan-grid>.plan.reveal{transform:translateY(26px)}
+  .plan-grid>.plan.reveal.in{transform:none}
+  .plan-grid>.plan-featured{
+    --scale:1;--lift:0;
+    border-width:1px;
+    box-shadow:0 30px 64px -46px rgba(0,0,0,.8),0 0 0 1px rgba(var(--gold-rgb),.5);
+  }
+  .plan-grid>.plan-featured:hover{--lift:-6px}
+}
+html[data-theme="light"] .plan-grid::before{
+  background:radial-gradient(58% 100% at 50% 100%,rgba(201,161,92,.20),transparent 74%);
+}
