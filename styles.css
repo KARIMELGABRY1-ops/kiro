@@ -1580,10 +1580,35 @@ body.has-band .offer-band .band-track i{font-size:10px;line-height:1.25}
 
 /* per-card spotlight (desktop pointers only, driven by one delegated listener) */
 .gana,.plan{--mx:50%;--my:0%}
-.gana.lit::before,.plan.lit::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
-  background:radial-gradient(240px circle at var(--mx) var(--my),rgba(255,208,130,.16),transparent 70%);
+/* the pointer brightens the rim and the edge, never the surface under the text */
+.plan.lit,.gana.lit{
+  box-shadow:0 32px 70px -46px rgba(0,0,0,.6),
+             0 0 0 1px rgba(var(--gold-rgb),.62),
+             0 0 34px -10px rgba(var(--gold-rgb),.5);
 }
+html[data-theme="light"] .plan.lit{
+  box-shadow:0 28px 62px -46px rgba(40,5,16,.4),
+             0 0 0 1px rgba(138,15,22,.5),
+             0 0 30px -12px rgba(201,161,92,.6);
+}
+/* featured card in light theme: a warm white surface, not a muddy wash */
+html[data-theme="light"] .plan-featured,
+html[data-theme="light"] .plan-offer,
+html[data-theme="light"] .tier-mid{
+  background:linear-gradient(168deg,#fffdf9 0%,#fdf3e6 58%,#fffaf3 100%);
+  border-color:rgba(138,15,22,.45);
+  box-shadow:0 30px 64px -46px rgba(40,5,16,.32),inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .plan-featured header h3,
+html[data-theme="light"] .plan-offer header h3{color:#26060d}
+html[data-theme="light"] .plan-featured header p,
+html[data-theme="light"] .plan-offer header p{color:#573038}
+html[data-theme="light"] .plan-featured ul li,
+html[data-theme="light"] .plan-offer ul li{color:#33131b}
+html[data-theme="light"] .plan-featured .price .sub s .n,
+html[data-theme="light"] .plan-featured .price .sub s .c{color:#7d5a60}
+html[data-theme="light"] .plan-featured .price .sub em{color:#8a0f16}
+html[data-theme="light"] .plan-featured .price b .n{color:#7d0d14}
 
 /* ---------- plans: hover + stagger ---------- */
 .plan-grid>.plan:nth-child(2){--d:.07s}
