@@ -12,6 +12,18 @@ function T(s) {
   return en && window.kiroT ? window.kiroT(s) : s;
 }
 
+/* GoTrue errors arrive in English; say the useful ones in the site language */
+function friendly(err) {
+  var m = ((err && err.message) || "").toLowerCase();
+  if (!m) return T("حصلت مشكلة، جرّب تاني.");
+  if (m.indexOf("rate limit") > -1) return T("الإيميلات بتتبعت بعدد محدود في الساعة. استنى شوية وجرّب تاني، أو كلّمنا على واتساب وإحنا نفتحلك الحساب.");
+  if (m.indexOf("already registered") > -1 || m.indexOf("already been registered") > -1) return T("الإيميل ده متسجل قبل كده. ادخل من صفحة الدخول بدل ما تعمل حساب جديد.");
+  if (m.indexOf("invalid") > -1 && m.indexOf("email") > -1) return T("الإيميل ده مش مقبول. اتأكد إنه مكتوب صح وجرّب تاني.");
+  if (m.indexOf("password") > -1) return T("الباسورد لازم 6 حروف أو أرقام على الأقل.");
+  if (m.indexOf("signups not allowed") > -1 || m.indexOf("disabled") > -1) return T("فتح الحسابات مقفول دلوقتي. كلّمنا على واتساب وإحنا نفتحلك حساب.");
+  return (err && err.message) ? err.message : T("حصلت مشكلة، جرّب تاني.");
+}
+
 function msg(text, bad) {
   var el = $("suMsg");
   if (!el) return;
@@ -112,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     } catch (err) {
       if (btn) btn.disabled = false;
-      msg((err && err.message) ? err.message : T("حصلت مشكلة، جرّب تاني."), true);
+      msg(friendly(err), true);
     }
   });
 
