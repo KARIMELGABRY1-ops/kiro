@@ -1671,3 +1671,8 @@ html[data-theme="light"] .plan-featured .price b .n{color:#7d0d14}
   @keyframes growline{from{width:0}to{width:64px}}
 }
 .gana.offscreen .gana-aura,.gana.offscreen .gana-badge::after{animation-play-state:paused}
+/* header login entry */
+.pref-login{text-decoration:none}
+.pref-login .ico{width:17px;height:17px;display:block}
+.pref-login:hover{border-color:rgba(var(--gold-rgb),.62);color:var(--gold);background:rgba(var(--gold-rgb),.10)}
+html[data-theme="light"] .pref-login:hover{color:#7d0d14;border-color:rgba(138,15,22,.45);background:rgba(138,15,22,.06)}
