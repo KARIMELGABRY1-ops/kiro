@@ -17,11 +17,11 @@ function cleanTitle(p) {
 }
 function subline(list) {
   var first = list[0];
-  var one = first.kind === "gift"
-    ? T("هدية من كيرو: ") + (cleanTitle(first) || T("باقة على حسابنا"))
-    : (cleanTitle(first) || T("عرض")) + " — " + savings(first);
-  if (list.length === 1) return one;
-  return T("عندك ") + list.length + T(" حاجات مستنياك، أولها ") + (cleanTitle(first) || T("هدية من كيرو")) + ".";
+  if (list.length > 1) {
+    return T("عندك ") + list.length + T(" حاجات مستنياك، أولها ") + (cleanTitle(first) || T("هدية من كيرو")) + ".";
+  }
+  if (first.kind === "gift") return (first.note || "").trim() || T("على حساب كيرو، مفيش فلوس تدفعها.");
+  return savings(first) + (first.note ? " — " + first.note : "");
 }
 function build(list) {
   var wrap = document.createElement("div");
@@ -41,7 +41,7 @@ function build(list) {
       "</div>" +
       '<p class="perk-pop-fine">' + T("العرض محفوظ في حسابك، هتلاقيه في أي وقت تحت «عروضك».") + "</p>" +
     "</div>";
-  wrap.querySelector(".perk-pop-title").textContent = first.title || T("عرض من كيرو");
+  wrap.querySelector(".perk-pop-title").textContent = (first.kind === "gift" ? cleanTitle(first) : first.title) || T("عرض من كيرو");
   wrap.querySelector(".perk-pop-sub").textContent = subline(list);
   return wrap;
 }
