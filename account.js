@@ -357,16 +357,29 @@ async function refreshInner() {
   var user = sess.user;
   var res = await sb.from("teacher_dashboard").select("*").eq("user_id", user.id).limit(1);
   if (res.error) { msg($("accMsg"), T("مش قادرين نقرا حسابك دلوقتي: ") + res.error.message, true); show($("accSignin"), true); return; }
-  if (res.data && res.data.length) {
-    var adm = await sb.from("admins").select("user_id").eq("user_id", user.id).limit(1);
-    var isAdmin = !(adm.error || !adm.data || !adm.data.length);
-    var dash = $("accDash");
-    if (dash) dash.classList.toggle("is-admin", isAdmin);
-    if (isAdmin) {
-      show($("accSignin"), false); show($("accForm"), false); show(dash, true); show($("accLoading"), false);
-      await loadAdmin(user);
-      return;
+  var adm = await sb.from("admins").select("user_id").eq("user_id", user.id).limit(1);
+  var isAdmin = !(adm.error || !adm.data || !adm.data.length);
+  var dash = $("accDash");
+  if (dash) dash.classList.toggle("is-admin", isAdmin);
+  if (isAdmin) {
+    show($("accSignin"), false); show($("accForm"), false); show(dash, true); show($("accLoading"), false);
+    if (res.data && res.data.length) {
+      var adminSubs = await sb.from("subscriptions").select("price_paid_egp,status,created_at,packages(name_ar)").order("created_at", { ascending: false });
+      await loadDashboard(res.data[0], user, (adminSubs && adminSubs.data) || []);
+    } else {
+      var mdA = user.user_metadata || {};
+      $("accName").textContent = mdA.full_name || mdA.name || user.email || "—";
+      $("accMail").textContent = user.email || "—";
+      $("accAva").textContent = ((mdA.full_name || mdA.name || "K") + "").trim().charAt(0);
+      $("accStatus").textContent = "—";
+      $("accPoints").textContent = "0";
+      $("accCode").textContent = "—";
+      $("accLink").textContent = "—";
     }
+    await loadAdmin(user);
+    return;
+  }
+  if (res.data && res.data.length) {
     var subs = await sb.from("subscriptions").select("price_paid_egp,status,created_at,packages(name_ar)").order("created_at", { ascending: false });
     await loadDashboard(res.data[0], user, (subs && subs.data) || []);
     return;
