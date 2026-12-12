@@ -1779,3 +1779,9 @@ html[data-theme="light"] .poster-d::after{
 @media(max-width:760px){
   .poster-c{top:10%;left:-2%;width:38%}
 }
+
+/* account page: a failed load must read as a message, never as a spinner */
+.acc-loading-fail{max-width:560px;margin:0 auto;padding:22px 26px;border-radius:18px;text-align:center;line-height:1.9;
+  border:1px solid rgba(200,160,110,.35);background:rgba(120,20,30,.16)}
+.acc-loading-fail a{color:var(--gold,#d9a86c);text-decoration:underline}
+[data-theme="light"] .acc-loading-fail{background:rgba(120,20,30,.06);border-color:rgba(120,20,30,.22)}

@@ -5,6 +5,8 @@ var SUPABASE_URL = "https://slxcpdfglnfehivzjfex.supabase.co";
 var SUPABASE_KEY = "sb_publishable_AedAmgyK6CtcrXn-STPVew_oBGLf_cQ";
 var sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true } });
 
+function T(s) { return window.kiroT ? window.kiroT(s) : s; }
+
 function $(id) { return document.getElementById(id); }
 function show(el, on) { if (el) el.hidden = !on; }
 function msg(el, text, bad) {
@@ -20,8 +22,14 @@ function code() {
   for (var i = 0; i < 6; i++) s += a[buf[i] % a.length];
   return "K-" + s;
 }
-var STATUS = { pending: T("قيد المراجعة"), approved: T("معتمد"), blocked: T("موقوف") };
-var REF_STATUS = { pending: T("مستني الدفع"), confirmed: T("اتأكد — النقطة اتحسبت"), credited: T("اتأكد — النقطة اتحسبت") };
+function statusLabel(s) {
+  var m = { pending: T("قيد المراجعة"), approved: T("معتمد"), blocked: T("موقوف") };
+  return m[s] || s || "—";
+}
+function refLabel(s) {
+  var m = { pending: T("مستني الدفع"), confirmed: T("اتأكد — النقطة اتحسبت"), credited: T("اتأكد — النقطة اتحسبت") };
+  return m[s] || s;
+}
 
 function list(el, rows, empty, render) {
   if (!el) return;
@@ -42,7 +50,7 @@ async function loadDashboard(row, user, subs) {
   $("accName").textContent = row.full_name || "—";
   $("accMail").textContent = row.email || user.email || "—";
   $("accAva").textContent = (row.full_name || "K").trim().charAt(0);
-  $("accStatus").textContent = STATUS[row.status] || row.status || "—";
+  $("accStatus").textContent = statusLabel(row.status);
   $("accStatus").className = "acc-badge st-" + (row.status || "pending");
   $("accPoints").textContent = row.points_total || 0;
   $("accCode").textContent = row.referral_code || "—";
@@ -63,7 +71,7 @@ async function loadDashboard(row, user, subs) {
   var refs = (await sb.rpc("my_referrals")).data || [];
   $("accRefs").textContent = refs.filter(function (r) { return r.status === "confirmed" || r.confirmed_at; }).length;
   list($("accRefList"), refs, T("مفيش ترشيحات لسه."), function (r) {
-    var st = r.status === "confirmed" && r.source === "code_activation" ? T("اتفعّل — النقطة اتحسبت") : (REF_STATUS[r.status] || r.status);
+    var st = r.status === "confirmed" && r.source === "code_activation" ? T("اتفعّل — النقطة اتحسبت") : refLabel(r.status);
     var who = r.referred_name || r.referred_code || T("مدرس");
     var extra = r.package_name ? " — " + r.package_name + " " + (r.amount_paid_egp || 0) + T(" جنيه") : "";
     return [who, st + extra];
@@ -117,7 +125,8 @@ function couponMessage(c) {
 }
 
 async function loadAdmin() {
-  var adm = await sb.from("admins").select("user_id").limit(1);
+  var me = (await sb.auth.getUser()).data.user;
+  var adm = await sb.from("admins").select("user_id").eq("user_id", me ? me.id : "00000000-0000-0000-0000-000000000000").limit(1);
   if (adm.error || !adm.data || !adm.data.length) return;
   var box = $("accAdmin");
   if (!box) return;
@@ -158,7 +167,7 @@ async function loadAdmin() {
     rows.forEach(function (t) {
       var tr = document.createElement("tr");
       var cells = [t.full_name || "—", t.phone || "—", t.subject || "—", t.email || "—",
-                   t.package_name || "—", String(t.points || 0), STATUS[t.status] || t.status || "—"];
+                   t.package_name || "—", String(t.points || 0), statusLabel(t.status)];
       cells.forEach(function (v) {
         var td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
       });
@@ -329,9 +338,10 @@ function clearRemember() {
   try { document.cookie = "kiro_s=;path=/;SameSite=Lax;Max-Age=0"; } catch (e) {}
 }
 
-async function refresh() {
+async function refreshInner() {
   var sess = (await sb.auth.getSession()).data.session;
   show($("accLoading"), false);
+  document.dispatchEvent(new CustomEvent("kiro:acc-ready"));
   if (!sess) {
     window.location.replace("login.html");
     return;
@@ -348,13 +358,13 @@ async function refresh() {
   var res = await sb.from("teacher_dashboard").select("*").eq("user_id", user.id).limit(1);
   if (res.error) { msg($("accMsg"), T("مش قادرين نقرا حسابك دلوقتي: ") + res.error.message, true); show($("accSignin"), true); return; }
   if (res.data && res.data.length) {
-    var adm = await sb.from("admins").select("user_id").limit(1);
+    var adm = await sb.from("admins").select("user_id").eq("user_id", user.id).limit(1);
     var isAdmin = !(adm.error || !adm.data || !adm.data.length);
     var dash = $("accDash");
     if (dash) dash.classList.toggle("is-admin", isAdmin);
     if (isAdmin) {
       show($("accSignin"), false); show($("accForm"), false); show(dash, true); show($("accLoading"), false);
-      await loadAdmin();
+      await loadAdmin(user);
       return;
     }
     var subs = await sb.from("subscriptions").select("price_paid_egp,status,created_at,packages(name_ar)").order("created_at", { ascending: false });
@@ -372,6 +382,16 @@ async function refresh() {
     var stashed = "";
     try { stashed = localStorage.getItem("kiro_ref") || ""; } catch (e) {}
     f.referral_code.value = String(md.referral_code || stashed || "").trim().toUpperCase();
+  }
+}
+
+async function refresh() {
+  try { await refreshInner(); }
+  catch (e) {
+    show($("accLoading"), false);
+    show($("accDash"), false); show($("accForm"), false); show($("accSignin"), true);
+    msg($("accMsg"), T("مش قادرين نحمّل حسابك دلوقتي. جرّب تحديث الصفحة، ولو فضلت واقفة كلّمنا على واتساب."), true);
+    try { console.error("account refresh failed", e); } catch (e2) {}
   }
 }
 
