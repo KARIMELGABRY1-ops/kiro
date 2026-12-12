@@ -5,7 +5,10 @@ var SUPABASE_URL = "https://slxcpdfglnfehivzjfex.supabase.co";
 var SUPABASE_KEY = "sb_publishable_AedAmgyK6CtcrXn-STPVew_oBGLf_cQ";
 var sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true } });
 
-function T(s) { return window.kiroT ? window.kiroT(s) : s; }
+function T(s) {
+  var en = document.documentElement.getAttribute("lang") === "en";
+  return en && window.kiroT ? window.kiroT(s) : s;
+}
 
 function $(id) { return document.getElementById(id); }
 function show(el, on) { if (el) el.hidden = !on; }
