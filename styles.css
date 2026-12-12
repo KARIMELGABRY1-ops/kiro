@@ -1644,8 +1644,6 @@ html[data-theme="light"] .plan-featured .price b .n{color:#7d0d14}
   .gana-cta:hover::after{animation:sheen .9s var(--ease-out) 1}
   .btn:hover::after{animation:sheen .85s var(--ease-out) 1}
   .gana-places::before{animation:dot 2.4s ease-in-out infinite}
-  .hero-art .poster-a,.poster-a{animation:floatA 9s ease-in-out infinite}
-  .poster-b{animation:floatB 11s ease-in-out infinite}
 }
 @keyframes ganaDrift{from{transform:translate3d(-13%,0,0)}to{transform:translate3d(13%,0,0)}}
 @keyframes sheen{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
@@ -1743,4 +1741,41 @@ html[data-theme="light"] .plan.lit{box-shadow:0 18px 36px -26px rgba(40,5,16,.28
 }
 html[data-theme="light"] .plan-grid::before{
   background:radial-gradient(50% 60% at 50% 38%,rgba(201,161,92,.18),rgba(201,161,92,.06) 52%,transparent 78%);
+}
+/* ---------- hero: a stack of posters, not two ---------- */
+.poster-c,.poster-d{background:var(--burgundy)}
+.poster-c{
+  top:12%;left:-6%;width:35%;transform:rotate(-6deg);z-index:1;
+  box-shadow:0 26px 58px -18px rgba(0,0,0,.55);
+}
+.poster-d{
+  top:50%;right:-6%;width:28%;transform:rotate(9deg);z-index:1;
+  box-shadow:0 22px 48px -18px rgba(0,0,0,.5);
+}
+.poster-c::after,.poster-d::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(205deg,rgba(18,2,8,.06),rgba(18,2,8,.46));
+}
+html[data-theme="light"] .poster-c::after,
+html[data-theme="light"] .poster-d::after{
+  background:linear-gradient(205deg,rgba(28,4,12,.10),rgba(28,4,12,.30));
+}
+@media(max-width:760px){
+  .poster-c{top:13%;left:-4%;width:40%}
+  .poster-d{display:none}
+}
+/* ---------- hero stack: calm hover lift ---------- */
+.poster{transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease}
+@media(hover:hover) and (pointer:fine){
+  .poster-a:hover{transform:rotate(4deg) translateY(-12px) scale(1.022);box-shadow:0 40px 90px -18px rgba(0,0,0,.62);z-index:6}
+  .poster-b:hover{transform:rotate(-7deg) translateY(-12px) scale(1.022);box-shadow:0 40px 90px -18px rgba(0,0,0,.62);z-index:6}
+  .poster-c:hover{transform:rotate(-6deg) translateY(-10px) scale(1.03);box-shadow:0 34px 74px -16px rgba(0,0,0,.6);z-index:6}
+  .poster-d:hover{transform:rotate(9deg) translateY(-10px) scale(1.03);box-shadow:0 30px 66px -16px rgba(0,0,0,.58);z-index:6}
+}
+@media(prefers-reduced-motion:reduce){
+  .poster{transition:none}
+  .poster:hover{transform:none}
+}
+@media(max-width:760px){
+  .poster-c{top:10%;left:-2%;width:38%}
 }
