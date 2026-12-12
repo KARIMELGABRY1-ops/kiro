@@ -8,11 +8,21 @@ function en() { return document.documentElement.getAttribute("lang") === "en"; }
 function T(s) { return en() && window.kiroT ? window.kiroT(s) : s; }
 
 function savings(p) {
-  if (p.percent) return p.percent + T("٪ خصم");
-  if (p.amount) return p.amount + T(" جنيه خصم");
+  if (p.percent) return T("خصم ") + p.percent + T("٪");
+  if (p.amount) return T("خصم ") + p.amount + T(" جنيه");
   return T("هدية");
 }
-
+function cleanTitle(p) {
+  return (p.title || "").replace(/^هدية\s*[:：]\s*/, "").replace(/^Gift\s*[:：]\s*/i, "").trim();
+}
+function subline(list) {
+  var first = list[0];
+  var one = first.kind === "gift"
+    ? T("هدية من كيرو: ") + (cleanTitle(first) || T("باقة على حسابنا"))
+    : (cleanTitle(first) || T("عرض")) + " — " + savings(first);
+  if (list.length === 1) return one;
+  return T("عندك ") + list.length + T(" حاجات مستنياك، أولها ") + (cleanTitle(first) || T("هدية من كيرو")) + ".";
+}
 function build(list) {
   var wrap = document.createElement("div");
   wrap.className = "perk-pop";
@@ -32,10 +42,7 @@ function build(list) {
       '<p class="perk-pop-fine">' + T("العرض محفوظ في حسابك، هتلاقيه في أي وقت تحت «عروضك».") + "</p>" +
     "</div>";
   wrap.querySelector(".perk-pop-title").textContent = first.title || T("عرض من كيرو");
-  var line = first.kind === "gift"
-    ? T("هدية من كيرو") + (first.note ? " — " + first.note : "")
-    : savings(first) + (first.note ? " — " + first.note : "");
-  wrap.querySelector(".perk-pop-sub").textContent = (list.length > 1 ? T("عندك ") + list.length + T(" حاجات مستنياك. ") : "") + line;
+  wrap.querySelector(".perk-pop-sub").textContent = subline(list);
   return wrap;
 }
 
