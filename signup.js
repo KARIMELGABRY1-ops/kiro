@@ -109,18 +109,33 @@ document.addEventListener("DOMContentLoaded", function () {
         page_url: f.page_url.value.trim(),
         referral_code: f.referral_code.value.trim()
       };
-      var su = await sb.auth.signUp({
-        email: email,
-        password: password,
-        options: { data: extra, emailRedirectTo: window.location.origin + window.location.pathname.replace(/signup\.html$/, "account.html") }
+      var r = await sb.rpc("signup_teacher", {
+        p_email: email,
+        p_password: password,
+        p_full_name: extra.full_name,
+        p_phone: extra.phone,
+        p_subject: extra.subject,
+        p_page_url: extra.page_url,
+        p_referral_code: extra.referral_code
       });
-      if (su.error) throw su.error;
-      if (su.data.session && su.data.user) {
-        await ensureTeacher(su.data.user, extra);
-        window.location.href = "account.html";
+      if (r.error) throw r.error;
+      var d = r.data || {};
+      if (!d.ok) {
+        var errs = {
+          email_taken: T("الإيميل ده متسجل قبل كده. ادخل من صفحة الدخول."),
+          bad_email: T("الإيميل ده مش مقبول. اتأكد إنه مكتوب صح."),
+          bad_password: T("الباسورد لازم 6 حروف أو أرقام على الأقل.")
+        };
+        if (btn) btn.disabled = false;
+        msg(errs[d.error] || T("مش قادرين نعمل الحساب دلوقتي."), true);
         return;
       }
-      msg(T("بعتنا رسالة تأكيد على ") + email + T(". افتحها واضغط اللينك، وبعدها ادخل على حسابك."));
+      var si = await sb.auth.signInWithPassword({ email: email, password: password });
+      if (si.error) {
+        msg(T("الحساب اتعمل. ادخل من صفحة الدخول بنفس الإيميل والباسورد."));
+        return;
+      }
+      window.location.href = "account.html";
       return;
     } catch (err) {
       if (btn) btn.disabled = false;
