@@ -127,19 +127,31 @@ function waPerk(p, pkg, final) {
   var isEn = document.documentElement.getAttribute("lang") === "en";
   var name = pkg.name_ar;
   var disc = p.percent ? p.percent + (isEn ? "% off" : "٪ خصم") : (p.amount ? p.amount + (isEn ? " EGP off" : " جنيه خصم") : (isEn ? "gift" : "هدية"));
-  var lines = isEn ? [
+  var gift = final === 0;
+  var label = (p.title || "").replace(/^هدية\s*[:：]\s*/, "").replace(/^Gift\s*[:：]\s*/i, "");
+  var lines = isEn ? (gift ? [
+    "Hello 👋",
+    "I'd like to claim my gift from KIRO Creative Agency: " + (label || name) + ".",
+    "Total: gift, nothing to pay.",
+    "Can we start?"
+  ] : [
     "Hello 👋",
     "I'd like to order *" + name + "* from KIRO Creative Agency.",
-    (final === 0 ? "I'd like to claim my gift from KIRO: " : "My offer: ") + (p.title || "") + (final === 0 ? "" : " (" + disc + ")"),
-    final === 0 ? "Total: gift, nothing to pay." : "Price after the discount: EGP " + final + " (was EGP " + pkg.price_egp + ").",
+    "My offer: " + (label || "") + " (" + disc + ")",
+    "Price after the discount: EGP " + final + " (was EGP " + pkg.price_egp + ").",
     "Can we start?"
+  ]) : (gift ? [
+    "السلام عليكم 👋",
+    "عايز أستلم هديتي من كيرو: " + (label || name) + ".",
+    "الإجمالي: هدية، مفيش فلوس.",
+    "ممكن نبدأ؟"
   ] : [
     "السلام عليكم 👋",
     "عايز أطلب *" + name + "* من KIRO Creative Agency.",
-    (final === 0 ? "عايز أستلم هديتي من كيرو: " : "العرض بتاعي: ") + (p.title || "") + (final === 0 ? "" : " (" + disc + ")"),
-    final === 0 ? "الإجمالي: هدية، مفيش فلوس." : "السعر بعد الخصم: " + final + " جنيه (بدل " + pkg.price_egp + ").",
+    "العرض بتاعي: " + (label || "") + " (" + disc + ")",
+    "السعر بعد الخصم: " + final + " جنيه (بدل " + pkg.price_egp + ").",
     "ممكن نبدأ؟"
-  ];
+  ]);
   return "https://wa.me/201055663606?text=" + encodeURIComponent(lines.join("\n"));
 }
 
