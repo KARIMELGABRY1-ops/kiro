@@ -1469,3 +1469,35 @@ html[lang="en"] .brand-txt small{letter-spacing:.14em}
 
 /* fixed promo band sits above the header on desktop too */
 @media(min-width:761px){.offer-band:not(.band-static)+.site-head{top:40px}}
+
+/* ---------- promo strip: always above the header, at every width ---------- */
+body:has(.offer-band:not(.band-static)) .offer-band:not(.band-static),
+body.has-band .offer-band:not(.band-static){
+  position:fixed;top:0;left:0;right:0;height:40px;border-radius:0;z-index:56;
+  display:flex;align-items:center;overflow:hidden;
+}
+body:has(.offer-band:not(.band-static)) .site-head,
+body.has-band .site-head{top:40px}
+body:has(.offer-band:not(.band-static)) .offer-band .band-track span,
+body.has-band .offer-band .band-track span{font-size:13.5px;line-height:40px}
+body:has(.offer-band:not(.band-static)) .offer-band .band-track i,
+body.has-band .offer-band .band-track i{font-size:11px;line-height:40px}
+@media(max-width:760px){
+  body:has(.offer-band:not(.band-static)) .offer-band:not(.band-static),
+  body.has-band .offer-band:not(.band-static){height:34px}
+  body:has(.offer-band:not(.band-static)) .site-head,
+  body.has-band .site-head{top:34px}
+  body:has(.offer-band:not(.band-static)) .offer-band .band-track span,
+  body.has-band .offer-band .band-track span{font-size:12px;line-height:34px}
+}
+
+body:has(.offer-band:not(.band-static)) .offer-band .band-track,
+body.has-band .offer-band .band-track{height:100%;align-items:center;gap:18px}
+body:has(.offer-band:not(.band-static)) .offer-band .band-track span,
+body.has-band .offer-band .band-track span{font-size:13px;line-height:1.25}
+body:has(.offer-band:not(.band-static)) .offer-band .band-track i,
+body.has-band .offer-band .band-track i{font-size:10px;line-height:1.25}
+@media(max-width:760px){
+  body:has(.offer-band:not(.band-static)) .offer-band .band-track span,
+  body.has-band .offer-band .band-track span{font-size:12px}
+}

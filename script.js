@@ -5,6 +5,7 @@
 
   /* header state */
   var head = document.querySelector(".site-head");
+  if (document.querySelector(".offer-band:not(.band-static)")) document.body.classList.add("has-band");
   function onScroll() {
     if (window.scrollY > 24) head.classList.add("scrolled");
     else head.classList.remove("scrolled");
