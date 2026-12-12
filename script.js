@@ -193,6 +193,65 @@
     }
   })();
 
+
+  /* work gallery: click any poster to see it full size */
+  (function () {
+    var lb = document.getElementById("lb");
+    if (!lb) return;
+    var img = document.getElementById("lbImg"),
+        cnt = document.getElementById("lbCount"),
+        items = [], idx = 0, opener = null;
+
+    function collect() {
+      items = Array.prototype.slice.call(document.querySelectorAll(".gal-item img"));
+    }
+    function show(i) {
+      if (!items.length) return;
+      idx = (i + items.length) % items.length;
+      img.src = items[idx].currentSrc || items[idx].src;
+      img.alt = items[idx].alt || "";
+      cnt.textContent = (idx + 1) + " / " + items.length;
+    }
+    function open(i, el) {
+      collect();
+      opener = el;
+      show(i);
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      document.getElementById("lbClose").focus();
+    }
+    function close() {
+      lb.hidden = true;
+      document.body.style.overflow = "";
+      img.removeAttribute("src");
+      if (opener) opener.focus();
+    }
+    document.addEventListener("click", function (e) {
+      var fig = e.target.closest ? e.target.closest(".gal-item") : null;
+      if (!fig) return;
+      e.preventDefault();
+      collect();
+      open(items.indexOf(fig.querySelector("img")), fig);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) {
+        if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("gal-item")) {
+          e.preventDefault();
+          collect();
+          open(items.indexOf(e.target.querySelector("img")), e.target);
+        }
+        return;
+      }
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") show(idx - 1);
+      else if (e.key === "ArrowLeft") show(idx + 1);
+    });
+    document.getElementById("lbClose").addEventListener("click", close);
+    document.getElementById("lbPrev").addEventListener("click", function () { show(idx - 1); });
+    document.getElementById("lbNext").addEventListener("click", function () { show(idx + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  })();
+
   /* year */
   var copy = document.querySelector(".foot-bottom span");
   if (copy) copy.textContent = copy.textContent.replace("2026", new Date().getFullYear());
