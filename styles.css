@@ -1190,7 +1190,7 @@ html[dir="rtl"] .strip-track{animation-name:stripMoveRTL2}
 .quote-form{padding:clamp(20px,2.4vw,30px)}
 .quote-form .form-note{color:rgba(248,240,228,.5);font-size:12.5px;line-height:1.6;margin-top:2px}
 /* 7. faq: readable measure instead of full-bleed rows */
-.sec>.faq-list{max-width:min(var(--max),940px)}
+.sec>.faq-list{max-width:min(var(--max),940px);margin-inline:0 auto}
 
 /* 8. paper sections: one continuous ivory, no seam between stacked sections */
 .sec.paper{background:var(--paper)}
