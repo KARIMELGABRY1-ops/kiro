@@ -220,6 +220,54 @@
     }
   })();
 
+
+  /* pointer light + card spotlight: one listener, one composited layer, fine pointers only */
+  (function () {
+    var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    var calm = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if (!fine || calm) return;
+    var light = document.createElement("div");
+    light.className = "cursor-light";
+    light.setAttribute("aria-hidden", "true");
+    document.body.appendChild(light);
+    var tx = window.innerWidth / 2, ty = window.innerHeight / 3, cx = tx, cy = ty, raf = 0, started = false, last = 0;
+    /* time-based easing: same feel at 60 Hz and 144 Hz, no frame counting */
+    function frame(now) {
+      var dt = last ? Math.min(now - last, 64) : 16.7;
+      last = now;
+      var k = 1 - Math.pow(1 - 0.16, dt / 16.7);
+      cx += (tx - cx) * k; cy += (ty - cy) * k;
+      light.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
+      if (Math.abs(tx - cx) > 0.6 || Math.abs(ty - cy) > 0.6) raf = requestAnimationFrame(frame);
+      else { raf = 0; last = 0; }
+    }
+    document.addEventListener("pointermove", function (e) {
+      if (!started) { started = true; light.classList.add("on"); }
+      tx = e.clientX; ty = e.clientY;
+      if (!raf) raf = requestAnimationFrame(frame);
+      var card = e.target.closest ? e.target.closest(".gana,.plan") : null;
+      if (card) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+        if (!card.classList.contains("lit")) card.classList.add("lit");
+      }
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { light.classList.remove("on"); }, { passive: true });
+  })();
+
+  /* pause ambient motion on the flagship card while it is off screen */
+  (function () {
+    var card = document.querySelector(".gana");
+    if (!card || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        card.classList.toggle("offscreen", !en.isIntersecting);
+      });
+    }, { rootMargin: "120px" });
+    io.observe(card);
+  })();
+
   /* work gallery: click any poster to see it full size */
   (function () {
     var lb = document.getElementById("lb");

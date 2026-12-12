@@ -1501,3 +1501,148 @@ body.has-band .offer-band .band-track i{font-size:10px;line-height:1.25}
   body:has(.offer-band:not(.band-static)) .offer-band .band-track span,
   body.has-band .offer-band .band-track span{font-size:12px}
 }
+
+/* ================= motion system ================= */
+:root{--ease-out:cubic-bezier(.2,.7,.2,1)}
+
+/* cursor light: one composited layer, fine pointers only */
+.cursor-light{
+  position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;
+  border-radius:50%;pointer-events:none;z-index:60;opacity:0;
+  transition:opacity .5s ease;
+  background:radial-gradient(circle,rgba(255,203,110,.10),rgba(255,203,110,.045) 42%,transparent 66%);
+  will-change:transform;
+}
+.cursor-light.on{opacity:1}
+
+/* ---------- flagship: باقة الجنى ---------- */
+.gana{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:26px;
+  padding:clamp(24px,3.2vw,44px) clamp(22px,3vw,42px);
+  border:1px solid rgba(var(--gold-rgb),.34);
+  background:
+    radial-gradient(120% 150% at 86% 4%,rgba(var(--gold-rgb),.17),transparent 48%),
+    radial-gradient(100% 130% at 4% 100%,rgba(var(--red-rgb),.55),transparent 62%),
+    linear-gradient(152deg,#3d0513,#1b0209 58%,#2b0411);
+  box-shadow:0 46px 100px -56px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.gana::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.42),inset 0 34px 60px -40px rgba(var(--gold-rgb),.5);
+}
+.gana-aura{
+  position:absolute;inset:-40% -18%;z-index:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(46% 62% at 32% 42%,rgba(255,214,140,.42),rgba(255,190,110,.12) 46%,transparent 72%);
+  will-change:transform;
+}
+.gana-main,.gana-side{position:relative;z-index:2}
+.gana-main h3{
+  font-size:clamp(34px,4.6vw,58px);line-height:1.02;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fff8ea,#f3d7a4 62%,#d8a75c);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 22px 60px rgba(var(--gold-rgb),.28);
+}
+.gana-badge{
+  position:relative;overflow:hidden;
+  box-shadow:0 10px 26px -12px rgba(var(--gold-rgb),.8),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.gana-badge::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 66%);
+  transform:translateX(-120%);
+}
+.gana-list li{font-size:15.5px}
+.gana-side{
+  border:1px dashed rgba(var(--gold-rgb),.45);border-radius:20px;
+  padding:clamp(16px,2vw,24px) clamp(14px,2vw,26px);
+  background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.14));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  gap:10px;
+}
+.gana-price .n{
+  font-size:clamp(52px,6.6vw,82px);
+  background:linear-gradient(180deg,#fff3d6,#f0c67c 55%,#c99342);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 30px rgba(var(--gold-rgb),.35));
+}
+.gana-places{position:relative;padding-inline:22px 16px}
+.gana-places::before{
+  content:"";position:absolute;inset-inline-start:12px;top:50%;width:6px;height:6px;margin-top:-3px;
+  border-radius:50%;background:#7d0d14;box-shadow:0 0 0 0 rgba(125,13,20,.6);
+}
+.gana-cta{position:relative;overflow:hidden;box-shadow:0 16px 40px -18px rgba(var(--gold-rgb),.85)}
+.gana-cta::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.62) 50%,transparent 68%);
+  transform:translateX(-130%);
+}
+
+/* per-card spotlight (desktop pointers only, driven by one delegated listener) */
+.gana,.plan{--mx:50%;--my:0%}
+.gana.lit::before,.plan.lit::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(240px circle at var(--mx) var(--my),rgba(255,208,130,.16),transparent 70%);
+}
+
+/* ---------- plans: hover + stagger ---------- */
+.plan-grid>.plan:nth-child(2){--d:.07s}
+.plan-grid>.plan:nth-child(3){--d:.14s}
+.plan-grid>.plan:nth-child(4){--d:.21s}
+.plan{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),border-color .5s var(--ease-out);transition-delay:var(--d,0s)}
+.plan:hover{transform:translateY(-6px);border-color:rgba(var(--gold-rgb),.6);box-shadow:0 34px 70px -40px rgba(0,0,0,.8)}
+
+/* ---------- site-wide motion ---------- */
+.btn{position:relative;overflow:hidden}
+.btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 34%,rgba(255,255,255,.34) 50%,transparent 66%);
+  transform:translateX(-130%);
+}
+.sec-head h2{position:relative}
+.sec-head h2::after{
+  content:"";position:absolute;inset-inline-start:0;bottom:-10px;height:2px;width:0;
+  background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;
+  transition:width .8s var(--ease-out);
+}
+.sec-head.in h2::after,.sec-head h2.in::after{width:64px}
+.work-grid figure,.gal-item,.person,.tier,.note-card,.why-item,.quick-card{
+  transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out),border-color .45s var(--ease-out)
+}
+.work-grid figure:hover,.gal-item:hover,.tier:hover,.note-card:hover,.why-item:hover{transform:translateY(-5px)}
+.work-grid figure img,.gal-item img{transition:transform .6s var(--ease-out),filter .6s var(--ease-out)}
+.work-grid figure:hover img,.gal-item:hover img{transform:scale(1.035)}
+
+@media (prefers-reduced-motion:no-preference){
+  .gana-aura{animation:ganaDrift 14s ease-in-out infinite alternate}
+  .gana-badge::after{animation:sheen 5.5s var(--ease-out) infinite 1.2s}
+  .gana-cta:hover::after{animation:sheen .9s var(--ease-out) 1}
+  .btn:hover::after{animation:sheen .85s var(--ease-out) 1}
+  .gana-places::before{animation:dot 2.4s ease-in-out infinite}
+  .hero-art .poster-a,.poster-a{animation:floatA 9s ease-in-out infinite}
+  .poster-b{animation:floatB 11s ease-in-out infinite}
+}
+@keyframes ganaDrift{from{transform:translate3d(-13%,0,0)}to{transform:translate3d(13%,0,0)}}
+@keyframes sheen{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+@keyframes dot{0%,100%{box-shadow:0 0 0 0 rgba(125,13,20,.55)}50%{box-shadow:0 0 0 6px rgba(125,13,20,0)}}
+@keyframes floatA{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+@keyframes floatB{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-7deg) translateY(9px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .cursor-light{display:none}
+  .gana,.plan,.work-grid figure,.gal-item,.tier,.note-card,.why-item,.btn,.sec-head h2::after{transition:none!important;animation:none!important}
+  .gana-aura{display:none}
+}
+@media (max-width:760px){
+  .gana{border-radius:20px}
+  .gana-main h3{font-size:clamp(30px,8vw,40px)}
+  .plan:hover,.work-grid figure:hover,.gal-item:hover{transform:none}
+}
+
+/* section-head underline: static line, scroll-driven where supported */
+.sec-head h2::after{width:64px}
+@supports (animation-timeline:view()){
+  .sec-head h2::after{animation:growline linear both;animation-timeline:view();animation-range:entry 8% cover 26%}
+  @keyframes growline{from{width:0}to{width:64px}}
+}
+.gana.offscreen .gana-aura,.gana.offscreen .gana-badge::after{animation-play-state:paused}
