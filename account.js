@@ -130,13 +130,13 @@ function waPerk(p, pkg, final) {
   var lines = isEn ? [
     "Hello 👋",
     "I'd like to order *" + name + "* from KIRO Creative Agency.",
-    (final === 0 ? "This is my gift from KIRO: " : "My offer: ") + (p.title || "") + " (" + disc + ")",
+    (final === 0 ? "I'd like to claim my gift from KIRO: " : "My offer: ") + (p.title || "") + (final === 0 ? "" : " (" + disc + ")"),
     final === 0 ? "Total: gift, nothing to pay." : "Price after the discount: EGP " + final + " (was EGP " + pkg.price_egp + ").",
     "Can we start?"
   ] : [
     "السلام عليكم 👋",
     "عايز أطلب *" + name + "* من KIRO Creative Agency.",
-    (final === 0 ? "دي هدية من كيرو: " : "العرض بتاعي: ") + (p.title || "") + " (" + disc + ")",
+    (final === 0 ? "عايز أستلم هديتي من كيرو: " : "العرض بتاعي: ") + (p.title || "") + (final === 0 ? "" : " (" + disc + ")"),
     final === 0 ? "الإجمالي: هدية، مفيش فلوس." : "السعر بعد الخصم: " + final + " جنيه (بدل " + pkg.price_egp + ").",
     "ممكن نبدأ؟"
   ];
@@ -172,7 +172,9 @@ async function loadPerks() {
     }
     var rows = document.createElement("div");
     rows.className = "acc-perk-rows";
-    pk.forEach(function (pkg) {
+    var pkgs = (p.kind === "gift" && p.package_id) ? pk.filter(function (x) { return x.id === p.package_id; }) : pk;
+    if (!pkgs.length) pkgs = pk;
+    pkgs.forEach(function (pkg) {
       var final = p.percent ? Math.round(pkg.price_egp * (100 - p.percent) / 100)
         : (p.amount ? Math.max(0, pkg.price_egp - p.amount) : 0);
       var row = document.createElement("div");

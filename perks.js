@@ -32,8 +32,10 @@ function build(list) {
       '<p class="perk-pop-fine">' + T("العرض محفوظ في حسابك، هتلاقيه في أي وقت تحت «عروضك».") + "</p>" +
     "</div>";
   wrap.querySelector(".perk-pop-title").textContent = first.title || T("عرض من كيرو");
-  wrap.querySelector(".perk-pop-sub").textContent = (list.length > 1 ? T("عندك ") + list.length + T(" عروض مستنياك. ") : "") +
-    savings(first) + (first.note ? " — " + first.note : "");
+  var line = first.kind === "gift"
+    ? T("هدية من كيرو") + (first.note ? " — " + first.note : "")
+    : savings(first) + (first.note ? " — " + first.note : "");
+  wrap.querySelector(".perk-pop-sub").textContent = (list.length > 1 ? T("عندك ") + list.length + T(" حاجات مستنياك. ") : "") + line;
   return wrap;
 }
 
