@@ -6,6 +6,12 @@ var sb = createClient("https://slxcpdfglnfehivzjfex.supabase.co", "sb_publishabl
 
 var $ = function (id) { return document.getElementById(id); };
 
+/* i18n: the dictionary lives inside another script's closure, so this module needs its own */
+function T(s) {
+  var en = document.documentElement.getAttribute("lang") === "en";
+  return en && window.kiroT ? window.kiroT(s) : s;
+}
+
 function msg(text, bad) {
   var el = $("suMsg");
   if (!el) return;
@@ -64,7 +70,8 @@ async function applyRefFromUrl() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  applyRefFromUrl();
+  document.documentElement.setAttribute("data-su-ready", "1");
+  try { applyRefFromUrl(); } catch (e) { console.error(e); }
 
   $("suGoogle").addEventListener("click", async function () {
     var back = window.location.origin + window.location.pathname.replace(/signup\.html$/, "account.html");
@@ -75,10 +82,14 @@ document.addEventListener("DOMContentLoaded", function () {
   $("suForm").addEventListener("submit", async function (e) {
     e.preventDefault();
     var f = e.target;
-    var email = f.email.value.trim();
-    var password = f.password.value;
-    msg(T("لحظة…"));
+    var btn = f.querySelector(".su-submit");
     try {
+      var email = f.email.value.trim();
+      var password = f.password.value;
+      if (!email) throw new Error(T("اكتب الإيميل الأول."));
+      if (!password || password.length < 6) throw new Error(T("الباسورد لازم 6 حروف أو أرقام على الأقل."));
+      msg(T("لحظة…"));
+      if (btn) btn.disabled = true;
       var extra = {
         full_name: f.full_name.value.trim(),
         phone: f.phone.value.trim(),
@@ -98,10 +109,15 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       msg(T("بعتنا رسالة تأكيد على ") + email + T(". افتحها واضغط اللينك، وبعدها ادخل على حسابك."));
-      f.querySelector(".su-submit").disabled = true;
+      return;
     } catch (err) {
+      if (btn) btn.disabled = false;
       msg((err && err.message) ? err.message : T("حصلت مشكلة، جرّب تاني."), true);
     }
+  });
+
+  window.addEventListener("error", function (ev) {
+    if (ev && ev.message) msg(T("حصلت مشكلة في الصفحة: ") + ev.message, true);
   });
 
   sb.auth.getSession().then(function (r) {

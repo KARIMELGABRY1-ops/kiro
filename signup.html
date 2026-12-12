@@ -120,6 +120,21 @@
   </div>
 </footer>
 <script src="script.js?v=af0a2dc8"></script>
-<script type="module" src="signup.js?v=697605c2"></script>
+<script type="module" src="signup.js?v=604bfc26"></script>
+<script>
+(function () {
+  var t = setTimeout(function () {
+    if (document.documentElement.getAttribute("data-su-ready") === "1") return;
+    var el = document.getElementById("suMsg");
+    if (!el) return;
+    var en = document.documentElement.getAttribute("lang") === "en";
+    el.textContent = en
+      ? "The form didn\u2019t load. Refresh the page, or message us on WhatsApp and we\u2019ll open your account."
+      : "الفورم مش اشتغل. حدّث الصفحة، أو كلّمنا على واتساب وإحنا نفتحلك الحساب.";
+    el.hidden = false;
+    el.className = "su-msg bad";
+  }, 10000);
+})();
+</script>
 </body>
 </html>
