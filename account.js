@@ -150,12 +150,12 @@ async function loadAdmin() {
     return '<option value="' + t.id + '">' + t.name + " — " + (t.points_total || 0) + " نقطة</option>";
   }).join("");
   ["accAwardTeacher", "accOffTeacher", "accDiscTeacher"].forEach(function (id) {
-    if ($(id)) $(id).innerHTML = tOpts || '<option value="">No teachers</option>';
+    if ($(id)) $(id).innerHTML = tOpts || '<option value="">' + T("مفيش مدرسين") + '</option>';
   });
   if ($("accAwardService")) {
     $("accAwardService").innerHTML = services.map(function (s) {
       return '<option value="' + s.id + '">' + s.name_ar + " — " + s.price_egp + " جنيه</option>";
-    }).join("") || '<option value="">No services</option>';
+    }).join("") || '<option value="">' + T("مفيش خدمات") + '</option>';
   }
 
   /* teacher directory */
@@ -163,7 +163,7 @@ async function loadAdmin() {
   if (tb) {
     tb.innerHTML = "";
     var rows = (dir && dir.data) || [];
-    if (!rows.length) { tb.innerHTML = '<tr><td colspan="8">No teachers yet.</td></tr>'; }
+    if (!rows.length) { tb.innerHTML = '<tr><td colspan="8">' + T("مفيش مدرسين لسه.") + '</td></tr>'; }
     rows.forEach(function (t) {
       var tr = document.createElement("tr");
       var cells = [t.full_name || "—", t.phone || "—", t.subject || "—", t.email || "—",
@@ -192,12 +192,12 @@ async function loadAdmin() {
   var ul = $("accPending");
   if (ul) {
     ul.innerHTML = "";
-    if (!pRows.length) { ul.innerHTML = '<li class="acc-empty">No referrals waiting.</li>'; }
+    if (!pRows.length) { ul.innerHTML = '<li class="acc-empty">' + T("مفيش ترشيحات مستنية.") + '</li>'; }
     pRows.forEach(function (r) {
       var n = nm[r.id] || {};
       var li = document.createElement("li");
       li.innerHTML = '<span class="who"></span><select class="pkg">' + options + "</select>" +
-                     '<input class="amt" inputmode="numeric" placeholder=T("المبلغ")><button class="mini">أكّد</button>';
+                     '<input class="amt" inputmode="numeric" placeholder="' + T("المبلغ") + '"><button class="mini">أكّد</button>';
       li.querySelector(".who").textContent = (n.referrer || "—") + " ← " + (n.referred || r.referral_code || "—");
       var sel = li.querySelector(".pkg"), amt = li.querySelector(".amt"), btn = li.querySelector(".mini");
       sel.addEventListener("change", function () {
@@ -242,7 +242,7 @@ async function loadAdmin() {
   if (cpnList) {
     cpnList.innerHTML = "";
     var cr = (cpn && cpn.data) || [];
-    if (!cr.length) { cpnList.innerHTML = '<li class="acc-empty">No coupons yet.</li>'; }
+    if (!cr.length) { cpnList.innerHTML = '<li class="acc-empty">' + T("مفيش كوبونات لسه.") + '</li>'; }
     cr.forEach(function (c) {
       var li = document.createElement("li");
       li.innerHTML = '<b></b><span></span><button class="mini">رسالة</button><button class="mini">' + (c.is_active ? T("إيقاف") : T("تشغيل")) + "</button>";
@@ -289,7 +289,7 @@ async function loadAdmin() {
   if (offList) {
     offList.innerHTML = "";
     var or = (offs && offs.data) || [];
-    if (!or.length) { offList.innerHTML = '<li class="acc-empty">No offers yet.</li>'; }
+    if (!or.length) { offList.innerHTML = '<li class="acc-empty">' + T("مفيش عروض لسه.") + '</li>'; }
     or.forEach(function (o) {
       var li = document.createElement("li");
       li.innerHTML = "<b></b><span></span>";
