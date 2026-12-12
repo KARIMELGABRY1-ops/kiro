@@ -1794,3 +1794,9 @@ html[data-theme="light"] .poster-d::after{
 .acc-dir tbody tr:hover{background:rgba(var(--gold-rgb),.06)}
 .acc-dir-wrap{overscroll-behavior-x:contain}
 .acc-box.is-admin{max-width:1120px}
+
+/* signup code step */
+.su-code-hint{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:14px}
+.su-code-hint b{color:var(--cream);direction:ltr;display:inline-block}
+#suCode{letter-spacing:.28em;font-size:20px;text-align:center;font-weight:700}
+#suResend{margin-top:12px}

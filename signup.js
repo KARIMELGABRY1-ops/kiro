@@ -24,6 +24,19 @@ function friendly(err) {
   return (err && err.message) ? err.message : T("حصلت مشكلة، جرّب تاني.");
 }
 
+var PENDING = null;
+
+function showCodeStep(email) {
+  var f = $("suForm"), c = $("suCodeForm");
+  if (c) {
+    c.hidden = false;
+    if ($("suCodeMail")) $("suCodeMail").textContent = email;
+    var inp = $("suCode"); if (inp) { inp.value = ""; setTimeout(function () { inp.focus(); }, 120); }
+  }
+  if (f) f.hidden = true;
+  msg("");
+}
+
 function msg(text, bad) {
   var el = $("suMsg");
   if (!el) return;
@@ -109,37 +122,56 @@ document.addEventListener("DOMContentLoaded", function () {
         page_url: f.page_url.value.trim(),
         referral_code: f.referral_code.value.trim()
       };
-      var r = await sb.rpc("signup_teacher", {
-        p_email: email,
-        p_password: password,
-        p_full_name: extra.full_name,
-        p_phone: extra.phone,
-        p_subject: extra.subject,
-        p_page_url: extra.page_url,
-        p_referral_code: extra.referral_code
-      });
-      if (r.error) throw r.error;
-      var d = r.data || {};
-      if (!d.ok) {
-        var errs = {
-          email_taken: T("الإيميل ده متسجل قبل كده. ادخل من صفحة الدخول."),
-          bad_email: T("الإيميل ده مش مقبول. اتأكد إنه مكتوب صح."),
-          bad_password: T("الباسورد لازم 6 حروف أو أرقام على الأقل.")
-        };
-        if (btn) btn.disabled = false;
-        msg(errs[d.error] || T("مش قادرين نعمل الحساب دلوقتي."), true);
-        return;
-      }
-      var si = await sb.auth.signInWithPassword({ email: email, password: password });
-      if (si.error) {
-        msg(T("الحساب اتعمل. ادخل من صفحة الدخول بنفس الإيميل والباسورد."));
-        return;
-      }
-      window.location.href = "account.html";
+      var sent = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, data: extra } });
+      if (sent.error) throw sent.error;
+      PENDING = { email: email, password: password, extra: extra };
+      showCodeStep(email);
       return;
     } catch (err) {
       if (btn) btn.disabled = false;
       msg(friendly(err), true);
+    }
+  });
+
+  var cf = $("suCodeForm");
+  if (cf) cf.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var btn = cf.querySelector(".su-submit");
+    try {
+      var code = ($("suCode").value || "").trim().replace(/\s+/g, "");
+      if (!PENDING) throw new Error(T("الصفحة اتحدثت. ابعت الكود تاني من الأول."));
+      if (code.length < 6) throw new Error(T("اكتب الكود اللي وصلك على الإيميل."));
+      msg("", false);
+      if (btn) btn.disabled = true;
+      var v = await sb.auth.verifyOtp({ email: PENDING.email, token: code, type: "email" });
+      if (v.error) throw v.error;
+      if (!v.data || !v.data.user) throw new Error(T("الكود مش صح. جرّب تاني."));
+      await ensureTeacher(v.data.user, PENDING.extra);
+      window.location.href = "account.html";
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      var cm = $("suCodeMsg");
+      if (cm) {
+        var em = ((err && err.message) || "").toLowerCase();
+        cm.textContent = (em.indexOf("expired") > -1 || em.indexOf("invalid") > -1)
+          ? T("الكود مش صح أو انتهت مدته. ابعت كود جديد.")
+          : friendly(err);
+        cm.hidden = false; cm.className = "su-msg bad";
+      }
+    }
+  });
+
+  var rs = $("suResend");
+  if (rs) rs.addEventListener("click", async function () {
+    if (!PENDING) return;
+    rs.disabled = true; rs.textContent = T("بنبعت…");
+    var r = await sb.auth.signInWithOtp({ email: PENDING.email, options: { shouldCreateUser: true, data: PENDING.extra } });
+    rs.disabled = false; rs.textContent = T("ابعت الكود تاني");
+    var cm = $("suCodeMsg");
+    if (cm) {
+      cm.hidden = false;
+      cm.className = "su-msg" + (r.error ? " bad" : "");
+      cm.textContent = r.error ? friendly(r.error) : T("بعتنا كود جديد على نفس الإيميل.");
     }
   });
 
