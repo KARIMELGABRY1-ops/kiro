@@ -1785,3 +1785,11 @@ html[data-theme="light"] .poster-d::after{
   border:1px solid rgba(200,160,110,.35);background:rgba(120,20,30,.16)}
 .acc-loading-fail a{color:var(--gold,#d9a86c);text-decoration:underline}
 [data-theme="light"] .acc-loading-fail{background:rgba(120,20,30,.06);border-color:rgba(120,20,30,.22)}
+
+/* admin panel: the directory needs width, the selects need room for a name */
+.acc-dash.is-admin{max-width:1080px}
+.acc-admin .acc-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.acc-admin .acc-grid select{min-width:170px}
+.acc-dir{min-width:860px}
+.acc-dir tbody tr:hover{background:rgba(var(--gold-rgb),.06)}
+.acc-dir-wrap{overscroll-behavior-x:contain}
