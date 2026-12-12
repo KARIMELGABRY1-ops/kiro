@@ -1728,3 +1728,19 @@ html[data-theme="light"] .pref-login:hover{color:#7d0d14;border-color:rgba(138,1
 html[data-theme="light"] .plan-grid::before{
   background:radial-gradient(58% 100% at 50% 100%,rgba(201,161,92,.20),transparent 74%);
 }
+/* ---------- clean depth for the package trio ---------- */
+.plan{box-shadow:0 18px 38px -28px rgba(0,0,0,.55)}
+.plan:hover{box-shadow:0 22px 44px -28px rgba(0,0,0,.58)}
+.plan-featured{box-shadow:0 26px 56px -34px rgba(0,0,0,.60)}
+.plan.lit{box-shadow:0 22px 44px -28px rgba(0,0,0,.58),0 0 0 1px rgba(var(--gold-rgb),.55)}
+html[data-theme="light"] .plan{box-shadow:0 14px 30px -24px rgba(40,5,16,.26)}
+html[data-theme="light"] .plan:hover{box-shadow:0 18px 36px -26px rgba(40,5,16,.28)}
+html[data-theme="light"] .plan-featured{box-shadow:0 20px 44px -30px rgba(40,5,16,.30)}
+html[data-theme="light"] .plan.lit{box-shadow:0 18px 36px -26px rgba(40,5,16,.28),0 0 0 1px rgba(138,15,22,.42)}
+.plan-grid::before{
+  inset:auto 2% -34px;height:58%;
+  background:radial-gradient(50% 60% at 50% 38%,rgba(var(--gold-rgb),.15),rgba(var(--gold-rgb),.05) 52%,transparent 76%);
+}
+html[data-theme="light"] .plan-grid::before{
+  background:radial-gradient(50% 60% at 50% 38%,rgba(201,161,92,.18),rgba(201,161,92,.06) 52%,transparent 78%);
+}
