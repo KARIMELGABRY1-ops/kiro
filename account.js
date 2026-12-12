@@ -20,8 +20,8 @@ function code() {
   for (var i = 0; i < 6; i++) s += a[buf[i] % a.length];
   return "K-" + s;
 }
-var STATUS = { pending: "قيد المراجعة", approved: "معتمد", blocked: "موقوف" };
-var REF_STATUS = { pending: "مستني الدفع", confirmed: "اتأكد — النقطة اتحسبت", credited: "اتأكد — النقطة اتحسبت" };
+var STATUS = { pending: T("قيد المراجعة"), approved: T("معتمد"), blocked: T("موقوف") };
+var REF_STATUS = { pending: T("مستني الدفع"), confirmed: T("اتأكد — النقطة اتحسبت"), credited: T("اتأكد — النقطة اتحسبت") };
 
 function list(el, rows, empty, render) {
   if (!el) return;
@@ -51,60 +51,60 @@ async function loadDashboard(row, user, subs) {
 
   $("accCopy").onclick = function () {
     if (navigator.clipboard) navigator.clipboard.writeText(row.referral_code || "");
-    $("accCopy").textContent = "اتنسخ";
-    setTimeout(function () { $("accCopy").textContent = "انسخ الكود"; }, 1600);
+    $("accCopy").textContent = T("اتنسخ");
+    setTimeout(function () { $("accCopy").textContent = T("انسخ الكود"); }, 1600);
   };
   $("accCopyLink").onclick = function () {
     if (navigator.clipboard) navigator.clipboard.writeText(link);
-    $("accCopyLink").textContent = "اتنسخ";
-    setTimeout(function () { $("accCopyLink").textContent = "انسخ اللينك"; }, 1600);
+    $("accCopyLink").textContent = T("اتنسخ");
+    setTimeout(function () { $("accCopyLink").textContent = T("انسخ اللينك"); }, 1600);
   };
 
   var refs = (await sb.rpc("my_referrals")).data || [];
   $("accRefs").textContent = refs.filter(function (r) { return r.status === "confirmed" || r.confirmed_at; }).length;
-  list($("accRefList"), refs, "مفيش ترشيحات لسه.", function (r) {
-    var st = r.status === "confirmed" && r.source === "code_activation" ? "اتفعّل — النقطة اتحسبت" : (REF_STATUS[r.status] || r.status);
-    var who = r.referred_name || r.referred_code || "مدرس";
-    var extra = r.package_name ? " — " + r.package_name + " " + (r.amount_paid_egp || 0) + " جنيه" : "";
+  list($("accRefList"), refs, T("مفيش ترشيحات لسه."), function (r) {
+    var st = r.status === "confirmed" && r.source === "code_activation" ? T("اتفعّل — النقطة اتحسبت") : (REF_STATUS[r.status] || r.status);
+    var who = r.referred_name || r.referred_code || T("مدرس");
+    var extra = r.package_name ? " — " + r.package_name + " " + (r.amount_paid_egp || 0) + T(" جنيه") : "";
     return [who, st + extra];
   });
 
   var offers = (await sb.rpc("my_offers")).data || [];
-  list($("accOfferList"), offers, "مفيش عروض لسه.", function (o) {
-    var v = o.percent ? o.percent + "٪ خصم" : (o.amount_egp ? o.amount_egp + " جنيه خصم" : "عرض");
-    return [o.title || "عرض", v + (o.note ? " — " + o.note : "")];
+  list($("accOfferList"), offers, T("مفيش عروض لسه."), function (o) {
+    var v = o.percent ? o.percent + T("٪ خصم") : (o.amount_egp ? o.amount_egp + T(" جنيه خصم") : T("عرض"));
+    return [o.title || T("عرض"), v + (o.note ? " — " + o.note : "")];
   });
 
   var rws = (await sb.rpc("my_rewards")).data || [];
   $("accRewards").textContent = rws.filter(function (w) { return w.status !== "cancelled"; }).length;
-  list($("accRewardList"), rws, "مفيش مكافآت لسه.", function (w) {
-    var st = w.status === "delivered" ? "اتسلّمت" : w.status === "cancelled" ? "ملغية" : "قيد التنفيذ";
-    return [w.label || "مكافأة", st + " — " + (w.points_spent || 0) + " نقطة"];
+  list($("accRewardList"), rws, T("مفيش مكافآت لسه."), function (w) {
+    var st = w.status === "delivered" ? T("اتسلّمت") : w.status === "cancelled" ? T("ملغية") : T("قيد التنفيذ");
+    return [w.label || T("مكافأة"), st + " — " + (w.points_spent || 0) + T(" نقطة")];
   });
 
   subs = subs || [];
   $("accSubs").textContent = subs.filter(function (x) { return x.status === "reserved" || x.status === "active"; }).length;
-  list($("accSubList"), subs, "مفيش باقات لسه.", function (s) {
-    var st = s.status === "active" ? "شغالة" : s.status === "reserved" ? "محجوزة" : s.status === "completed" ? "خلصت" : "ملغية";
-    return [(s.packages && s.packages.name_ar) || "باقة", (s.price_paid_egp || 0).toLocaleString("en-US") + " جنيه — " + st];
+  list($("accSubList"), subs, T("مفيش باقات لسه."), function (s) {
+    var st = s.status === "active" ? T("شغالة") : s.status === "reserved" ? T("محجوزة") : s.status === "completed" ? T("خلصت") : T("ملغية");
+    return [(s.packages && s.packages.name_ar) || T("باقة"), (s.price_paid_egp || 0).toLocaleString("en-US") + T(" جنيه — ") + st];
   });
 
   var act = $("accActBtn");
   if (act) act.onclick = async function () {
     var m = $("accActMsg");
     var c = ($("accActCode").value || "").trim().toUpperCase();
-    if (!c) { msg(m, "اكتب الكود الأول.", true); return; }
-    act.disabled = true; act.textContent = "بنفعّل…";
+    if (!c) { msg(m, T("اكتب الكود الأول."), true); return; }
+    act.disabled = true; act.textContent = T("بنفعّل…");
     var r = await sb.rpc("activate_referral_code", { p_code: c });
-    act.disabled = false; act.textContent = "فعّل الكود";
-    if (r.error) { msg(m, "مش قادرين نفعّل الكود دلوقتي: " + r.error.message, true); return; }
+    act.disabled = false; act.textContent = T("فعّل الكود");
+    if (r.error) { msg(m, T("مش قادرين نفعّل الكود دلوقتي: ") + r.error.message, true); return; }
     var d = r.data || {};
     if (!d.ok) {
-      var errs = { code_not_found: "الكود مش موجود. راجع الحروف.", self: "ده كودك انت.", already: "انت متسجل بترشيح قبل كده.", no_teacher: "كمّل بيانات حسابك الأول." };
-      msg(m, errs[d.error] || "مش قادرين نفعّل الكود.", true);
+      var errs = { code_not_found: T("الكود مش موجود. راجع الحروف."), self: T("ده كودك انت."), already: T("انت متسجل بترشيح قبل كده."), no_teacher: T("كمّل بيانات حسابك الأول.") };
+      msg(m, errs[d.error] || T("مش قادرين نفعّل الكود."), true);
       return;
     }
-    msg(m, "اتفعّل. اتسجل باسم " + (d.referrer || "المدرس") + " والنقطة اتحسبت على طول.");
+    msg(m, T("اتفعّل. اتسجل باسم ") + (d.referrer || T("المدرس")) + T(" والنقطة اتحسبت على طول."));
     $("accActCode").value = "";
     refresh();
   };
@@ -112,8 +112,8 @@ async function loadDashboard(row, user, subs) {
 
 /* ---------- admin ---------- */
 function couponMessage(c) {
-  var pct = c.percent ? c.percent + "٪" : "";
-  return "أهلاً 👋\nمعاك كود خصم " + pct + " على خدمات وباقات KIRO Creative Agency.\nالكود: " + c.code + "\nقولّي عليه وانت بتحجز وأنا أخصمها ليك على طول.";
+  var pct = c.percent ? c.percent + T("٪") : "";
+  return T("أهلاً 👋\nمعاك كود خصم ") + pct + T(" على خدمات وباقات KIRO Creative Agency.\nالكود: ") + c.code + T("\nقولّي عليه وانت بتحجز وأنا أخصمها ليك على طول.");
 }
 
 async function loadAdmin() {
@@ -132,7 +132,7 @@ async function loadAdmin() {
     sb.rpc("admin_coupons"),
     sb.rpc("admin_offers")
   ]);
-  if (dir.error) { msg($("accMsg"), "لوحة الإدارة مش متاحة للحساب ده.", true); return; }
+  if (dir.error) { msg($("accMsg"), T("لوحة الإدارة مش متاحة للحساب ده."), true); return; }
   box.hidden = false;
 
   var teachers = (tch && tch.data) || [];
@@ -141,12 +141,12 @@ async function loadAdmin() {
     return '<option value="' + t.id + '">' + t.name + " — " + (t.points_total || 0) + " نقطة</option>";
   }).join("");
   ["accAwardTeacher", "accOffTeacher", "accDiscTeacher"].forEach(function (id) {
-    if ($(id)) $(id).innerHTML = tOpts || '<option value="">مفيش مدرسين</option>';
+    if ($(id)) $(id).innerHTML = tOpts || '<option value="">No teachers</option>';
   });
   if ($("accAwardService")) {
     $("accAwardService").innerHTML = services.map(function (s) {
       return '<option value="' + s.id + '">' + s.name_ar + " — " + s.price_egp + " جنيه</option>";
-    }).join("") || '<option value="">مفيش خدمات</option>';
+    }).join("") || '<option value="">No services</option>';
   }
 
   /* teacher directory */
@@ -154,7 +154,7 @@ async function loadAdmin() {
   if (tb) {
     tb.innerHTML = "";
     var rows = (dir && dir.data) || [];
-    if (!rows.length) { tb.innerHTML = '<tr><td colspan="8">مفيش مدرسين لسه.</td></tr>'; }
+    if (!rows.length) { tb.innerHTML = '<tr><td colspan="8">No teachers yet.</td></tr>'; }
     rows.forEach(function (t) {
       var tr = document.createElement("tr");
       var cells = [t.full_name || "—", t.phone || "—", t.subject || "—", t.email || "—",
@@ -165,7 +165,7 @@ async function loadAdmin() {
       var td = document.createElement("td");
       if (t.page_url) {
         var a = document.createElement("a");
-        a.href = t.page_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "الصفحة";
+        a.href = t.page_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = T("الصفحة");
         td.appendChild(a);
       } else { td.textContent = "—"; }
       tr.appendChild(td);
@@ -183,12 +183,12 @@ async function loadAdmin() {
   var ul = $("accPending");
   if (ul) {
     ul.innerHTML = "";
-    if (!pRows.length) { ul.innerHTML = '<li class="acc-empty">مفيش ترشيحات مستنية.</li>'; }
+    if (!pRows.length) { ul.innerHTML = '<li class="acc-empty">No referrals waiting.</li>'; }
     pRows.forEach(function (r) {
       var n = nm[r.id] || {};
       var li = document.createElement("li");
       li.innerHTML = '<span class="who"></span><select class="pkg">' + options + "</select>" +
-                     '<input class="amt" inputmode="numeric" placeholder="المبلغ"><button class="mini">أكّد</button>';
+                     '<input class="amt" inputmode="numeric" placeholder=T("المبلغ")><button class="mini">أكّد</button>';
       li.querySelector(".who").textContent = (n.referrer || "—") + " ← " + (n.referred || r.referral_code || "—");
       var sel = li.querySelector(".pkg"), amt = li.querySelector(".amt"), btn = li.querySelector(".mini");
       sel.addEventListener("change", function () {
@@ -197,11 +197,11 @@ async function loadAdmin() {
       });
       btn.addEventListener("click", async function () {
         var pkg = sel.value, amount = parseInt(amt.value, 10);
-        if (!pkg || !amount) { btn.textContent = "ناقص"; return; }
+        if (!pkg || !amount) { btn.textContent = T("ناقص"); return; }
         btn.disabled = true; btn.textContent = "…";
         var rpc = await sb.rpc("admin_confirm_referral", { p_ref: r.id, p_package: pkg, p_amount: amount });
-        if (rpc.error) { btn.textContent = "خطأ"; btn.disabled = false; return; }
-        btn.textContent = "اتأكد";
+        if (rpc.error) { btn.textContent = T("خطأ"); btn.disabled = false; return; }
+        btn.textContent = T("اتأكد");
         setTimeout(function () { refresh(); }, 900);
       });
       ul.appendChild(li);
@@ -213,17 +213,17 @@ async function loadAdmin() {
   if (awardBtn) awardBtn.onclick = async function () {
     var m = $("accAwardMsg");
     var t = $("accAwardTeacher").value, s = $("accAwardService").value;
-    if (!t || !s) { msg(m, "اختار مدرس وخدمة.", true); return; }
+    if (!t || !s) { msg(m, T("اختار مدرس وخدمة."), true); return; }
     awardBtn.disabled = true; awardBtn.textContent = "…";
     var r = await sb.rpc("admin_award_service", { p_teacher: t, p_service: s, p_note: ($("accAwardNote").value || "").trim() });
-    awardBtn.disabled = false; awardBtn.textContent = "امنح الخدمة";
-    if (r.error) { msg(m, "مش اتحفظ: " + r.error.message, true); return; }
+    awardBtn.disabled = false; awardBtn.textContent = T("امنح الخدمة");
+    if (r.error) { msg(m, T("مش اتحفظ: ") + r.error.message, true); return; }
     var d = r.data || {};
     if (!d.ok) {
-      msg(m, d.error === "not_enough_points" ? ("المدرس عنده " + (d.points || 0) + " نقطة بس، محتاج ١٠.") : "مش قادرين نمنح الخدمة.", true);
+      msg(m, d.error === "not_enough_points" ? (T("المدرس عنده ") + (d.points || 0) + T(" نقطة بس، محتاج ١٠.")) : T("مش قادرين نمنح الخدمة."), true);
       return;
     }
-    msg(m, "اتمنحت: " + d.service + ". فاضل للمدرس " + d.points_left + " نقطة.");
+    msg(m, T("اتمنحت: ") + d.service + T(". فاضل للمدرس ") + d.points_left + T(" نقطة."));
     $("accAwardNote").value = "";
     setTimeout(function () { refresh(); }, 900);
   };
@@ -233,19 +233,19 @@ async function loadAdmin() {
   if (cpnList) {
     cpnList.innerHTML = "";
     var cr = (cpn && cpn.data) || [];
-    if (!cr.length) { cpnList.innerHTML = '<li class="acc-empty">مفيش كوبونات لسه.</li>'; }
+    if (!cr.length) { cpnList.innerHTML = '<li class="acc-empty">No coupons yet.</li>'; }
     cr.forEach(function (c) {
       var li = document.createElement("li");
-      li.innerHTML = '<b></b><span></span><button class="mini">رسالة</button><button class="mini">' + (c.is_active ? "إيقاف" : "تشغيل") + "</button>";
-      li.querySelector("b").textContent = c.code + " — " + c.percent + "٪";
-      li.querySelector("span").textContent = (c.teacher_name || "لكل المدرسين") + (c.is_active ? "" : " · موقوف");
+      li.innerHTML = '<b></b><span></span><button class="mini">رسالة</button><button class="mini">' + (c.is_active ? T("إيقاف") : T("تشغيل")) + "</button>";
+      li.querySelector("b").textContent = c.code + " — " + c.percent + T("٪");
+      li.querySelector("span").textContent = (c.teacher_name || T("لكل المدرسين")) + (c.is_active ? "" : T(" · موقوف"));
       li.querySelectorAll(".mini")[0].onclick = function () {
         show($("accCpnMsgBox"), true);
         $("accCpnMsg").value = couponMessage(c);
         $("accCpnCopy").onclick = function () {
           if (navigator.clipboard) navigator.clipboard.writeText($("accCpnMsg").value);
-          $("accCpnCopy").textContent = "اتنسخت";
-          setTimeout(function () { $("accCpnCopy").textContent = "انسخ الرسالة"; }, 1600);
+          $("accCpnCopy").textContent = T("اتنسخت");
+          setTimeout(function () { $("accCpnCopy").textContent = T("انسخ الرسالة"); }, 1600);
         };
       };
       li.querySelectorAll(".mini")[1].onclick = async function () {
@@ -260,15 +260,15 @@ async function loadAdmin() {
     var m = $("accCpnMsgBox");
     var c = ($("accCpnCode").value || "").trim().toUpperCase();
     var pct = parseInt($("accCpnPercent").value, 10);
-    if (!c || !pct) { show(m, true); $("accCpnMsg").value = "اكتب الكود ونسبة الخصم."; return; }
+    if (!c || !pct) { show(m, true); $("accCpnMsg").value = T("اكتب الكود ونسبة الخصم."); return; }
     cpnSave.disabled = true; cpnSave.textContent = "…";
     var r = await sb.rpc("admin_create_coupon", { p_code: c, p_percent: pct, p_teacher: null, p_note: ($("accCpnNote").value || "").trim() });
-    cpnSave.disabled = false; cpnSave.textContent = "أنشئ كوبون";
-    if (r.error) { show(m, true); $("accCpnMsg").value = "مش اتحفظ: " + r.error.message; return; }
+    cpnSave.disabled = false; cpnSave.textContent = T("أنشئ كوبون");
+    if (r.error) { show(m, true); $("accCpnMsg").value = T("مش اتحفظ: ") + r.error.message; return; }
     var d = r.data || {};
     if (!d.ok) {
       show(m, true);
-      $("accCpnMsg").value = d.error === "code_exists" ? "الكود موجود قبل كده." : "مش قادرين نحفظ الكوبون.";
+      $("accCpnMsg").value = d.error === "code_exists" ? T("الكود موجود قبل كده.") : T("مش قادرين نحفظ الكوبون.");
       return;
     }
     $("accCpnCode").value = ""; $("accCpnPercent").value = ""; $("accCpnNote").value = "";
@@ -280,20 +280,20 @@ async function loadAdmin() {
   if (offList) {
     offList.innerHTML = "";
     var or = (offs && offs.data) || [];
-    if (!or.length) { offList.innerHTML = '<li class="acc-empty">مفيش عروض لسه.</li>'; }
+    if (!or.length) { offList.innerHTML = '<li class="acc-empty">No offers yet.</li>'; }
     or.forEach(function (o) {
       var li = document.createElement("li");
       li.innerHTML = "<b></b><span></span>";
-      var v = o.percent ? o.percent + "٪" : (o.amount_egp ? o.amount_egp + " جنيه" : "");
+      var v = o.percent ? o.percent + T("٪") : (o.amount_egp ? o.amount_egp + T(" جنيه") : "");
       li.querySelector("b").textContent = (o.teacher_name || "—") + " — " + o.title;
-      li.querySelector("span").textContent = (v + (o.note ? " · " + o.note : "") + (o.is_active ? "" : " · موقوف"));
+      li.querySelector("span").textContent = (v + (o.note ? " · " + o.note : "") + (o.is_active ? "" : T(" · موقوف")));
       offList.appendChild(li);
     });
   }
   var offSave = $("accOffSave");
   if (offSave) offSave.onclick = async function () {
     var t = $("accOffTeacher").value, title = ($("accOffTitle").value || "").trim();
-    if (!t || !title) { alert("اختار مدرس واكتب اسم العرض."); return; }
+    if (!t || !title) { alert(T("اختار مدرس واكتب اسم العرض.")); return; }
     offSave.disabled = true; offSave.textContent = "…";
     var r = await sb.rpc("admin_create_offer", {
       p_teacher: t, p_title: title,
@@ -301,8 +301,8 @@ async function loadAdmin() {
       p_amount: parseInt($("accOffAmount").value, 10) || 0,
       p_note: ($("accOffNote").value || "").trim()
     });
-    offSave.disabled = false; offSave.textContent = "احفظ العرض";
-    if (r.error) { alert("مش اتحفظ: " + r.error.message); return; }
+    offSave.disabled = false; offSave.textContent = T("احفظ العرض");
+    if (r.error) { alert(T("مش اتحفظ: ") + r.error.message); return; }
     $("accOffTitle").value = ""; $("accOffPercent").value = ""; $("accOffAmount").value = ""; $("accOffNote").value = "";
     refresh();
   };
@@ -311,10 +311,10 @@ async function loadAdmin() {
   if ($("accDiscSave")) $("accDiscSave").onclick = async function () {
     var m = $("accDiscMsg");
     var pct = parseInt($("accDiscPercent").value, 10);
-    if (!teachers.length || !pct) { msg(m, "اختار مدرس واكتب نسبة الخصم.", true); return; }
+    if (!teachers.length || !pct) { msg(m, T("اختار مدرس واكتب نسبة الخصم."), true); return; }
     var r = await sb.rpc("admin_set_discount", { p_teacher: $("accDiscTeacher").value, p_percent: pct, p_note: ($("accDiscNote").value || "").trim() });
-    if (r.error) { msg(m, "مش اتحفظ: " + r.error.message, true); return; }
-    msg(m, "الخصم اتحفظ.");
+    if (r.error) { msg(m, T("مش اتحفظ: ") + r.error.message, true); return; }
+    msg(m, T("الخصم اتحفظ."));
     $("accDiscPercent").value = ""; $("accDiscNote").value = "";
   };
 }
@@ -346,7 +346,7 @@ async function refresh() {
   }
   var user = sess.user;
   var res = await sb.from("teacher_dashboard").select("*").eq("user_id", user.id).limit(1);
-  if (res.error) { msg($("accMsg"), "مش قادرين نقرا حسابك دلوقتي: " + res.error.message, true); show($("accSignin"), true); return; }
+  if (res.error) { msg($("accMsg"), T("مش قادرين نقرا حسابك دلوقتي: ") + res.error.message, true); show($("accSignin"), true); return; }
   if (res.data && res.data.length) {
     var adm = await sb.from("admins").select("user_id").limit(1);
     var isAdmin = !(adm.error || !adm.data || !adm.data.length);
@@ -379,19 +379,19 @@ document.addEventListener("DOMContentLoaded", function () {
   var btn = $("accGoogle");
   if (btn) btn.addEventListener("click", async function () {
     msg($("accMsg"), "");
-    btn.disabled = true; btn.textContent = "بنجهّز الدخول…";
+    btn.disabled = true; btn.textContent = T("بنجهّز الدخول…");
     var back = window.location.origin + window.location.pathname;
     var r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back, queryParams: { prompt: "select_account" } } });
-    if (r.error) { msg($("accMsg"), "الدخول مش شغال دلوقتي: " + r.error.message, true); btn.disabled = false; btn.textContent = "الدخول بحساب جوجل"; }
+    if (r.error) { msg($("accMsg"), T("الدخول مش شغال دلوقتي: ") + r.error.message, true); btn.disabled = false; btn.textContent = T("الدخول بحساب جوجل"); }
   });
 
   var form = $("accForm");
   if (form) form.addEventListener("submit", async function (e) {
     e.preventDefault();
     var fm = $("accFormMsg");
-    show(fm, true); fm.className = "acc-msg"; fm.textContent = "بنحفظ…";
+    show(fm, true); fm.className = "acc-msg"; fm.textContent = T("بنحفظ…");
     var sess = (await sb.auth.getSession()).data.session;
-    if (!sess) { fm.className = "acc-msg bad"; fm.textContent = "لازم تدخل تاني."; return; }
+    if (!sess) { fm.className = "acc-msg bad"; fm.textContent = T("لازم تدخل تاني."); return; }
     var payload = {
       user_id: sess.user.id,
       full_name: form.full_name.value.trim(),
@@ -403,7 +403,7 @@ document.addEventListener("DOMContentLoaded", function () {
     };
     var typedRef = (form.referral_code && form.referral_code.value || "").trim().toUpperCase();
     var ins = await sb.from("teachers").insert(payload).select("id").limit(1);
-    if (ins.error) { fm.className = "acc-msg bad"; fm.textContent = "مش قادرين نحفظ: " + ins.error.message; return; }
+    if (ins.error) { fm.className = "acc-msg bad"; fm.textContent = T("مش قادرين نحفظ: ") + ins.error.message; return; }
     if (typedRef) {
       var refId = (await sb.rpc("referrer_id", { p_code: typedRef })).data;
       if (refId && refId !== ins.data[0].id) {
@@ -417,7 +417,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
     try { localStorage.removeItem("kiro_ref"); } catch (e) {}
-    fm.textContent = "اتحفظ. بنجهّز لوحتك…";
+    fm.textContent = T("اتحفظ. بنجهّز لوحتك…");
     await refresh();
   });
 

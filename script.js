@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var T = function (s) { return window.kiroT ? window.kiroT(s) : s; };
   var PHONE = "201055663606";
 
   /* header state */
@@ -89,14 +90,14 @@
         return;
       }
       var lines = [
-        "السلام عليكم، عايز عرض سعر لباقة إدارة صفحة.",
-        "الاسم: " + name,
-        "المادة: " + (get("subject") || "—"),
-        "الصفحة: " + (get("page") || "—"),
-        "الباقة: " + (get("plan") || "مش متأكد لسه")
+        T("السلام عليكم، عايز عرض سعر لباقة إدارة صفحة."),
+        T("الاسم: ") + name,
+        T("المادة: ") + (get("subject") || "—"),
+        T("الصفحة: ") + (get("page") || "—"),
+        T("الباقة: ") + T(get("plan") || "مش متأكد لسه")
       ];
       var note = get("note");
-      if (note) lines.push("ملاحظات: " + note);
+      if (note) lines.push(T("ملاحظات: ") + note);
       window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
     });
   }
@@ -148,7 +149,7 @@
       qty.value = n;
       var r = rate(n);
       if (qtyVal) qtyVal.textContent = n;
-      rateEl.textContent = "سعر البوستر: " + r + " جنيه";
+      rateEl.textContent = T("سعر البوستر: ") + r + T(" جنيه");
       totalEl.textContent = (n * r).toLocaleString("en-US");
       if (tiers) {
         var t = n <= 5 ? 1 : (n <= 20 ? 2 : 3);
@@ -171,6 +172,7 @@
       window.location.href = "order.html?qty=" + n;
     });
     render();
+    document.addEventListener("kiro:lang", render);
   })();
 
   /* order page: carry the calculator hand-off and the chosen package */
@@ -182,7 +184,7 @@
       var r = qtyParam <= 5 ? 150 : (qtyParam <= 20 ? 100 : 75);
       var noteEl = form.querySelector('textarea[name="note"]');
       if (noteEl && !noteEl.value) {
-        noteEl.value = "عايز " + qtyParam + " بوستر — الإجمالي " + (qtyParam * r).toLocaleString("en-US") + " جنيه حسب الحاسبة.";
+        noteEl.value = T("عايز ") + qtyParam + T(" بوستر — الإجمالي ") + (qtyParam * r).toLocaleString("en-US") + T(" جنيه حسب الحاسبة.");
       }
     }
     var planParam = params.get("plan");
@@ -193,6 +195,29 @@
     }
   })();
 
+
+
+  /* theme + language preferences */
+  (function () {
+    var root = document.documentElement;
+    var tb = document.getElementById("themeBtn");
+    var lb = document.getElementById("langBtn");
+    if (tb) {
+      tb.setAttribute("aria-pressed", root.getAttribute("data-theme") === "light" ? "true" : "false");
+      tb.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        tb.setAttribute("aria-pressed", next === "light" ? "true" : "false");
+        try { localStorage.setItem("kiro-theme", next); } catch (e) {}
+      });
+    }
+    if (lb) {
+      lb.addEventListener("click", function () {
+        var next = root.getAttribute("lang") === "en" ? "ar" : "en";
+        if (window.kiroLang) window.kiroLang(next);
+      });
+    }
+  })();
 
   /* work gallery: click any poster to see it full size */
   (function () {

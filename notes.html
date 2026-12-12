@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var q=new URLSearchParams(location.search),d=document.documentElement,t=q.get("theme")||localStorage.getItem("kiro-theme")||"dark",l=q.get("lang")||localStorage.getItem("kiro-lang")||"ar";d.setAttribute("data-theme",t==="light"?"light":"dark");d.setAttribute("lang",l==="en"?"en":"ar");d.setAttribute("dir",l==="en"?"ltr":"rtl");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
 <title>تنسيق الملازم — KIRO Creative Agency</title>
 <meta name="description" content="تنسيق صفحات الملازم من 20 جنيه للصفحة، وغلاف الملزمة 100 جنيه، وتسليم PDF جاهز للطباعة.">
 <meta property="og:title" content="تنسيق الملازم — KIRO Creative Agency">
@@ -10,8 +11,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=3ccc1bbd">
+<link rel="stylesheet" href="styles.css?v=a8669eb2">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<script src="i18n.js?v=1" defer></script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -40,8 +42,15 @@
     <a class="on" href="notes.html">ملازم</a>
     <a href="work.html">أعمالنا</a>
     <a href="faq.html">أسئلة</a>
-  <a href="signup.html">حساب جديد</a><a href="login.html">حسابي</a></nav>
-  <a class="btn btn-line" href="order.html">اطلب دلوقتي</a>
+  </nav>
+  <a class="btn btn-line" href="https://wa.me/201055663606?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">اطلب دلوقتي</a>
+  <div class="prefs">
+    <button class="pref-btn" id="langBtn" type="button" aria-label="Switch to English" title="العربي / English"><span class="pref-txt" data-ar="EN" data-en="ع">EN</span></button>
+    <button class="pref-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" title="دارك / لايت" aria-pressed="false">
+      <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.8 6.8 0 0 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
   <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
 </header>
 <main>
@@ -70,7 +79,7 @@
   </div>
 </section><section class="page-cta"><div class="page-cta-in">
 <p>جاهز تبدأ؟</p>
-<a class="btn btn-gold" href="order.html">اطلب دلوقتي</a>
+<a class="btn btn-gold" href="https://wa.me/201055663606?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">اطلب دلوقتي</a>
 <a class="btn btn-ghost" href="calc.html">احسب سعر البوسترات</a></div></section>
 </main>
 <footer class="site-foot">
@@ -86,6 +95,6 @@
     <span>الأسعار بالجنيه المصري · الجيزة، مصر</span>
   </div>
 </footer>
-<script src="script.js?v=48f6a894"></script>
+<script src="script.js?v=7c3f4d84"></script>
 </body>
 </html>

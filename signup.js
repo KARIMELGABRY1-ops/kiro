@@ -21,7 +21,7 @@ async function ensureTeacher(user, extra) {
   var code = "K-" + Math.random().toString(36).slice(2, 8).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
   var payload = {
     user_id: user.id,
-    full_name: (extra.full_name || (user.user_metadata && user.user_metadata.full_name) || user.email || "مدرس").trim(),
+    full_name: (extra.full_name || (user.user_metadata && user.user_metadata.full_name) || user.email || T("مدرس")).trim(),
     email: user.email,
     phone: extra.phone || null,
     subject: extra.subject || null,
@@ -59,7 +59,7 @@ async function applyRefFromUrl() {
   var name = (who && who.data) ? who.data : "";
   var banner = document.createElement("p");
   banner.className = "su-ref-banner";
-  banner.textContent = name ? ("انت جاي بترشيح من " + name + " — الترشيح هيتسجل باسمه لما تعمل الحساب.") : ("كود الترشيح " + ref + " هيتسجل مع حسابك.");
+  banner.textContent = name ? (T("انت جاي بترشيح من ") + name + T(" — الترشيح هيتسجل باسمه لما تعمل الحساب.")) : (T("كود الترشيح ") + ref + T(" هيتسجل مع حسابك."));
   f.insertBefore(banner, f.firstChild);
 }
 
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
   $("suGoogle").addEventListener("click", async function () {
     var back = window.location.origin + window.location.pathname.replace(/signup\.html$/, "account.html");
     var r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back, queryParams: { prompt: "select_account" } } });
-    if (r.error) msg("التسجيل بجوجل مش شغال دلوقتي: " + r.error.message, true);
+    if (r.error) msg(T("التسجيل بجوجل مش شغال دلوقتي: ") + r.error.message, true);
   });
 
   $("suForm").addEventListener("submit", async function (e) {
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var f = e.target;
     var email = f.email.value.trim();
     var password = f.password.value;
-    msg("لحظة…");
+    msg(T("لحظة…"));
     try {
       var extra = {
         full_name: f.full_name.value.trim(),
@@ -97,14 +97,14 @@ document.addEventListener("DOMContentLoaded", function () {
         window.location.href = "account.html";
         return;
       }
-      msg("بعتنا رسالة تأكيد على " + email + ". افتحها واضغط اللينك، وبعدها ادخل على حسابك.");
+      msg(T("بعتنا رسالة تأكيد على ") + email + T(". افتحها واضغط اللينك، وبعدها ادخل على حسابك."));
       f.querySelector(".su-submit").disabled = true;
     } catch (err) {
-      msg((err && err.message) ? err.message : "حصلت مشكلة، جرّب تاني.", true);
+      msg((err && err.message) ? err.message : T("حصلت مشكلة، جرّب تاني."), true);
     }
   });
 
   sb.auth.getSession().then(function (r) {
-    if (r.data && r.data.session) msg("انت داخل بالفعل. تقدر تروح لحسابك على طول.");
+    if (r.data && r.data.session) msg(T("انت داخل بالفعل. تقدر تروح لحسابك على طول."));
   });
 });

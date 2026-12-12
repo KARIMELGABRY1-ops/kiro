@@ -69,20 +69,18 @@ function isEmail(v) { return v.indexOf("@") > -1; }
 function digits(v) { return (v || "").replace(/[^0-9]/g, ""); }
 
 function setLang(lang) {
-  LANG = lang;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll("[data-ar]").forEach(function (el) {
-    el.textContent = el.getAttribute("data-" + lang) || el.textContent;
-  });
-  document.querySelectorAll("[data-ar-ph]").forEach(function (el) {
-    el.placeholder = el.getAttribute("data-" + lang + "-ph") || el.placeholder;
-  });
+  LANG = lang === "en" ? "en" : "ar";
+  if (window.kiroLang) window.kiroLang(LANG);
   document.querySelectorAll(".login-lang-btn").forEach(function (b) {
-    b.classList.toggle("on", b.getAttribute("data-lang") === lang);
+    b.classList.toggle("on", b.getAttribute("data-lang") === LANG);
   });
-  try { localStorage.setItem("kiro_lang", lang); } catch (e) {}
 }
+document.addEventListener("kiro:lang", function (e) {
+  LANG = e.detail;
+  document.querySelectorAll(".login-lang-btn").forEach(function (b) {
+    b.classList.toggle("on", b.getAttribute("data-lang") === LANG);
+  });
+});
 
 document.addEventListener("DOMContentLoaded", async function () {
   try {
@@ -90,8 +88,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (s0 && s0.data && s0.data.session) { window.location.replace("account.html"); return; }
   } catch (e) {}
   try {
-    var saved = localStorage.getItem("kiro_lang");
-    if (saved === "en") setLang("en");
+    if (window.kiroLangNow) LANG = window.kiroLangNow();
   } catch (e) {}
   document.querySelectorAll(".login-lang-btn").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
