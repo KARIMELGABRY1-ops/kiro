@@ -199,7 +199,22 @@
         </div>
         <p class="acc-msg" id="accDiscMsg" hidden></p>
 
-        <h4 class="acc-admin-h">كل المدرسين</h4>
+        
+        <h4 class="acc-admin-h">هدايا لمدرس</h4>
+        <div class="acc-grid">
+          <select id="accGiftTeacher"></select>
+          <select id="accGiftKind">
+            <option value="package">باقة كاملة</option>
+            <option value="service">خدمة فردية</option>
+          </select>
+          <select id="accGiftPackage"></select>
+          <select id="accGiftService" hidden></select>
+          <input id="accGiftNote" placeholder="ملاحظة (اختياري)">
+          <button class="mini" id="accGiftSave" type="button">امنح الهدية</button>
+        </div>
+        <p class="acc-msg" id="accGiftMsg" hidden></p>
+        <ul id="accGiftList"><li class="acc-empty">مفيش هدايا لسه.</li></ul>
+<h4 class="acc-admin-h">كل المدرسين</h4>
         <div class="acc-dir-wrap">
           <table class="acc-dir" id="accDir">
             <thead><tr><th>الاسم</th><th>الموبايل</th><th>المادة</th><th>الإيميل</th><th>الباقة</th><th>النقاط</th><th>الحالة</th><th>الصفحة</th></tr></thead>
@@ -231,7 +246,7 @@
   </div>
 </footer>
 <script src="script.js?v=af0a2dc8"></script>
-<script type="module" src="account.js?v=804347d6"></script>
+<script type="module" src="account.js?v=63a9bf9c"></script>
 <script>
 (function () {
   var t = setTimeout(function () {

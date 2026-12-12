@@ -314,6 +314,55 @@ async function loadAdmin() {
     setTimeout(function () { refresh(); }, 900);
   };
 
+
+  /* gifts */
+  if ($("accGiftTeacher")) {
+    $("accGiftTeacher").innerHTML = tOpts || '<option value="">' + T("مفيش مدرسين") + "</option>";
+    $("accGiftPackage").innerHTML = ((pkgs && pkgs.data) || []).map(function (p) {
+      return '<option value="' + p.id + '">' + p.name_ar + " — " + p.price_egp + T(" جنيه") + "</option>";
+    }).join("") || '<option value="">' + T("مفيش باقات") + "</option>";
+    $("accGiftService").innerHTML = services.map(function (s2) {
+      return '<option value="' + s2.id + '">' + s2.name_ar + " — " + s2.price_egp + T(" جنيه") + "</option>";
+    }).join("") || '<option value="">' + T("مفيش خدمات") + "</option>";
+    $("accGiftKind").addEventListener("change", function () {
+      var isPkg = this.value === "package";
+      $("accGiftPackage").hidden = !isPkg;
+      $("accGiftService").hidden = isPkg;
+    });
+  }
+  var giftSave = $("accGiftSave");
+  if (giftSave) giftSave.onclick = async function () {
+    var m = $("accGiftMsg");
+    var t = $("accGiftTeacher").value, kind = $("accGiftKind").value;
+    var pkg = kind === "package" ? $("accGiftPackage").value : null;
+    var svc = kind === "service" ? $("accGiftService").value : null;
+    if (!t || (kind === "package" && !pkg) || (kind === "service" && !svc)) { msg(m, T("اختار مدرس واللي هتدهوله."), true); return; }
+    giftSave.disabled = true; giftSave.textContent = "…";
+    var r = await sb.rpc("admin_gift_grant", { p_teacher: t, p_kind: kind, p_package: pkg, p_service: svc, p_label: null, p_note: ($("accGiftNote").value || "").trim() });
+    giftSave.disabled = false; giftSave.textContent = T("امنح الهدية");
+    if (r.error) { msg(m, T("مش اتحفظ: ") + r.error.message, true); return; }
+    var d = r.data || {};
+    if (!d.ok) { msg(m, d.error === "not_admin" ? T("الحساب ده مش إدمن.") : T("مش قادرين نمنح الهدية."), true); return; }
+    msg(m, T("الهدية اتمنحت. هتظهرله أول ما يفتح حسابه."));
+    $("accGiftNote").value = "";
+    setTimeout(function () { refresh(); }, 900);
+  };
+
+  /* gift list */
+  var giftList = $("accGiftList");
+  if (giftList) {
+    giftList.innerHTML = "";
+    var gr = ((await sb.rpc("admin_gifts")).data) || [];
+    if (!gr.length) { giftList.innerHTML = '<li class="acc-empty">' + T("مفيش هدايا لسه.") + "</li>"; }
+    gr.forEach(function (g) {
+      var li = document.createElement("li");
+      li.innerHTML = "<b></b><span></span>";
+      li.querySelector("b").textContent = g.teacher_name || "—";
+      li.querySelector("span").textContent = g.label + (g.status === "used" ? T(" · اتسلّمت") : T(" · مستنية"));
+      giftList.appendChild(li);
+    });
+  }
+
   /* coupons */
   var cpnList = $("accCpnList");
   if (cpnList) {
