@@ -1845,7 +1845,7 @@ html[data-theme="light"] .poster-d::after{
   .burger{flex:0 0 44px;width:44px;min-width:44px;order:-1;margin-inline:0 4px}
   .brand{flex:0 1 auto;min-width:0}
   .prefs{flex:0 0 auto}
-  .nav{max-height:100dvh;overflow:auto}
+  .nav{inset:0;height:100dvh;max-height:100dvh;overflow:auto;background:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.5)}
   .sec>.reel-show{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 16px 24px;width:100%;max-width:100%}
   .sec>.reel-show .reel-copy{width:100%;min-width:0}
   .sec>.reel-show .reel-phone{width:min(70vw,260px)}
