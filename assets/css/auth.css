@@ -1,0 +1,35 @@
+/* KIRO V2 — sign in and create account. One card, the same fields, both pages. */
+.a-shell { min-height: 70vh; display: grid; place-items: center; padding-block: var(--s-8); }
+.a-card {
+  width: min(540px, 100%); background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r-lg); padding: var(--s-6); display: grid; gap: var(--s-4);
+}
+.a-card h1 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0; }
+.a-card .a-lede { color: var(--text-2); margin: 0; font-size: var(--fs-sm); line-height: var(--lh-body); }
+.a-field { display: grid; gap: 6px; }
+.a-field > label { font-size: var(--fs-sm); font-weight: 700; color: var(--text-2); }
+.a-field input {
+  width: 100%; min-height: 48px; padding: 0 var(--s-4); color: var(--text);
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm);
+  font: 500 var(--fs-sm)/1.2 var(--font-ui);
+}
+.a-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.a-field input[aria-invalid="true"] { border-color: #b23b3b; }
+.a-pass { position: relative; }
+.a-pass input { padding-inline-end: 52px; }
+.a-eye {
+  position: absolute; inset-inline-end: 6px; inset-block-start: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 0;
+  color: var(--text-2); cursor: pointer; border-radius: var(--r-sm);
+}
+.a-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3); font-size: var(--fs-sm); color: var(--text-2); }
+.a-row label { display: inline-flex; align-items: center; gap: 8px; }
+.a-link { color: var(--accent); background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+.a-btn { width: 100%; }
+.a-msg { font-size: var(--fs-sm); line-height: 1.5; margin: 0; color: var(--text-2); }
+.a-msg.bad { color: #ff9a9a; }
+.a-alt { margin: 0; text-align: center; font-size: var(--fs-sm); color: var(--text-2); }
+.a-alt a { color: var(--accent); }
+.a-code { display: grid; gap: var(--s-4); }
+.a-code input { text-align: center; letter-spacing: .4em; font-size: var(--fs-md); }
+[data-theme="light"] .a-msg.bad { color: #a3231f; }
