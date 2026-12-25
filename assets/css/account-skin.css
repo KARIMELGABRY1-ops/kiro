@@ -1,50 +1,110 @@
-/* KIRO V2 — the account page keeps its markup and its module; this file puts it on the
-   new palette, type and radii without touching a single id. Loaded after styles.css. */
+/* KIRO V2 — account page. Standalone: this page no longer loads styles.css.
+   Every id and every call account.js makes is untouched; this file only styles
+   the markup that is already there. */
+/* the page hides whole blocks with the hidden attribute; a display rule in a class
+   selector outranks the browser default, so state has to win explicitly */
+.acc-box [hidden], .acc-dash [hidden], .acc-admin [hidden], [hidden] { display: none !important; }
 
 body { background: var(--bg); color: var(--text); font-family: var(--font-ui); }
-.site-head { background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
-.site-head .brand-txt b { font-family: var(--font-display); color: var(--text); }
-.nav a { color: var(--text-2); }
-.nav a:hover, .nav a[aria-current] { color: var(--accent); }
-.pref-btn { border-color: var(--line); color: var(--text-2); background: transparent; }
-.pref-btn:hover { border-color: var(--accent); color: var(--text); }
-
-.sec.account { padding-block: var(--s-8); }
-.sec-head h1, .sec-head h2, .account h1, .account h2 {
-  font-family: var(--font-display); letter-spacing: var(--tracking-display); color: var(--text);
+/* the site header is fixed, so this page clears it the way the other pages do */
+.sec.account { padding-block: var(--s-8); padding-block-start: 104px; }
+@media (max-width: 700px) { .sec.account { padding-block-start: 92px; } }
+.sec-head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+.sec-head .num { font: 700 var(--fs-xs)/1 var(--font-ui); color: var(--accent); letter-spacing: var(--tracking-label); }
+.sec-head h2 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0; color: var(--text); }
+.sec-head p { margin: 0; color: var(--text-2); }
+.acc-box { display: grid; gap: var(--s-4); max-width: 920px; }
+.acc-loading, .acc-signin, .acc-form, .acc-dash {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: var(--s-5); color: var(--text);
 }
-.sec-head p { color: var(--text-2); }
-
-.acc-grid { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.acc-teacher, .acc-stat, .acc-list, .mini, .acc-admin-h {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text);
+.acc-loading { color: var(--text-3); }
+.acc-signin h3, .acc-form h3 { font-family: var(--font-display); font-size: var(--fs-h3); margin: 0 0 var(--s-2); }
+.acc-signin p, .acc-form p { color: var(--text-2); margin: 0 0 var(--s-3); }
+.acc-fine { font-size: var(--fs-xs); color: var(--text-3); }
+.acc-fine a { color: var(--accent); }
+.acc-form { display: grid; gap: var(--s-3); }
+.acc-form label { display: grid; gap: 6px; font-size: var(--fs-sm); color: var(--text-2); }
+.acc-form input, .acc-grid input, .acc-grid select, .acc-grid textarea, .acc-act input, .acc-cpn-msg textarea {
+  width: 100%; min-height: 44px; padding: 0 var(--s-3); color: var(--text);
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm);
+  font: 500 var(--fs-sm)/1.2 var(--font-ui);
 }
-.acc-stat b, .acc-stat .num { color: var(--accent); font-family: var(--font-ui); }
-.acc-empty { color: var(--text-3); }
-.acc-msg { border-radius: var(--r-sm); }
-.acc-msg.bad, .acc-msg.err { color: #ff9a9a; }
-.acc-ref-row code, code { background: var(--bg-2); border-radius: 6px; color: var(--text); }
-
+.acc-form input:focus-visible, .acc-grid input:focus-visible, .acc-grid select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn {
-  font: 700 var(--fs-sm)/1 var(--font-ui); border-radius: var(--r-sm);
-  min-height: 44px; padding-inline: var(--s-4); border: 1px solid var(--line);
-  background: var(--bg-2); color: var(--text); cursor: pointer; text-decoration: none;
+  font: 700 var(--fs-sm)/1 var(--font-ui); border-radius: var(--r-sm); min-height: 44px;
+  padding-inline: var(--s-4); border: 1px solid var(--line); background: var(--bg-2);
+  color: var(--text); cursor: pointer; text-decoration: none;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
 .btn:hover { border-color: var(--accent); }
 .btn-gold { background: var(--accent); border-color: var(--accent); color: #120208; }
 .btn-gold:hover { background: var(--accent-hi); border-color: var(--accent-hi); }
 .btn-line { background: transparent; }
-.btn-ghost { background: transparent; border-color: var(--line); color: var(--text-2); }
-
-input, select, textarea {
-  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm);
-  color: var(--text); min-height: 46px; padding: 0 var(--s-3); font: 500 var(--fs-sm)/1.2 var(--font-ui);
+.btn-ghost { background: transparent; color: var(--text-2); }
+.mini {
+  font: 700 var(--fs-xs)/1 var(--font-ui); min-height: 38px; padding-inline: var(--s-3);
+  border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--accent);
+  color: #120208; cursor: pointer;
 }
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-label { color: var(--text-2); font-size: var(--fs-sm); }
+.mini:hover { background: var(--accent-hi); }
+.acc-dash { display: grid; gap: var(--s-4); }
+.acc-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.acc-hello { display: flex; align-items: center; gap: var(--s-3); }
+.acc-ava { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(var(--accent-rgb), .16); color: var(--accent); font-weight: 800; }
+.acc-hello b { display: block; font-size: var(--fs-md); }
+.acc-hello small { color: var(--text-3); }
+.acc-badge { font: 700 var(--fs-xs)/1 var(--font-ui); padding: 8px 12px; border-radius: 999px;
+  background: rgba(var(--accent-rgb), .14); color: var(--accent); border: 1px solid rgba(var(--accent-rgb), .3); }
+.acc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s-3); }
+.acc-stat { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); }
+.acc-stat small { display: block; color: var(--text-3); font-size: var(--fs-xs); margin-bottom: 6px; }
+.acc-stat b { font-size: var(--fs-h3); color: var(--accent); }
+.acc-ref { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); display: grid; gap: var(--s-2); }
+/* value on the inline-start, its button on the inline-end, same width on every row */
+.acc-ref-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); }
+.acc-ref-row b { font-family: var(--font-ui); letter-spacing: .08em; color: var(--text);
+  min-width: 6ch; text-align: start; overflow-wrap: anywhere; }
+.acc-ref-row .btn { width: 148px; min-width: 148px; justify-content: center; }
+/* on a phone the value needs the whole width, so the button sits under it, still full width */
+@media (max-width: 560px) {
+  .acc-ref-row { grid-template-columns: 1fr; }
+  .acc-ref-row .btn { width: 100%; min-width: 0; }
+}
+.acc-act { display: grid; gap: var(--s-2); }
+.acc-list { display: grid; gap: var(--s-2); }
+.acc-list h4 { margin: 0; font-size: var(--fs-sm); color: var(--text-2); }
+.acc-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.acc-list li { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text); }
+.acc-empty { color: var(--text-3); }
+.acc-msg { font-size: var(--fs-sm); color: var(--text-2); margin: 0; }
+.acc-msg.bad, .acc-msg.err { color: #ff9a9a; }
+[data-theme="light"] .acc-msg.bad, [data-theme="light"] .acc-msg.err { color: #a3231f; }
+.acc-perks { display: grid; gap: var(--s-3); border-top: 1px solid var(--line); padding-top: var(--s-4); }
+.acc-perks-h { font-family: var(--font-display); font-size: var(--fs-h3); margin: 0; }
+.acc-guide { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); }
+.acc-guide h4 { margin: 0 0 var(--s-2); font-size: var(--fs-sm); color: var(--accent); }
+.acc-guide ol { margin: 0; padding-inline-start: 20px; color: var(--text-2); }
+.acc-guide-note { color: var(--text-3); font-size: var(--fs-xs); margin: var(--s-2) 0 0; }
+.acc-perk-list { display: grid; gap: 8px; }
+.acc-admin { display: grid; gap: var(--s-3); border-top: 1px solid var(--line); padding-top: var(--s-4); }
+.acc-admin h3 { font-family: var(--font-display); font-size: var(--fs-h3); margin: 0; }
+.acc-admin-h { font-size: var(--fs-sm); color: var(--accent); margin: var(--s-3) 0 0; }
+.acc-admin-p { color: var(--text-2); font-size: var(--fs-sm); margin: 0; }
+.acc-admin ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.acc-admin li { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.acc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--s-2); align-items: center; }
+.acc-cpn-msg { display: grid; gap: var(--s-2); }
+.acc-cpn-msg small { color: var(--text-3); }
+.acc-cpn-msg textarea { min-height: 70px; padding: var(--s-2); }
+.acc-dir-wrap { overflow-x: auto; }
+.acc-dir { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.acc-dir th, .acc-dir td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); color: var(--text-2); }
+.acc-dir th { color: var(--text-3); font-weight: 700; font-size: var(--fs-xs); }
 
-.offer-band { background: rgba(var(--accent-rgb), .08); border-block: 1px solid var(--line); color: var(--text-2); }
-.site-foot { border-top: 1px solid var(--line); color: var(--text-2); }
-.site-foot a { color: var(--text-2); }
-.site-foot a:hover { color: var(--accent); }
+/* the offer strip, in the new type scale */
+.acc-offer { background: rgba(var(--accent-rgb), .1); border-block: 1px solid var(--line); }
+.acc-offer .k-marquee-track { padding-block: 10px; align-items: center; }
+.acc-offer span { font: 700 var(--fs-xs)/1 var(--font-ui); color: var(--accent); white-space: nowrap; }
+.acc-offer i { color: var(--accent); opacity: .6; font-style: normal; }

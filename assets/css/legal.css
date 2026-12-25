@@ -1,0 +1,15 @@
+/* KIRO V2 — privacy page. Text only, so it stands on its own with the site stack. */
+body { background: var(--bg); color: var(--text); font-family: var(--font-ui); }
+.sec.legal { padding-block: var(--s-8); padding-block-start: 104px; }
+@media (max-width: 700px) { .sec.legal { padding-block-start: 92px; } }
+.sec-head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+.sec-head .num { color: var(--accent); font-size: var(--fs-xs); letter-spacing: var(--tracking-label); }
+.sec-head h2 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0; }
+.sec-head p { margin: 0; color: var(--text-2); }
+.legal-body { max-width: 68ch; display: grid; gap: var(--s-3); color: var(--text-2); line-height: var(--lh-body); }
+.legal-body h3 { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--text); margin: var(--s-4) 0 0; }
+.legal-body p { margin: 0; }
+.legal-body ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.legal-lead { color: var(--text); font-size: var(--fs-md); }
+.legal-fine { font-size: var(--fs-xs); color: var(--text-3); border-top: 1px solid var(--line); padding-top: var(--s-3); margin-top: var(--s-4); }
+.legal-body a { color: var(--accent); }
