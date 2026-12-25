@@ -146,6 +146,12 @@ document.addEventListener("DOMContentLoaded", function () {
       var v = await sb.auth.verifyOtp({ email: PENDING.email, token: code, type: "email" });
       if (v.error) throw v.error;
       if (!v.data || !v.data.user) throw new Error(T("الكود مش صح. جرّب تاني."));
+      /* The account is created by the emailed code, which leaves it with no password.
+         Set the one the visitor typed, so email + password works on login.html later. */
+      if (PENDING.password) {
+        var pw = await sb.auth.updateUser({ password: PENDING.password });
+        if (pw.error) throw pw.error;
+      }
       await ensureTeacher(v.data.user, PENDING.extra);
       window.location.href = "account.html";
     } catch (err) {

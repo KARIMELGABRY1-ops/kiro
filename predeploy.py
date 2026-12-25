@@ -46,6 +46,19 @@ for p in pages:
         if was - cur != sav:
             errors.append('%s: saving %d wrong (%d - %d)' % (os.path.basename(p), sav, was, cur))
 
+
+# price cards (V2 markup): price, struck price and stated saving must agree,
+# and the struck price must be approved too
+for p in pages:
+    html = open(p, encoding='utf-8').read()
+    for m in re.finditer(r'<div class="k-price"><b>([\d,]+)</b><span class="cur">جنيه</span><s>([\d,]+)</s><span class="save"[^>]*>توفير ([\d,]+)</span>', html):
+        cur, was, sav = (int(x.replace(',','')) for x in m.groups())
+        name = os.path.basename(p)
+        if was - cur != sav:
+            errors.append('%s: saving %d wrong (%d - %d)' % (name, sav, was, cur))
+        for v in (cur, was):
+            if v not in APPROVED: errors.append('%s: unapproved card price %d' % (name, v))
+
 print('prices on site:', sorted(seen))
 print('ERRORS', len(errors))
 for e in errors: print('  !', e)
