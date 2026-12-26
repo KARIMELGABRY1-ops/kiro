@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  window.__kiroMotion = true;
   var T = function (s) { return window.kiroT ? window.kiroT(s) : s; };
   var PHONE = "201055663606";
 
@@ -329,4 +330,31 @@
   /* year */
   var copy = document.querySelector(".foot-bottom span");
   if (copy) copy.textContent = copy.textContent.replace("2026", new Date().getFullYear());
+})();
+
+/* ---------- motion: numbers count up once, where a number is the point ---------- */
+(function () {
+  var nums = document.querySelectorAll(".price b .n");
+  if (!nums.length || !("IntersectionObserver" in window)) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function run(el) {
+    var target = parseInt((el.textContent || "").replace(/[^\d]/g, ""), 10);
+    if (!isFinite(target) || target <= 0 || reduce) return;
+    var t0 = null, dur = 1100;
+    el.textContent = "0";
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * e));
+      if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(target);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { io.unobserve(en.target); run(en.target); }
+    });
+  }, { threshold: 0.6 });
+  nums.forEach(function (el) { io.observe(el); });
 })();

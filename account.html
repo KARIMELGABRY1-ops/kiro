@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){try{var q=new URLSearchParams(location.search),d=document.documentElement,t=q.get("theme")||localStorage.getItem("kiro-theme")||"dark",l=q.get("lang")||localStorage.getItem("kiro-lang")||"ar";d.setAttribute("data-theme",t==="light"?"light":"dark");d.setAttribute("lang",l==="en"?"en":"ar");d.setAttribute("dir",l==="en"?"ltr":"rtl");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add("js");window.setTimeout(function(){if(!window.__kiroMotion)d.classList.add("nomotion");},2500);try{var q=new URLSearchParams(location.search),t=q.get("theme")||localStorage.getItem("kiro-theme")||"dark",l=q.get("lang")||localStorage.getItem("kiro-lang")||"ar";d.setAttribute("data-theme",t==="light"?"light":"dark");d.setAttribute("lang",l==="en"?"en":"ar");d.setAttribute("dir",l==="en"?"ltr":"rtl");}catch(e){d.setAttribute("data-theme","dark");}})();</script>
 <title>حساب المدرس — KIRO Creative Agency</title>
 <meta name="description" content="ادخل بحساب جوجل تشوف باقتك ونقاطك وكود الترشيح بتاعك.">
 <meta property="og:title" content="حساب المدرس — KIRO Creative Agency">
@@ -11,9 +11,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=oldlook1">
+<link rel="stylesheet" href="styles.css?v=oldlook2">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-<script src="i18n.js?v=oldlook1" defer></script>
+<script src="i18n.js?v=oldlook2" defer></script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -246,8 +246,8 @@
     <span>الأسعار بالجنيه المصري · الجيزة، مصر</span>
   </div>
 </footer>
-<script src="script.js?v=oldlook1"></script>
-<script type="module" src="account.js?v=oldlook1"></script>
+<script src="script.js?v=oldlook2"></script>
+<script type="module" src="account.js?v=oldlook2"></script>
 <script>
 (function () {
   var t = setTimeout(function () {
@@ -262,6 +262,6 @@
   document.addEventListener("kiro:acc-ready", function () { clearTimeout(t); });
 })();
 </script>
-<script type="module" src="perks.js?v=oldlook1"></script>
+<script type="module" src="perks.js?v=oldlook2"></script>
 </body>
 </html>
