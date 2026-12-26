@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,448 +11,491 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/motion.css">
-<link rel="stylesheet" href="assets/css/home.css">
-<noscript><style>[data-reveal],[data-reveal-group]>*,[data-intro]{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
-<script src="i18n.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=oldlook1">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<script src="i18n.js?v=oldlook1" defer></script>
 </head>
 <body>
-<a class="k-skip" href="#main">تخطَّ إلى المحتوى</a>
-<div class="k-grain" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
-<header class="k-head-bar">
-  <a class="k-brand" href="index.html" aria-label="KIRO Creative Agency">
+<header class="site-head" id="top">
+  <a class="brand" href="index.html" aria-label="KIRO Creative Agency">
     <img src="assets/img/logo.png" alt="" width="42" height="42">
-    <span><b>KIRO</b><small>Creative Agency</small></span>
+    <span class="brand-txt"><b>KIRO</b><small>Creative Agency</small></span>
   </a>
-  <nav class="k-nav" aria-label="التنقل">
+  <nav class="nav" id="nav">
     <a href="packages.html">الباقات</a>
     <a href="services.html">خدمات فردية</a>
     <a href="reels.html">ريلز</a>
     <a href="notes.html">ملازم</a>
     <a href="work.html">أعمالنا</a>
     <a href="faq.html">أسئلة</a>
+    <a class="nav-cta" href="https://wa.me/201055663606?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">اطلب دلوقتي</a>
   </nav>
-  <a class="k-btn k-btn--gold k-btn--sm" href="order.html">اطلب باقة</a>
-  <a class="k-icon-btn" href="account.html" aria-label="حسابي" title="حسابي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.6" r="3.5"/><path d="M4.9 20.1a7.3 7.3 0 0 1 14.2 0"/></svg></a>
-  <button class="k-icon-btn" id="langBtn" type="button" aria-label="Switch to English" title="العربي / English"><span data-ar="EN" data-en="ع">EN</span></button>
-  <button class="k-icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" aria-pressed="false">
-    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
-    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.8 6.8 0 0 0 11.1 11.1Z"/></svg>
-  </button>
-  <button class="k-burger" id="kBurger" type="button" aria-expanded="false" aria-controls="kSheet" aria-label="القائمة"><span></span></button>
+  <a class="btn btn-line" href="https://wa.me/201055663606?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">اطلب دلوقتي</a>
+  <div class="prefs">
+    <a class="pref-btn pref-login" href="login.html" aria-label="الدخول" title="الدخول"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.6" r="3.5"/><path d="M4.9 20.1a7.3 7.3 0 0 1 14.2 0"/></svg></a>
+        <button class="pref-btn" id="langBtn" type="button" aria-label="Switch to English" title="العربي / English"><span class="pref-txt" data-ar="EN" data-en="ع">EN</span></button>
+    <button class="pref-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" title="دارك / لايت" aria-pressed="false">
+      <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.8 6.8 0 0 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+  <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
 </header>
-
-<div class="k-sheet" id="kSheet" role="dialog" aria-modal="true" aria-label="القائمة">
-  <a href="packages.html">الباقات</a>
-  <a href="services.html">خدمات فردية</a>
-  <a href="reels.html">ريلز</a>
-  <a href="notes.html">ملازم</a>
-  <a href="work.html">أعمالنا</a>
-  <a href="faq.html">أسئلة</a>
-  <a class="k-btn k-btn--gold" href="order.html">اطلب باقة</a>
+<main>
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> تصميم وهوية صفحات للمدرسين · أسعار واضحة</p>
+      <h1><span class="l1">سيب التصميم</span><span class="l2">علينا</span><span class="l3">وإنت اشرح.</span></h1>
+      <p class="lead">باقات هوية كاملة لصفحة المدرس: صورة بروفايل وغلاف، بوسترات إعلانية وتعليمية، مقاسات ستوري، وتعديلات مجانية. تصميم أصلي وتسليم PDF جاهز للطباعة.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#plans">شوف الباقات</a>
+        <a class="btn btn-ghost" href="#order">اطلب باقة</a>
+      </div>
+      <ul class="tags">
+        <li>من 525 جنيه</li>
+        <li>تصميم أصلي</li>
+        <li>تسليم جاهز للطباعة</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-frame"></div>
+      <figure class="poster poster-a"><img src="assets/img/p1.webp" alt="" width="600" height="750"></figure>
+      <figure class="poster poster-b"><img src="assets/img/p5.webp" alt="" width="600" height="750"></figure>
+      <figure class="poster poster-c"><img src="assets/img/beh/b12.webp" alt="" width="719" height="899" loading="lazy"></figure>
+      <figure class="poster poster-d"><img src="assets/img/beh/b18.webp" alt="" width="719" height="899" loading="lazy"></figure>
+      <span class="art-label">EST. 2026 — GIZA</span>
+      <span class="art-mark">K</span>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>هوية صفحة كاملة</span><i>✦</i><span>بوسترات إعلانية وتعليمية</span><i>✦</i><span>مقاسات ستوري</span><i>✦</i><span>تسليم PDF جاهز للطباعة</span><i>✦</i>
+    <span>هوية صفحة كاملة</span><i>✦</i><span>بوسترات إعلانية وتعليمية</span><i>✦</i><span>مقاسات ستوري</span><i>✦</i><span>تسليم PDF جاهز للطباعة</span><i>✦</i>
+  </div>
 </div>
 
-<main id="main">
-  <!-- ============ hero ============ -->
-  <section class="h-hero">
-    <span class="h-hero-wash" aria-hidden="true"></span>
-    <div class="k-wrap h-hero-in">
-      <div class="h-hero-copy">
-        <span class="k-kicker" data-intro="controls"><span class="dot"></span> <span data-en="Page design and identity for teachers">تصميم وهوية صفحات للمدرسين</span></span>
-        <h1 class="h-title" data-intro="title">سيب التصميم <span class="h-title-em">علينا</span> وإنت اشرح.</h1>
-        <p class="h-lead" data-intro="title">باقات هوية كاملة لصفحة المدرس: صورة بروفايل وغلاف، بوسترات إعلانية وتعليمية، مقاسات ستوري، وتعديلات مجانية. تصميم أصلي وتسليم PDF جاهز للطباعة.</p>
-        <p class="h-price-line" data-intro="controls"><b data-en="Packages from EGP 525 to 1,750">الباقات من 525 لـ 1,750 جنيه</b> <span data-en="and single services from EGP 100">والخدمات الفردية من 100 جنيه</span></p>
-        <div class="h-cta" data-intro="controls">
-          <a class="k-btn k-btn--gold" href="packages.html" data-magnetic>شوف الباقات</a>
-          <a class="k-btn k-btn--ghost" href="work.html">شوف شغلنا</a>
-        </div>
-        <ul class="h-trust" data-intro="controls">
-          <li>تصميم أصلي</li>
-          <li>تسليم جاهز للطباعة</li>
-          <li>أسعار مكتوبة</li>
-        </ul>
-      </div>
+<section class="people" aria-label="مدرسين وسناتر اشتغلنا معاهم">
+  <p class="strip-label">اشتغلنا مع مدرسين وسناتر</p>
+  <div class="strip">
+    <div class="strip-track">
+      <a class="pcard" href="https://www.facebook.com/profile.php?id=61595773037514" target="_blank" rel="noopener">
+        <span class="pcard-img"><img src="assets/img/people/historia.webp" alt="هيستوريا — Historia" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>هيستوريا — Historia</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/hamdy.alaa.79/" target="_blank" rel="noopener">
+        <span class="pcard-img"><img src="assets/img/people/hamdy.webp" alt="Ha M Dy" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>Ha M Dy</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/emad.saleh.216333/" target="_blank" rel="noopener">
+        <span class="pcard-img"><img src="assets/img/people/emad.webp" alt="Emad Saleh" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>Emad Saleh</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/vipedu2020/" target="_blank" rel="noopener">
+        <span class="pcard-img"><img src="assets/img/people/saft.webp" alt="صفط VIP" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>صفط VIP</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/people/%D8%B3%D9%86%D8%AA%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A/100089592648139/" target="_blank" rel="noopener">
+        <span class="pcard-img"><img src="assets/img/people/farouk.webp" alt="سنتر الفاروق التعليمي" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>سنتر الفاروق التعليمي</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/Alawael.EC" target="_blank" rel="noopener">
+        <span class="pcard-img"><img src="assets/img/people/alawael.webp" alt="مركز الأوائل التعليمي" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>مركز الأوائل التعليمي</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/profile.php?id=61595773037514" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/historia.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>هيستوريا — Historia</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/hamdy.alaa.79/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/hamdy.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>Ha M Dy</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/emad.saleh.216333/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/emad.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>Emad Saleh</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/vipedu2020/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/saft.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>صفط VIP</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/people/%D8%B3%D9%86%D8%AA%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A/100089592648139/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/farouk.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>سنتر الفاروق التعليمي</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/Alawael.EC" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/alawael.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>مركز الأوائل التعليمي</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/profile.php?id=61595773037514" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/historia.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>هيستوريا — Historia</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/hamdy.alaa.79/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/hamdy.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>Ha M Dy</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/emad.saleh.216333/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/emad.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>Emad Saleh</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/vipedu2020/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/saft.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>صفط VIP</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/people/%D8%B3%D9%86%D8%AA%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A/100089592648139/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/farouk.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>سنتر الفاروق التعليمي</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/Alawael.EC" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/alawael.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>مركز الأوائل التعليمي</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/profile.php?id=61595773037514" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/historia.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>هيستوريا — Historia</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/hamdy.alaa.79/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/hamdy.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>Ha M Dy</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/emad.saleh.216333/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/emad.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>Emad Saleh</b><small>مدرس</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/vipedu2020/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/saft.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>صفط VIP</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/people/%D8%B3%D9%86%D8%AA%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A/100089592648139/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/farouk.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>سنتر الفاروق التعليمي</b><small>سنتر</small></span>
+      </a>
+      <a class="pcard" href="https://www.facebook.com/Alawael.EC" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <span class="pcard-img"><img src="assets/img/people/alawael.webp" alt="" width="240" height="240" loading="lazy"></span>
+        <span class="pcard-body"><b>مركز الأوائل التعليمي</b><small>سنتر</small></span>
+      </a>
+    </div>
+  </div>
+  <p class="strip-note">بعض التصميمات على الصفحات دي مش من شغل كيرو — بنعرضها عشان تعرف المدرس والسنتر على الأرض، مش عشان ننسب الشغل كله لنفسنا.</p>
+</section>
 
-      <div class="h-hero-art" data-intro="art" aria-hidden="true">
-        <span class="h-art-glow"></span>
-        <figure class="h-poster h-poster--a" data-parallax="-0.05"><img src="assets/img/p1.webp" alt="" width="600" height="800" fetchpriority="high"></figure>
-        <figure class="h-poster h-poster--b" data-parallax="-0.09"><img src="assets/img/p3.webp" alt="" width="600" height="800"></figure>
-        <figure class="h-poster h-poster--c" data-parallax="-0.13"><img src="assets/img/p5.webp" alt="" width="600" height="800"></figure>
-        <span class="h-art-mark">K</span>
+
+<div class="offer-band band-static" aria-label="عرض باقة الجنى">
+  <div class="band-track">
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+    <span>باقة الجنى — جنى ثمار</span><i>✦</i><span>6 أماكن بس</span><i>✦</i><span>الحق وبادر بالحجز</span><i>✦</i>
+  </div>
+</div>
+
+<section class="sec plans paper" id="plans">
+  <div class="sec-head">
+    <h2>الباقات</h2>
+    <p>هوية صفحة كاملة بسعر واحد. الأسعار بالجنيه المصري، والسعر اللي جنبها هو سعر نفس الشغل من غير الباقة.</p>
+  </div>
+  <article class="gana reveal" id="gana">
+    <span class="gana-aura" aria-hidden="true"></span>
+    <div class="gana-main">
+      <span class="gana-badge">خصم 50% لبداية الترم</span>
+      <h3>باقة الجنى</h3>
+      <p class="gana-sub">هوية صفحة كاملة بسعر نص، لعدد محدود — <b>6</b> أماكن بس.</p>
+      <ul class="gana-list">
+        <li>8 بوسترات</li>
+        <li>صورة بروفايل احترافية</li>
+        <li>غلاف للصفحة</li>
+      </ul>
+      <a class="btn btn-gold gana-cta wa-plan" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AC%D9%86%D9%89%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20525%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C050%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%AE%D8%B5%D9%85%2050%25%20%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%20%E2%80%94%206%20%D8%A3%D9%85%D8%A7%D9%83%D9%86%20%D8%A8%D8%B3%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%208%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%0A%E2%80%A2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AC%D9%86%D9%89%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20525%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C050%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%AE%D8%B5%D9%85%2050%25%20%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%20%E2%80%94%206%20%D8%A3%D9%85%D8%A7%D9%83%D9%86%20%D8%A8%D8%B3%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%208%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%0A%E2%80%A2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2AGana%20Package%2A%20from%20KIRO%20Creative%20Agency.%0A%0APrice%3A%20EGP%20525%0Awas%20EGP%201%2C050%0A50%25%20off%20for%20the%20start%20of%20term%20%E2%80%94%20only%206%20spots%0A%0AWhat%27s%20included%3A%0A%E2%80%A2%208%20posters%0A%E2%80%A2%20Professional%20profile%20photo%0A%E2%80%A2%20Page%20cover%0A%0ACan%20we%20start%3F" target="_blank" rel="noopener" data-plan="باقة الجنى">اطلب الباقة</a>
+    </div>
+    <div class="gana-side">
+      <small class="gana-was">بدل <s><span class="n">1,050</span> جنيه</s></small>
+      <div class="gana-price"><b><span class="n">525</span><span class="c">جنيه</span></b></div>
+      <span class="gana-places"><b>6</b> أماكن بس</span>
+      <span class="gana-note">الحجز بالأولوية لحد ما الأماكن الستة تكتمل.</span>
+    </div>
+  </article>
+
+  <div class="plan-grid">
+
+    <article class="plan reveal">
+      <header>
+        <h3>انطلاقة الترم</h3>
+        <p>لصفحة محتاجة تبدأ بشكل محترم.</p>
+      </header>
+      <div class="price"><b><span class="n">650</span><span class="c">جنيه</span></b><div class="sub"><s><span class="n">1,000</span><span class="c">جنيه</span></s><em>توفير 350 جنيه</em></div></div>
+      <ul>
+        <li>صورة بروفايل احترافية</li>
+        <li>غلاف للصفحة</li>
+        <li>4 بوسترات إعلانية</li>
+        <li>تعديلين مجانًا</li>
+      </ul>
+      <a class="btn btn-ghost wa-plan" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20650%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C000%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20350%20%D8%AC%D9%86%D9%8A%D9%87%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%0A%E2%80%A2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%0A%E2%80%A2%204%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%0A%E2%80%A2%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D9%8A%D9%86%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20650%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C000%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20350%20%D8%AC%D9%86%D9%8A%D9%87%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%0A%E2%80%A2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%0A%E2%80%A2%204%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%0A%E2%80%A2%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D9%8A%D9%86%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2ATerm%20Kickoff%2A%20from%20KIRO%20Creative%20Agency.%0A%0APrice%3A%20EGP%20650%0Awas%20EGP%201%2C000%20%E2%80%94%20save%20EGP%20350%0A%0AWhat%27s%20included%3A%0A%E2%80%A2%20Professional%20profile%20photo%0A%E2%80%A2%20Page%20cover%0A%E2%80%A2%204%20promo%20posters%0A%E2%80%A2%20Two%20free%20revisions%0A%0ACan%20we%20start%3F" target="_blank" rel="noopener" data-plan="انطلاقة الترم">اطلب الباقة</a>
+    </article>
+
+    <article class="plan plan-featured reveal">
+      <span class="ribbon">الأكثر طلبًا</span>
+      <header>
+        <h3>الانتشار والتميز</h3>
+        <p>لصفحة عايزة تظهر بستايل ثابت طول الترم.</p>
+      </header>
+      <div class="price"><b><span class="n">1,050</span><span class="c">جنيه</span></b><div class="sub"><s><span class="n">1,600</span><span class="c">جنيه</span></s><em>توفير 550 جنيه</em></div></div>
+      <ul>
+        <li>صورة بروفايل + غلاف</li>
+        <li>8 بوسترات إعلانية وتعليمية</li>
+        <li>قالب أسئلة وأجوبة ثابت</li>
+        <li>مقاسات ستوري لـ 3 بوسترات مجانًا</li>
+        <li>3 تعديلات مجانًا</li>
+      </ul>
+      <a class="btn btn-gold wa-plan" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D8%B2%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%201%2C050%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C600%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20550%20%D8%AC%D9%86%D9%8A%D9%87%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%0A%E2%80%A2%208%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%20%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%0A%E2%80%A2%20%D9%82%D8%A7%D9%84%D8%A8%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%88%D8%A3%D8%AC%D9%88%D8%A8%D8%A9%20%D8%AB%D8%A7%D8%A8%D8%AA%0A%E2%80%A2%20%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%D9%84%D9%80%203%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%E2%80%A2%203%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D8%B2%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%201%2C050%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C600%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20550%20%D8%AC%D9%86%D9%8A%D9%87%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%0A%E2%80%A2%208%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%20%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%0A%E2%80%A2%20%D9%82%D8%A7%D9%84%D8%A8%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%88%D8%A3%D8%AC%D9%88%D8%A8%D8%A9%20%D8%AB%D8%A7%D8%A8%D8%AA%0A%E2%80%A2%20%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%D9%84%D9%80%203%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%E2%80%A2%203%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2AReach%20%26%20Distinction%2A%20from%20KIRO%20Creative%20Agency.%0A%0APrice%3A%20EGP%201%2C050%0Awas%20EGP%201%2C600%20%E2%80%94%20save%20EGP%20550%0A%0AWhat%27s%20included%3A%0A%E2%80%A2%20Profile%20photo%20%2B%20cover%0A%E2%80%A2%208%20promo%20and%20teaching%20posters%0A%E2%80%A2%20A%20fixed%20Q%26A%20template%0A%E2%80%A2%20Story%20sizes%20for%203%20posters%2C%20free%0A%E2%80%A2%20Three%20free%20revisions%0A%0ACan%20we%20start%3F" target="_blank" rel="noopener" data-plan="الانتشار والتميز">اطلب الباقة</a>
+    </article>
+
+    <article class="plan reveal">
+      <header>
+        <h3>البراند المتكامل</h3>
+        <p>لصفحة بتبني اسم، مش بس بوستات.</p>
+      </header>
+      <div class="price"><b><span class="n">1,750</span><span class="c">جنيه</span></b><div class="sub"><s><span class="n">2,650</span><span class="c">جنيه</span></s><em>توفير 900 جنيه</em></div></div>
+      <ul>
+        <li>صورة بروفايل + غلاف</li>
+        <li>15 بوستر إعلاني وتعليمي</li>
+        <li>بالِت ألوان وخطوط ثابتة</li>
+        <li>مقاسات ستوري لـ 5 بوسترات</li>
+        <li>أولوية في التنفيذ وتعديلات مرنة</li>
+      </ul>
+      <a class="btn btn-ghost wa-plan" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%201%2C750%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%202%2C650%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20900%20%D8%AC%D9%86%D9%8A%D9%87%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%0A%E2%80%A2%2015%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%0A%E2%80%A2%20%D8%A8%D8%A7%D9%84%D9%90%D8%AA%20%D8%A3%D9%84%D9%88%D8%A7%D9%86%20%D9%88%D8%AE%D8%B7%D9%88%D8%B7%20%D8%AB%D8%A7%D8%A8%D8%AA%D8%A9%0A%E2%80%A2%20%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%D9%84%D9%80%205%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%0A%E2%80%A2%20%D8%A3%D9%88%D9%84%D9%88%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D9%85%D8%B1%D9%86%D8%A9%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%201%2C750%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%202%2C650%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20900%20%D8%AC%D9%86%D9%8A%D9%87%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%0A%E2%80%A2%2015%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%0A%E2%80%A2%20%D8%A8%D8%A7%D9%84%D9%90%D8%AA%20%D8%A3%D9%84%D9%88%D8%A7%D9%86%20%D9%88%D8%AE%D8%B7%D9%88%D8%B7%20%D8%AB%D8%A7%D8%A8%D8%AA%D8%A9%0A%E2%80%A2%20%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%D9%84%D9%80%205%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%0A%E2%80%A2%20%D8%A3%D9%88%D9%84%D9%88%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D9%85%D8%B1%D9%86%D8%A9%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2AFull%20Brand%2A%20from%20KIRO%20Creative%20Agency.%0A%0APrice%3A%20EGP%201%2C750%0Awas%20EGP%202%2C650%20%E2%80%94%20save%20EGP%20900%0A%0AWhat%27s%20included%3A%0A%E2%80%A2%20Profile%20photo%20%2B%20cover%0A%E2%80%A2%2015%20promo%20and%20teaching%20posters%0A%E2%80%A2%20A%20fixed%20colour%20palette%20and%20type%20system%0A%E2%80%A2%20Story%20sizes%20for%205%20posters%0A%E2%80%A2%20Priority%20turnaround%20and%20flexible%20revisions%0A%0ACan%20we%20start%3F" target="_blank" rel="noopener" data-plan="البراند المتكامل">اطلب الباقة</a>
+    </article>
+  </div>
+</section>
+<section class="sec single paper" id="single">
+  <div class="sec-head">
+    <h2>خدمات فردية</h2>
+    <p>مش محتاج باقة كاملة؟ اطلب اللي محتاجه بس.</p>
+  </div>
+  <ul class="price-list">
+    <li><span class="pl-name">تصميم بوستر</span><span class="pl-price">150 <small>جنيه</small></span></li>
+    <li><span class="pl-name">صورة بروفايل + غلاف الصفحة</span><span class="pl-price">400 <small>جنيه</small></span></li>
+    <li><span class="pl-name">غلاف ملزمة جاهز للطباعة</span><span class="pl-price">100 <small>جنيه</small></span></li>
+    <li><span class="pl-name">تنسيق صفحات ملزمة <i>السعر النهائي حسب كثافة المحتوى والجداول والمعادلات والرسومات</i></span><span class="pl-price">من 20 <small>جنيه / صفحة</small></span></li>
+  </ul>
+</section>
+<section class="sec reels" id="reels">
+  <div class="sec-head">
+    <h2>ريلز وفيديو</h2>
+    <p>فيديو ريلز لحد دقيقة، والسعر حسب الستايل اللي تختاره.</p>
+  </div>
+  <div class="tier-grid">
+    <article class="tier">
+      <header><h3>بسيط</h3><span class="tier-price">من 350 <small>جنيه</small></span></header>
+      <ul>
+        <li>قص ولصق</li>
+        <li>تصحيح ألوان وصوت</li>
+        <li>نص خفيف على الفيديو</li>
+      </ul>
+    </article>
+    <article class="tier tier-mid">
+      <header><h3>متوسط</h3><span class="tier-price"><span dir="ltr">600 – 850</span> <small>جنيه</small></span></header>
+      <ul>
+        <li>B-rolls</li>
+        <li>انتقالات ديناميكية</li>
+        <li>كابشن متحرك</li>
+      </ul>
+    </article>
+    <article class="tier">
+      <header><h3>متقدم أو إعلاني</h3><span class="tier-price"><span dir="ltr">900 – 1,200</span> <small>جنيه</small></span></header>
+      <ul>
+        <li>مونتاج سينمائي</li>
+        <li>موشن جرافيك وشرح للمادة</li>
+        <li>ثامبنيل مصمم</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="reel-show">
+    <div class="reel-copy">
+      <span class="reel-tag">شغل حقيقي</span>
+      <h3>ريل لهيستوريا</h3>
+      <p>55 ثانية، مونتاج وموشن من شغل كيرو لصفحة المدرس. شغّله من هنا من غير ما تسيب الصفحة.</p>
+      <a class="reel-who" href="https://www.facebook.com/profile.php?id=61595773037514" target="_blank" rel="noopener">
+        <img src="assets/img/people/historia.webp" alt="" width="46" height="46" loading="lazy">
+        <span><b>هيستوريا — Historia</b><small>صفحة المدرس على فيسبوك</small></span>
+      </a>
+    </div>
+    <figure class="reel-phone">
+      <div class="reel-stage">
+        <video class="reel-video" controls playsinline preload="none" poster="assets/img/reel-historia-poster.webp" width="1080" height="1920" aria-label="ريل هيستوريا — Historia">
+          <source src="assets/video/historia-reel.mp4" type="video/mp4">
+          متصفحك مش بيدعم الفيديو. <a href="assets/video/historia-reel.mp4">حمّل الريل</a>
+        </video>
+      </div>
+      <figcaption class="reel-meta"><b>ريل هيستوريا</b><span>55 ثانية · مونتاج وموشن</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="sec notes" id="notes">
+  <div class="sec-head">
+    <h2>تنسيق الملازم</h2>
+    <p>ملازمك جاهزة للطباعة، بتنسيق مظبوط من أول مرة.</p>
+  </div>
+  <div class="notes-grid">
+    <div class="note-card">
+      <h3>تنسيق الصفحات الداخلية</h3>
+      <p class="note-price">من 20 <small>جنيه / صفحة</small></p>
+      <p class="note-desc">السعر النهائي بيتحدد حسب كثافة المحتوى، والجداول، والمعادلات، والرسومات.</p>
+    </div>
+    <div class="note-card">
+      <h3>غلاف الملزمة</h3>
+      <p class="note-price">100 <small>جنيه</small></p>
+      <p class="note-desc">تصميم غلاف جاهز للطباعة.</p>
+    </div>
+    <div class="note-card is-soon" aria-disabled="true">
+      <span class="soon">قريبًا — مش متاح للحجز دلوقتي</span>
+      <h3>كتب وملازم كاملة</h3>
+      <p class="note-desc">تنسيق كتاب كامل من الغلاف للغلاف. بنجهزه، وهنعلن عنه هنا أول ما يبقى متاح.</p>
+    </div>
+  </div>
+</section>
+<section class="sec calc" id="calc">
+  <div class="sec-head">
+    <h2>احسب سعر البوسترات</h2>
+    <p>كل بوستر بتضيفه بيظهر قدامك. زوّد وشوف الإجمالي بيتغير على طول.</p>
+  </div>
+  <div class="calc-box">
+    <div class="calc-stage">
+      <div class="calc-grid" id="calcGrid" aria-hidden="true"></div>
+    </div>
+    <div class="calc-panel">
+      <span class="calc-label">عدد البوسترات</span>
+      <div class="qty-row">
+        <button type="button" class="qty-btn" data-step="-1" aria-label="بوستر أقل">−</button>
+        <span class="qty-val" id="qtyVal">4</span>
+        <button type="button" class="qty-btn" data-step="1" aria-label="بوستر أكتر">+</button>
+        <input id="qty" type="hidden" value="4">
+      </div>
+      <ul class="tiers-mini" id="calcTiers">
+        <li data-tier="1"><span>1 – 5 بوسترات</span><b>150 جنيه للبوستر</b></li>
+        <li data-tier="2"><span>6 – 20 بوستر</span><b>100 جنيه للبوستر</b></li>
+        <li data-tier="3"><span>أكتر من 20</span><b>75 جنيه للبوستر</b></li>
+      </ul>
+      <div class="calc-out">
+        <p class="calc-rate" id="calcRate">سعر البوستر: 150 جنيه</p>
+        <p class="calc-total"><span>الإجمالي</span><b id="calcTotal">600</b><span class="c">جنيه</span></p>
+        <button type="button" class="btn btn-gold" id="calcGo">كمّل الطلب</button>
+        <p class="calc-note">الباقات الأكبر أو المخصصة بتتفق على واتساب — ابعتلنا التفاصيل وإحنا نرد عليك.</p>
       </div>
     </div>
-    <a class="h-scroll" href="#plans" aria-label="انزل للباقات"><span></span></a>
-  </section>
-
-  <!-- ============ worked with ============ -->
-  <section class="h-people" aria-label="اشتغلنا مع مدرسين وسناتر">
-    <p class="h-people-label">اشتغلنا مع مدرسين وسناتر</p>
-    <div class="k-marquee" style="--marquee-duration:44s">
-      <div class="k-marquee-track">
-        <a class="h-person" href="https://www.facebook.com/profile.php?id=61595773037514" target="_blank" rel="noopener"><img src="assets/img/people/historia.webp" alt="" width="52" height="52"><span><b>هيستوريا — Historia</b><small>مدرس</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/hamdy.alaa.79/" target="_blank" rel="noopener"><img src="assets/img/people/hamdy.webp" alt="" width="52" height="52"><span><b>Ha M Dy</b><small>مدرس</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/emad.saleh.216333/" target="_blank" rel="noopener"><img src="assets/img/people/emad.webp" alt="" width="52" height="52"><span><b>Emad Saleh</b><small>مدرس</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/vipedu2020/" target="_blank" rel="noopener"><img src="assets/img/people/saft.webp" alt="" width="52" height="52"><span><b>صفط VIP</b><small>سنتر</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/people/%D8%B3%D9%86%D8%AA%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A/100089592648139/" target="_blank" rel="noopener"><img src="assets/img/people/farouk.webp" alt="" width="52" height="52"><span><b>سنتر الفاروق التعليمي</b><small>سنتر</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/Alawael.EC" target="_blank" rel="noopener"><img src="assets/img/people/alawael.webp" alt="" width="52" height="52"><span><b>مركز الأوائل التعليمي</b><small>سنتر</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/profile.php?id=61595773037514" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/img/people/historia.webp" alt="" width="52" height="52"><span><b>هيستوريا — Historia</b><small>مدرس</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/hamdy.alaa.79/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/img/people/hamdy.webp" alt="" width="52" height="52"><span><b>Ha M Dy</b><small>مدرس</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/emad.saleh.216333/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/img/people/emad.webp" alt="" width="52" height="52"><span><b>Emad Saleh</b><small>مدرس</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/vipedu2020/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/img/people/saft.webp" alt="" width="52" height="52"><span><b>صفط VIP</b><small>سنتر</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/people/%D8%B3%D9%86%D8%AA%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%B1%D9%88%D9%82-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A/100089592648139/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/img/people/farouk.webp" alt="" width="52" height="52"><span><b>سنتر الفاروق التعليمي</b><small>سنتر</small></span></a>
-        <a class="h-person" href="https://www.facebook.com/Alawael.EC" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="assets/img/people/alawael.webp" alt="" width="52" height="52"><span><b>مركز الأوائل التعليمي</b><small>سنتر</small></span></a>
-      </div>
+  </div>
+</section>
+<section class="sec work" id="work">
+  <div class="sec-head">
+    <h2>أعمالنا</h2>
+    <p>شغل حقيقي لمدرسين: بوسترات، ملازم، وهويات بصرية. كلها من إيد كيرو.</p>
+  </div>
+  <div class="work-grid">
+    <figure><img src="assets/img/beh/b1.webp" alt="من مجموعة هويات بصرية على Behance" loading="lazy"></figure>
+    <figure><img src="assets/img/beh/b2.webp" alt="من مجموعة هويات بصرية على Behance" loading="lazy"></figure>
+    <figure><img src="assets/img/beh/b3.webp" alt="من مجموعة هويات بصرية على Behance" loading="lazy"></figure>
+    <figure><img src="assets/img/beh/b4.webp" alt="من مجموعة هويات بصرية على Behance" loading="lazy"></figure>
+    <figure><img src="assets/img/beh/b5.webp" alt="من مجموعة هويات بصرية على Behance" loading="lazy"></figure>
+    <figure><img src="assets/img/beh/b6.webp" alt="من مجموعة هويات بصرية على Behance" loading="lazy"></figure>
+    <figure><img src="assets/img/beh/b7.webp" alt="من مجموعة هويات بصرية على Behance" loading="lazy"></figure>
+    <figure><img src="assets/img/beh/b8.webp" alt="من مجموعة هويات بصرية على Behance" loading="lazy"></figure>
+    <figure><img src="assets/img/beh/b9.webp" alt="من مجموعة هويات بصرية على Behance" loading="lazy"></figure>
+  </div>
+  <div class="work-foot">
+    <a class="btn btn-gold" href="work.html">شوف كل الأعمال</a>
+    <a class="btn btn-line" href="https://www.behance.net/gallery/256569251/_" target="_blank" rel="noopener">المجموعة كاملة على Behance</a>
+  </div>
+</section>
+<section class="sec why paper" id="why">
+  <div class="sec-head">
+    <h2>ليه كيرو</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal"><span>01</span><h3>تصميم من مصمم، مش قالب</h3><p>شغل كيرو كله تصميم أصلي، والبورتفوليو مفتوح تشوفه قبل ما تدفع مليم.</p></div>
+    <div class="why-item reveal"><span>02</span><h3>تسليم جاهز للطباعة</h3><p>الشغل كله على Adobe: InDesign وPhotoshop وIllustrator. التسليم PDF عالي الجودة جاهز للمطبعة.</p></div>
+    <div class="why-item reveal"><span>03</span><h3>أسعار مكتوبة</h3><p>السعر قدامك من الأول، ومفيش مفاجآت بعد الشغل. والتعديلات المجانية مكتوبة في كل باقة.</p></div>
+    <div class="why-item reveal"><span>04</span><h3>متخصصين في المدرسين</h3><p>بنفهم موسم الحجز والمراجعات، وبنكلّم الطالب والولي بلغة المدرس.</p></div>
+  </div>
+</section>
+<section class="sec process paper" id="process">
+  <div class="sec-head">
+    <h2>طريقة الشغل</h2>
+  </div>
+  <ol class="steps">
+    <li><b>01</b><h4>اختار الباقة</h4><p>شوف الباقات والخدمات الفردية، واختار اللي على قد شغلك.</p></li>
+    <li><b>02</b><h4>ابعت طلبك</h4><p>ابعتلنا بياناتك ومادتك ولينك صفحتك على واتساب.</p></li>
+    <li><b>03</b><h4>التنفيذ</h4><p>بنصمم ونسلّم، والتعديلات المجانية متاحة في كل باقة.</p></li>
+    <li><b>04</b><h4>التسليم</h4><p>ملفات PDF عالية الجودة جاهزة للطباعة، ومقاسات جاهزة للسوشيال.</p></li>
+  </ol>
+</section>
+<section class="sec faq" id="faq">
+  <div class="sec-head">
+    <h2>أسئلة شائعة</h2>
+  </div>
+  <div class="faq-list">
+    <details open><summary>السعر اللي مكتوب نهائي؟</summary><p>أيوه. الباقات بسعرها المكتوب، والخدمات الفردية بسعرها المكتوب. اللي بيتغير بس هو تنسيق الملازم، لأن سعر الصفحة بيتحدد حسب كثافة المحتوى والجداول والمعادلات.</p></details>
+    <details><summary>التعديلات المجانية إيه حكايتها؟</summary><p>كل باقة فيها عدد تعديلات مجانية مكتوب جنبها: تعديلين في «انطلاقة الترم»، و3 في «الانتشار والتميز»، وتعديلات مرنة في «البراند المتكامل».</p></details>
+    <details><summary>التسليم بيبقى إيه؟</summary><p>PDF عالي الجودة جاهز للطباعة، ومقاسات جاهزة للسوشيال ميديا. مفيش ملفات Word أو Excel — الشغل كله على Adobe.</p></details>
+    <details><summary>بتصمم إيه بالظبط في الباقة؟</summary><p>صورة بروفايل وغلاف للصفحة، وبوسترات إعلانية وتعليمية، ومقاسات ستوري للبوسترات حسب الباقة، وقوالب جاهزة زي قالب الأسئلة والأجوبة.</p></details>
+    <details><summary>أقدر أطلب حاجة مش في القائمة؟</summary><p>ابعتلنا على واتساب وقولنا محتاج إيه، ونرد عليك بالسعر.</p></details>
+    <details><summary>الأسعار بالجنيه المصري؟</summary><p>أيوه، كل الأسعار بالجنيه المصري (جنيه).</p></details>
+  </div>
+</section>
+<section class="quote" id="order">
+  <div class="quote-grid">
+    <div class="quote-copy reveal">
+      <p class="eyebrow"><span class="dot"></span> خطوة واحدة وتبدأ</p>
+      <h2>ابعت طلبك،<br>ونبدأ على طول.</h2>
+      <p>اختار الباقة أو الخدمة، واملأ الخانات. هتفتحلك رسالة واتساب جاهزة بكل التفاصيل.</p>
+      <a class="wa" href="https://wa.me/201055663606" target="_blank" rel="noopener">أو كلّمنا على واتساب: <span dir="ltr">0105 566 3606</span></a>
     </div>
-    <p class="h-people-note k-wrap">بعض التصميمات على الصفحات دي مش من شغل كيرو — بنعرضها عشان تعرف المدرس والسنتر على الأرض، مش عشان ننسب الشغل كله لنفسنا.</p>
-  </section>
-
-  <!-- ============ packages ============ -->
-  <section class="k-section h-plans" id="plans">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal="rise">
-        <span class="k-num">01 — الباقات</span>
-        <h2>هوية صفحة كاملة بسعر واحد.</h2>
-        <p>الأسعار بالجنيه المصري، والسعر المشطوب جنبها هو سعر نفس الشغل من غير الباقة.</p>
-      </div>
-
-      <article class="h-gana" data-reveal="rise">
-        <span class="h-gana-aura" aria-hidden="true"></span>
-        <div class="h-gana-main">
-          <span class="k-badge" data-en="50% off for the start of term">خصم 50% لبداية الترم</span>
-          <h3>باقة الجنى</h3>
-          <p class="h-gana-sub">هوية صفحة كاملة بسعر نص، لعدد محدود — <b>6</b> أماكن بس.</p>
-          <ul class="k-list"><li>8 بوسترات</li><li>صورة بروفايل احترافية</li><li>غلاف للصفحة</li></ul>
-          <a class="k-btn k-btn--gold" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AC%D9%86%D9%89%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20525%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C050%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AE%D8%B5%D9%85%2050%25%20%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%20%E2%80%94%206%20%D8%A3%D9%85%D8%A7%D9%83%D9%86%20%D8%A8%D8%B3%0A%D9%85%D9%82%D8%AF%D9%85%2050%25%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%208%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%0A%E2%80%A2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AC%D9%86%D9%89%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20525%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C050%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AE%D8%B5%D9%85%2050%25%20%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%20%E2%80%94%206%20%D8%A3%D9%85%D8%A7%D9%83%D9%86%20%D8%A8%D8%B3%0A%D9%85%D9%82%D8%AF%D9%85%2050%25%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%208%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%0A%E2%80%A2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2AGana%20Package%2A%20from%20KIRO%20Creative%20Agency.%0A%0APrice%3A%20EGP%20525%0Awas%20EGP%201%2C050%20%E2%80%94%2050%25%20off%20for%20the%20start%20of%20term%20%E2%80%94%20only%206%20spots%0A50%25%20deposit%2C%20the%20rest%20on%20delivery%0A%0AWhat%27s%20included%3A%0A%E2%80%A2%208%20posters%0A%E2%80%A2%20Professional%20profile%20photo%0A%E2%80%A2%20Page%20cover%0A%0ACan%20we%20start%3F" data-plan="باقة الجنى" target="_blank" rel="noopener" data-magnetic>اطلب الباقة</a>
-        </div>
-        <div class="h-gana-side">
-          <div class="k-price"><b>525</b><span class="cur">جنيه</span></div>
-          <div class="h-gana-was">بدل <s>1,050 جنيه</s></div>
-          <span class="h-gana-places"><b>6</b> أماكن بس</span>
-          <p class="h-gana-note">التسليم في 1–3 أيام عمل من استلام المحتوى ولينك الصفحة.</p>
-          <p class="h-gana-note h-plan-dep" data-en="50% deposit, the rest on delivery.">مقدم 50% والباقي عند التسليم.</p>
-        </div>
-      </article>
-
-      <div class="h-plan-grid">
-        <article class="k-card h-plan" data-reveal="rise">
-          <span class="k-badge k-badge--muted" data-en="For a page just starting">لصفحة بتبدأ</span>
-          <h3>انطلاقة الترم</h3>
-          <div class="k-price"><b>650</b><span class="cur">جنيه</span><s>1,000</s><span class="save">توفير 350</span></div>
-          <p class="h-plan-terms">التسليم في 1–3 أيام عمل</p>
-          <p class="h-plan-terms h-plan-dep" data-en="50% deposit, the rest on delivery.">مقدم 50% والباقي عند التسليم.</p>
-          <p class="h-plan-for">لصفحة محتاجة تبدأ بشكل محترم.</p>
-          <ul class="k-list"><li>صورة بروفايل احترافية</li><li>غلاف للصفحة</li><li>4 بوسترات إعلانية</li><li>تعديلين مجانًا</li></ul>
-          <a class="k-btn k-btn--ghost k-btn--block" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20650%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C000%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20350%20%D8%AC%D9%86%D9%8A%D9%87%0A%D9%85%D9%82%D8%AF%D9%85%2050%25%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%0A%E2%80%A2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%0A%E2%80%A2%204%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%0A%E2%80%A2%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D9%8A%D9%86%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20650%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C000%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20350%20%D8%AC%D9%86%D9%8A%D9%87%0A%D9%85%D9%82%D8%AF%D9%85%2050%25%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%0A%E2%80%A2%20%D8%BA%D9%84%D8%A7%D9%81%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%0A%E2%80%A2%204%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%0A%E2%80%A2%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D9%8A%D9%86%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2ATerm%20Kickoff%2A%20from%20KIRO%20Creative%20Agency.%0A%0APrice%3A%20EGP%20650%0Awas%20EGP%201%2C000%20%E2%80%94%20save%20EGP%20350%0A50%25%20deposit%2C%20the%20rest%20on%20delivery%0A%0AWhat%27s%20included%3A%0A%E2%80%A2%20Professional%20profile%20photo%0A%E2%80%A2%20Page%20cover%0A%E2%80%A2%204%20promo%20posters%0A%E2%80%A2%20Two%20free%20revisions%0A%0ACan%20we%20start%3F" data-plan="انطلاقة الترم" target="_blank" rel="noopener">اطلب الباقة</a>
-        </article>
-
-        <article class="k-card k-card--feature h-plan" data-reveal="rise">
-          <span class="k-badge" data-en="Best value">أحسن قيمة</span>
-          <h3>الانتشار والتميز</h3>
-          <div class="k-price"><b>1,050</b><span class="cur">جنيه</span><s>1,600</s><span class="save">توفير 550</span></div>
-          <p class="h-plan-terms">التسليم في 1–3 أيام عمل</p>
-          <p class="h-plan-terms h-plan-dep" data-en="50% deposit, the rest on delivery.">مقدم 50% والباقي عند التسليم.</p>
-          <p class="h-plan-for">لصفحة عايزة تظهر بستايل ثابت طول الترم.</p>
-          <ul class="k-list"><li>صورة بروفايل + غلاف</li><li>8 بوسترات إعلانية وتعليمية</li><li>قالب أسئلة وأجوبة ثابت</li><li>مقاسات ستوري لـ 3 بوسترات مجانًا</li><li>3 تعديلات مجانًا</li></ul>
-          <a class="k-btn k-btn--gold k-btn--block" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D8%B2%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%201%2C050%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C600%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20550%20%D8%AC%D9%86%D9%8A%D9%87%0A%D9%85%D9%82%D8%AF%D9%85%2050%25%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%0A%E2%80%A2%208%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%20%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%0A%E2%80%A2%20%D9%82%D8%A7%D9%84%D8%A8%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%88%D8%A3%D8%AC%D9%88%D8%A8%D8%A9%20%D8%AB%D8%A7%D8%A8%D8%AA%0A%E2%80%A2%20%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%D9%84%D9%80%203%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%E2%80%A2%203%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D8%B2%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%201%2C050%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%201%2C600%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20550%20%D8%AC%D9%86%D9%8A%D9%87%0A%D9%85%D9%82%D8%AF%D9%85%2050%25%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%0A%E2%80%A2%208%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%D8%A9%20%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9%0A%E2%80%A2%20%D9%82%D8%A7%D9%84%D8%A8%20%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D9%88%D8%A3%D8%AC%D9%88%D8%A8%D8%A9%20%D8%AB%D8%A7%D8%A8%D8%AA%0A%E2%80%A2%20%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%D9%84%D9%80%203%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%E2%80%A2%203%20%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2AReach%20%26%20Distinction%2A%20from%20KIRO%20Creative%20Agency.%0A%0APrice%3A%20EGP%201%2C050%0Awas%20EGP%201%2C600%20%E2%80%94%20save%20EGP%20550%0A50%25%20deposit%2C%20the%20rest%20on%20delivery%0A%0AWhat%27s%20included%3A%0A%E2%80%A2%20Profile%20photo%20%2B%20cover%0A%E2%80%A2%208%20promo%20and%20teaching%20posters%0A%E2%80%A2%20A%20fixed%20Q%26A%20template%0A%E2%80%A2%20Story%20sizes%20for%203%20posters%2C%20free%0A%E2%80%A2%20Three%20free%20revisions%0A%0ACan%20we%20start%3F" data-plan="الانتشار والتميز" target="_blank" rel="noopener" data-magnetic>اطلب الباقة</a>
-        </article>
-
-        <article class="k-card h-plan" data-reveal="rise">
-          <span class="k-badge k-badge--muted" data-en="To build a name">لبناء اسم</span>
-          <h3>البراند المتكامل</h3>
-          <div class="k-price"><b>1,750</b><span class="cur">جنيه</span><s>2,650</s><span class="save">توفير 900</span></div>
-          <p class="h-plan-terms">التسليم في 1–3 أيام عمل</p>
-          <p class="h-plan-terms h-plan-dep" data-en="50% deposit, the rest on delivery.">مقدم 50% والباقي عند التسليم.</p>
-          <p class="h-plan-for">لصفحة بتبني اسم، مش بس بوستات.</p>
-          <ul class="k-list"><li>صورة بروفايل + غلاف</li><li>15 بوستر إعلاني وتعليمي</li><li>بالِت ألوان وخطوط ثابتة</li><li>مقاسات ستوري لـ 5 بوسترات</li><li>أولوية في التنفيذ وتعديلات مرنة</li></ul>
-          <a class="k-btn k-btn--ghost k-btn--block" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%201%2C750%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%202%2C650%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20900%20%D8%AC%D9%86%D9%8A%D9%87%0A%D9%85%D9%82%D8%AF%D9%85%2050%25%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%0A%E2%80%A2%2015%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%0A%E2%80%A2%20%D8%A8%D8%A7%D9%84%D9%90%D8%AA%20%D8%A3%D9%84%D9%88%D8%A7%D9%86%20%D9%88%D8%AE%D8%B7%D9%88%D8%B7%20%D8%AB%D8%A7%D8%A8%D8%AA%D8%A9%0A%E2%80%A2%20%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%D9%84%D9%80%205%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%0A%E2%80%A2%20%D8%A3%D9%88%D9%84%D9%88%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D9%85%D8%B1%D9%86%D8%A9%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%0A%F0%9F%92%B0%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%201%2C750%20%D8%AC%D9%86%D9%8A%D9%87%0A%D8%A8%D8%AF%D9%84%202%2C650%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%AA%D9%88%D9%81%D9%8A%D8%B1%20900%20%D8%AC%D9%86%D9%8A%D9%87%0A%D9%85%D9%82%D8%AF%D9%85%2050%25%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85%0A%0A%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A8%D8%AA%D8%B4%D9%85%D9%84%3A%0A%E2%80%A2%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%0A%E2%80%A2%2015%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D9%88%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%0A%E2%80%A2%20%D8%A8%D8%A7%D9%84%D9%90%D8%AA%20%D8%A3%D9%84%D9%88%D8%A7%D9%86%20%D9%88%D8%AE%D8%B7%D9%88%D8%B7%20%D8%AB%D8%A7%D8%A8%D8%AA%D8%A9%0A%E2%80%A2%20%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%20%D9%84%D9%80%205%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%0A%E2%80%A2%20%D8%A3%D9%88%D9%84%D9%88%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA%20%D9%85%D8%B1%D9%86%D8%A9%0A%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2AFull%20Brand%2A%20from%20KIRO%20Creative%20Agency.%0A%0APrice%3A%20EGP%201%2C750%0Awas%20EGP%202%2C650%20%E2%80%94%20save%20EGP%20900%0A50%25%20deposit%2C%20the%20rest%20on%20delivery%0A%0AWhat%27s%20included%3A%0A%E2%80%A2%20Profile%20photo%20%2B%20cover%0A%E2%80%A2%2015%20promo%20and%20teaching%20posters%0A%E2%80%A2%20A%20fixed%20colour%20palette%20and%20type%20system%0A%E2%80%A2%20Story%20sizes%20for%205%20posters%0A%E2%80%A2%20Priority%20turnaround%20and%20flexible%20revisions%0A%0ACan%20we%20start%3F" data-plan="البراند المتكامل" target="_blank" rel="noopener">اطلب الباقة</a>
-        </article>
-      </div>
-
-      <p class="h-terms" data-reveal="fade" data-en="Delivery: 1 to 3 working days from receiving the content and the page link. Payment: Vodafone Cash or InstaPay — 50% deposit, the rest on delivery."><b>التسليم:</b> من 1 لـ 3 أيام عمل من استلام المحتوى ولينك الصفحة. <b>الدفع:</b> فودافون كاش أو إنستاباي — مقدم 50% والباقي عند التسليم.</p>
-      <p class="h-fineprint">مش عارف تختار؟ <a href="order.html">املأ الفورم</a> واحنا نساعدك تختار.</p>
-    </div>
-  </section>
-
-  <!-- ============ services ============ -->
-  <section class="k-section h-single" id="services">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal="rise">
-        <span class="k-num">02 — خدمات فردية</span>
-        <h2>مش محتاج باقة كاملة؟</h2>
-        <p>اطلب اللي محتاجه بس، بنفس الأسعار المكتوبة.</p>
-      </div>
-      <div class="h-rows" data-reveal-group>
-        <a class="h-row" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20150%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D8%A8%D9%88%D8%B3%D8%AA%D8%B1.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20150%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D8%A8%D9%88%D8%B3%D8%AA%D8%B1.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2APoster%20design%2A%20from%20KIRO%20Creative%20Agency.%0APrice%3A%20EGP%20150%20per%20poster.%0ACan%20we%20start%3F" target="_blank" rel="noopener">
-          <span class="h-row-name">تصميم بوستر</span><span class="h-row-detail">بوستر واحد، تصميم أصلي وتسليم PDF</span><span class="h-row-price">150 جنيه</span>
-        </a>
-        <a class="h-row" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20400%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84%20%2B%20%D8%BA%D9%84%D8%A7%D9%81%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20400%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2AProfile%20photo%20%2B%20cover%2A%20from%20KIRO%20Creative%20Agency.%0APrice%3A%20EGP%20400.%0ACan%20we%20start%3F" target="_blank" rel="noopener">
-          <span class="h-row-name">صورة بروفايل + غلاف الصفحة</span><span class="h-row-detail">الاتنين مع بعض، مقاسات فيسبوك</span><span class="h-row-price">400 جنيه</span>
-        </a>
-        <a class="h-row" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%BA%D9%84%D8%A7%D9%81%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20100%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%BA%D9%84%D8%A7%D9%81%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20100%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2ABooklet%20cover%2A%20from%20KIRO%20Creative%20Agency.%0APrice%3A%20EGP%20100.%0ACan%20we%20start%3F" target="_blank" rel="noopener">
-          <span class="h-row-name">غلاف ملزمة</span><span class="h-row-detail">جاهز للطباعة</span><span class="h-row-price">100 جنيه</span>
-        </a>
-        <a class="h-row" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%2020%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%2020%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2ABooklet%20formatting%2A%20from%20KIRO%20Creative%20Agency.%0APrice%3A%20from%20EGP%2020%20per%20page%2C%20final%20price%20by%20content.%0ACan%20we%20start%3F" target="_blank" rel="noopener">
-          <span class="h-row-name">تنسيق صفحات الملازم</span><span class="h-row-detail">السعر النهائي حسب كثافة المحتوى والجداول والمعادلات</span><span class="h-row-price">من 20 جنيه / صفحة</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ reels ============ -->
-  <section class="k-section h-reels" id="reels">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal="rise">
-        <span class="k-num">03 — ريلز وفيديو</span>
-        <h2>فيديو ريلز لحد دقيقة.</h2>
-        <p>السعر حسب الستايل اللي تختاره.</p>
-      </div>
-      <div class="h-reel-grid" data-reveal-group>
-        <article class="k-card h-reel"><h3>بسيط</h3><div class="k-price"><span class="cur" data-en="from">من</span><b>350</b><span class="cur">جنيه</span></div><ul class="k-list"><li>قص ولصق</li><li>تصحيح ألوان وصوت</li><li>نص خفيف على الفيديو</li></ul><a class="k-btn k-btn--ghost k-btn--block" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%B1%D9%8A%D9%84%20%D8%A8%D8%B3%D9%8A%D8%B7%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%20350%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%B1%D9%8A%D9%84%20%D8%A8%D8%B3%D9%8A%D8%B7%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%20350%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2ASimple%20reel%2A%20from%20KIRO%20Creative%20Agency.%0APrice%3A%20from%20EGP%20350.%0ACan%20we%20start%3F" target="_blank" rel="noopener">اطلب ريل</a></article>
-        <article class="k-card h-reel"><h3>متوسط</h3><div class="k-price"><span class="cur" data-en="from">من</span><b>600</b><span class="cur">لـ 850 جنيه</span></div><ul class="k-list"><li>B-rolls</li><li>انتقالات ديناميكية</li><li>كابشن متحرك</li></ul><a class="k-btn k-btn--ghost k-btn--block" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%B1%D9%8A%D9%84%20%D9%85%D8%AA%D9%88%D8%B3%D8%B7%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%20600%20%D9%84%D9%80%20850%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%B1%D9%8A%D9%84%20%D9%85%D8%AA%D9%88%D8%B3%D8%B7%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%20600%20%D9%84%D9%80%20850%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2AMedium%20reel%2A%20from%20KIRO%20Creative%20Agency.%0APrice%3A%20from%20EGP%20600%20to%20850.%0ACan%20we%20start%3F" target="_blank" rel="noopener">اطلب ريل</a></article>
-        <article class="k-card h-reel"><h3>متقدم أو إعلاني</h3><div class="k-price"><span class="cur" data-en="from">من</span><b>900</b><span class="cur">لـ 1,200 جنيه</span></div><ul class="k-list"><li>مونتاج سينمائي</li><li>موشن جرافيك وشرح للمادة</li><li>ثامبنيل مصمم</li></ul><a class="k-btn k-btn--ghost k-btn--block" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%B1%D9%8A%D9%84%20%D9%85%D8%AA%D9%82%D8%AF%D9%85%20%D8%A3%D9%88%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%20900%20%D9%84%D9%80%201%2C200%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%B1%D9%8A%D9%84%20%D9%85%D8%AA%D9%82%D8%AF%D9%85%20%D8%A3%D9%88%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%20900%20%D9%84%D9%80%201%2C200%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2AAdvanced%20or%20promo%20reel%2A%20from%20KIRO%20Creative%20Agency.%0APrice%3A%20from%20EGP%20900%20to%201%2C200.%0ACan%20we%20start%3F" target="_blank" rel="noopener">اطلب ريل</a></article>
-      </div>
-
-      <div class="h-showreel" data-reveal="clip">
-        <div class="h-showreel-copy">
-          <span class="k-kicker k-kicker--plain">شغل حقيقي</span>
-          <h3>ريل لهيستوريا</h3>
-          <p>55 ثانية، مونتاج وموشن من شغل كيرو لصفحة المدرس. شغّله من هنا من غير ما تسيب الصفحة.</p>
-          <a class="k-btn k-btn--quiet" href="https://www.facebook.com/profile.php?id=61595773037514" target="_blank" rel="noopener">هيستوريا — صفحة المدرس على فيسبوك</a>
-        </div>
-        <div class="h-showreel-video">
-          <video controls preload="none" playsinline poster="assets/img/reel-historia-poster.webp" width="720" height="1280">
-            <source src="assets/video/historia-reel.mp4" type="video/mp4">
-            <span data-en="Your browser can't play this video.">متصفحك مش بيدعم الفيديو.</span> <a href="assets/video/historia-reel.mp4" data-en="Download the reel">حمّل الريل</a>
-          </video>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ notes ============ -->
-  <section class="k-section h-notes" id="notes">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal="rise">
-        <span class="k-num">04 — تنسيق الملازم</span>
-        <h2>ملازمك جاهزة للطباعة.</h2>
-        <p>بتنسيق مظبوط من أول مرة.</p>
-      </div>
-      <div class="h-note-grid" data-reveal-group>
-        <article class="k-card h-note"><h3>تنسيق الصفحات الداخلية</h3><div class="k-price"><span class="cur" data-en="from">من</span><b>20</b><span class="cur">جنيه / صفحة</span></div><p>السعر النهائي بيتحدد حسب كثافة المحتوى، والجداول، والمعادلات، والرسومات.</p><a class="k-btn k-btn--ghost k-btn--block" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%2020%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20%D9%85%D9%86%2020%20%D8%AC%D9%86%D9%8A%D9%87%20%D9%84%D9%84%D8%B5%D9%81%D8%AD%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2ABooklet%20formatting%2A%20from%20KIRO%20Creative%20Agency.%0APrice%3A%20from%20EGP%2020%20per%20page%2C%20final%20price%20by%20content.%0ACan%20we%20start%3F" target="_blank" rel="noopener">اطلب تنسيق</a></article>
-        <article class="k-card h-note"><h3>غلاف الملزمة</h3><div class="k-price"><b>100</b><span class="cur">جنيه</span></div><p>تصميم غلاف جاهز للطباعة.</p><a class="k-btn k-btn--ghost k-btn--block" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%BA%D9%84%D8%A7%D9%81%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20100%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%2A%D8%BA%D9%84%D8%A7%D9%81%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%2A%20%D9%85%D9%86%20KIRO%20Creative%20Agency.%0A%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%3A%20100%20%D8%AC%D9%86%D9%8A%D9%87.%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AI%27d%20like%20to%20order%20the%20%2ABooklet%20cover%2A%20from%20KIRO%20Creative%20Agency.%0APrice%3A%20EGP%20100.%0ACan%20we%20start%3F" target="_blank" rel="noopener">اطلب غلاف</a></article>
-        <article class="k-card h-note h-note--ask"><h3>كتب وملازم كاملة</h3><p>تنسيق كتاب كامل من الغلاف للغلاف. كلّمنا ونقولك التفاصيل والسعر.</p><a class="k-btn k-btn--quiet k-btn--block" href="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%83%D8%AA%D8%A7%D8%A8%20%D9%83%D8%A7%D9%85%D9%84%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%83%D8%AA%D8%A7%D8%A8%20%D9%83%D8%A7%D9%85%D9%84%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-ar="https://wa.me/201055663606?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%F0%9F%91%8B%0A%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%83%D8%AA%D8%A7%D8%A8%20%D9%83%D8%A7%D9%85%D9%84%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%83%D8%AA%D8%A7%D8%A8%20%D9%83%D8%A7%D9%85%D9%84%0A%D9%85%D9%85%D9%83%D9%86%20%D9%86%D8%A8%D8%AF%D8%A3%D8%9F" data-wa-en="https://wa.me/201055663606?text=Hello%20%F0%9F%91%8B%0AFull%20book%20formatting%0AI%27d%20like%20the%20details%20and%20price%20for%20formatting%20a%20whole%20book%0ACan%20we%20start%3F" target="_blank" rel="noopener">كلّمنا على واتساب</a></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ calculator ============ -->
-  <section class="k-section h-calc" id="calc">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal="rise">
-        <span class="k-num">05 — الحاسبة</span>
-        <h2>احسب سعر البوسترات.</h2>
-        <p>كل بوستر بتضيفه بيظهر قدامك. زوّد وشوف الإجمالي بيتغير على طول.</p>
-      </div>
-      <div class="h-calc-box" data-reveal="rise">
-        <div class="h-calc-stage"><div class="h-calc-grid" id="calcGrid" aria-hidden="true"></div></div>
-        <div class="h-calc-panel">
-          <span class="h-calc-label">عدد البوسترات</span>
-          <div class="h-stepper">
-            <button type="button" class="h-step" data-step="-1" aria-label="بوستر أقل">−</button>
-            <span class="h-qty" id="qtyVal">4</span>
-            <button type="button" class="h-step" data-step="1" aria-label="بوستر أكتر">+</button>
-            <input id="qty" type="hidden" value="4">
-          </div>
-          <ul class="h-tiers" id="calcTiers">
-            <li data-tier="1"><span>1 – 5 بوسترات</span><b>150 جنيه للبوستر</b></li>
-            <li data-tier="2"><span>6 – 20 بوستر</span><b>100 جنيه للبوستر</b></li>
-            <li data-tier="3"><span>أكتر من 20</span><b>75 جنيه للبوستر</b></li>
-          </ul>
-          <div class="h-calc-out">
-            <p class="h-calc-rate" id="calcRate">سعر البوستر: 150 جنيه</p>
-            <p class="h-calc-total"><span>الإجمالي</span><b id="calcTotal">600</b><span class="cur">جنيه</span></p>
-            <p class="h-calc-tip" id="calcTip" hidden></p>
-            <button type="button" class="k-btn k-btn--gold k-btn--block" id="calcGo">كمّل الطلب</button>
-            <p class="h-calc-note">الباقات الأكبر أو المخصصة بتتفق على واتساب — ابعتلنا التفاصيل وإحنا نرد عليك.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ work ============ -->
-  <section class="k-section h-work" id="work">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal="rise">
-        <span class="k-num">06 — أعمالنا</span>
-        <h2>شغل حقيقي لمدرسين.</h2>
-        <p>بوسترات، ملازم، وهويات بصرية. كلها من إيد كيرو.</p>
-      </div>
-      <div class="k-chips h-work-chips" data-chips="#workGrid" data-reveal="fade">
-        <button class="k-chip is-on" type="button" aria-pressed="true" data-filter="all">الكل</button>
-        <button class="k-chip" type="button" aria-pressed="false" data-filter="brand">هويات بصرية</button>
-        <button class="k-chip" type="button" aria-pressed="false" data-filter="poster">بوسترات مدرسين</button>
-      </div>
-      <div class="h-work-grid" id="workGrid" data-reveal-group>
-        <figure class="h-tile" tabindex="0" data-kind="brand"><img src="assets/img/beh/b1.webp" alt="هوية بصرية" loading="lazy" width="600" height="800"><figcaption data-en="Visual identity">هوية بصرية</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="brand"><img src="assets/img/beh/b3.webp" alt="هوية بصرية" loading="lazy" width="600" height="800"><figcaption data-en="Visual identity">هوية بصرية</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="brand"><img src="assets/img/beh/b5.webp" alt="هوية بصرية" loading="lazy" width="600" height="800"><figcaption data-en="Visual identity">هوية بصرية</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="brand"><img src="assets/img/beh/b7.webp" alt="هوية بصرية" loading="lazy" width="600" height="800"><figcaption data-en="Visual identity">هوية بصرية</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="poster"><img src="assets/img/p1.webp" alt="بوستر — أماني منصور" loading="lazy" width="600" height="800"><figcaption data-en="Poster — Amani Mansour">بوستر — أماني منصور</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="brand"><img src="assets/img/beh/b9.webp" alt="هوية بصرية" loading="lazy" width="600" height="800"><figcaption data-en="Visual identity">هوية بصرية</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="brand"><img src="assets/img/beh/b11.webp" alt="هوية بصرية" loading="lazy" width="600" height="800"><figcaption data-en="Visual identity">هوية بصرية</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="poster"><img src="assets/img/p3.webp" alt="بوستر — قاسم" loading="lazy" width="600" height="800"><figcaption data-en="Poster — Qasem">بوستر — قاسم</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="brand"><img src="assets/img/beh/b13.webp" alt="هوية بصرية" loading="lazy" width="600" height="800"><figcaption data-en="Visual identity">هوية بصرية</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="brand"><img src="assets/img/beh/b15.webp" alt="هوية بصرية" loading="lazy" width="600" height="800"><figcaption data-en="Visual identity">هوية بصرية</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="poster"><img src="assets/img/p5.webp" alt="بوستر — اسامه رفعت" loading="lazy" width="600" height="800"><figcaption data-en="Poster — Osama Refaat">بوستر — اسامه رفعت</figcaption></figure>
-        <figure class="h-tile" tabindex="0" data-kind="poster"><img src="assets/img/p2.webp" alt="بوستر — أماني منصور" loading="lazy" width="600" height="800"><figcaption data-en="Poster — Amani Mansour">بوستر — أماني منصور</figcaption></figure>
-      </div>
-      <div class="h-work-more">
-        <a class="k-btn k-btn--ghost" href="work.html">شوف كل الأعمال</a>
-        <a class="k-btn k-btn--quiet" href="https://www.behance.net/gallery/256569251/_" target="_blank" rel="noopener">المجموعة كاملة على Behance</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ why ============ -->
-  <section class="k-section h-why" id="why">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal="rise">
-        <span class="k-num">07 — ليه كيرو</span>
-        <h2>أربع حاجات بتفرق.</h2>
-      </div>
-      <div class="h-why-grid" data-reveal-group>
-        <div class="h-why-item"><span class="h-why-n">01</span><h3>تصميم من مصمم، مش قالب</h3><p>شغل كيرو كله تصميم أصلي، والبورتفوليو مفتوح تشوفه قبل ما تدفع مليم.</p></div>
-        <div class="h-why-item"><span class="h-why-n">02</span><h3>تسليم جاهز للطباعة</h3><p>الشغل كله على Adobe: InDesign وPhotoshop وIllustrator. التسليم PDF عالي الجودة جاهز للمطبعة.</p></div>
-        <div class="h-why-item"><span class="h-why-n">03</span><h3>أسعار مكتوبة</h3><p>السعر قدامك من الأول، ومفيش مفاجآت بعد الشغل. والتعديلات المجانية مكتوبة في كل باقة.</p></div>
-        <div class="h-why-item"><span class="h-why-n">04</span><h3>متخصصين في المدرسين</h3><p>بنفهم موسم الحجز والمراجعات، وبنكلّم الطالب والولي بلغة المدرس.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ about + testimonials ====================================
-       مبني وجاهز، ومخفي لحد ما يوصل المحتوى الحقيقي:
-       - صورة كريم ونبذة سطرين: تتحط في .h-about-photo و .h-about-bio
-       - 3 اقتباسات من مدرسين بكلامهم: تتكرر .h-quote
-       بعد ما تحط المحتوى، شيل hidden من السكشن. مفيش اقتباس أو اسم هيتألف.
-       ==================================================================== -->
-  <section class="k-section h-about" id="about" hidden>
-    <div class="k-wrap h-about-in">
-      <div class="h-about-photo"><!-- صورة كريم هنا --></div>
-      <div class="h-about-copy">
-        <span class="k-num">— عن كيرو</span>
-        <h2 class="h-about-bio"><!-- نبذة سطرين هنا --></h2>
-      </div>
-    </div>
-    <div class="k-wrap h-quotes">
-      <figure class="h-quote"><blockquote><!-- اقتباس المدرس كما كتبه --></blockquote><figcaption><!-- الاسم — المادة --></figcaption></figure>
-    </div>
-  </section>
-
-  <!-- ============ process ============ -->
-  <section class="k-section h-process" id="process">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal="rise"><span class="k-num">08 — طريقة الشغل</span><h2>من الطلب للتسليم.</h2></div>
-      <ol class="h-steps" data-reveal-group>
-        <li><span class="h-step-n">01</span><h3>اختار الباقة</h3><p>شوف الباقات والخدمات الفردية، واختار اللي على قد شغلك.</p></li>
-        <li><span class="h-step-n">02</span><h3>ابعت طلبك</h3><p>ابعتلنا بياناتك ومادتك ولينك صفحتك على واتساب.</p></li>
-        <li><span class="h-step-n">03</span><h3>التنفيذ</h3><p>بنصمم ونسلّم، والتعديلات المجانية متاحة في كل باقة.</p></li>
-        <li><span class="h-step-n">04</span><h3>التسليم</h3><p>ملفات PDF عالية الجودة جاهزة للطباعة، ومقاسات جاهزة للسوشيال.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ faq ============ -->
-  <section class="k-section h-faq" id="faq">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal="rise"><span class="k-num">09 — أسئلة</span><h2>أسئلة شائعة.</h2></div>
-      <div class="k-acc" data-reveal="rise">
-        <details><summary>التسليم بياخد قد إيه؟<span class="plus"></span></summary><div class="body">من 1 لـ 3 أيام عمل من استلام المحتوى ولينك الصفحة.</div></details>
-        <details><summary>الدفع إزاي؟<span class="plus"></span></summary><div class="body" data-en="Vodafone Cash or InstaPay — 50% deposit, the rest on delivery.">فودافون كاش أو إنستاباي — مقدم 50% والباقي عند التسليم.</div></details>
-        <details><summary>أقدر أطلب تعديل زيادة بعد التعديلات المجانية؟<span class="plus"></span></summary><div class="body">أيوه، تعديلين زيادة متاحين، وبعد كده بنتفق على الباقي.</div></details>
-        <details open><summary>السعر اللي مكتوب نهائي؟<span class="plus"></span></summary><div class="body">أيوه. الباقات بسعرها المكتوب، والخدمات الفردية بسعرها المكتوب. اللي بيتغير بس هو تنسيق الملازم، لأن سعر الصفحة بيتحدد حسب كثافة المحتوى والجداول والمعادلات.</div></details>
-        <details><summary>التعديلات المجانية إيه حكايتها؟<span class="plus"></span></summary><div class="body">كل باقة فيها عدد تعديلات مجانية مكتوب جنبها: تعديلين في «انطلاقة الترم»، و3 في «الانتشار والتميز»، وتعديلات مرنة في «البراند المتكامل».</div></details>
-        <details><summary>التسليم بيبقى إيه؟<span class="plus"></span></summary><div class="body">PDF عالي الجودة جاهز للطباعة، ومقاسات جاهزة للسوشيال ميديا. مفيش ملفات Word أو Excel — الشغل كله على Adobe.</div></details>
-        <details><summary>بتصمم إيه بالظبط في الباقة؟<span class="plus"></span></summary><div class="body">صورة بروفايل وغلاف للصفحة، وبوسترات إعلانية وتعليمية، ومقاسات ستوري للبوسترات حسب الباقة، وقوالب جاهزة زي قالب الأسئلة والأجوبة.</div></details>
-        <details><summary>أقدر أطلب حاجة مش في القائمة؟<span class="plus"></span></summary><div class="body">ابعتلنا على واتساب وقولنا محتاج إيه، ونرد عليك بالسعر.</div></details>
-        <details><summary>الأسعار بالجنيه المصري؟<span class="plus"></span></summary><div class="body">أيوه، كل الأسعار بالجنيه المصري (جنيه).</div></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ order ============ -->
-  <section class="k-section h-order" id="order">
-    <div class="k-wrap h-order-in">
-      <div class="h-order-copy" data-reveal="rise">
-        <span class="k-num">10 — الطلب</span>
-        <h2>خطوة واحدة وتبدأ.</h2>
-        <p>اختار الباقة أو الخدمة، واملأ الخانات. هتفتحلك رسالة واتساب جاهزة بكل التفاصيل.</p>
-        <p class="h-order-phone">أو كلّمنا على واتساب: <a href="https://wa.me/201055663606" target="_blank" rel="noopener" dir="ltr">0105 566 3606</a></p>
-      </div>
-      <form class="h-form k-card k-card--glass" id="quoteForm" data-reveal="rise">
-        <div class="k-field"><label for="fName">الاسم</label><input id="fName" name="name" autocomplete="name" placeholder="اكتب اسمك الأول"></div>
-        <div class="k-field"><label for="fSubject">المادة اللي بتدرّسها</label><input id="fSubject" name="subject" placeholder="رياضيات — ثانوية عامة"></div>
-        <div class="k-field"><label for="fPage">لينك صفحتك</label><input id="fPage" name="page" inputmode="url" placeholder="facebook.com/…"></div>
-        <div class="k-field"><label for="fPlan">الباقة أو الخدمة</label>
-          <select id="fPlan" name="plan">
-            <option value="">مش متأكد لسه</option>
-            <option value="باقة الجنى — 525 جنيه (6 أماكن بس)">باقة الجنى — 525 جنيه (6 أماكن بس)</option>
-            <option value="انطلاقة الترم — 650 جنيه">انطلاقة الترم — 650 جنيه</option>
-            <option value="الانتشار والتميز — 1,050 جنيه">الانتشار والتميز — 1,050 جنيه</option>
-            <option value="البراند المتكامل — 1,750 جنيه">البراند المتكامل — 1,750 جنيه</option>
-            <option value="تصميم بوستر — 150 جنيه">تصميم بوستر — 150 جنيه</option>
-            <option value="بروفايل + غلاف — 400 جنيه">بروفايل + غلاف — 400 جنيه</option>
-            <option value="ريلز">ريلز / فيديو</option>
-            <option value="تنسيق ملزمة">تنسيق ملزمة</option>
-          </select>
-        </div>
-        <div class="k-field"><label for="fNote">أي تفاصيل تحب تضيفها</label><textarea id="fNote" name="note" placeholder="مثلاً: محتاج 6 بوسترات لمادة التاريخ"></textarea></div>
-        <button class="k-btn k-btn--gold k-btn--block" type="submit" data-magnetic>ابعتها على واتساب</button>
-        <p class="h-form-fine">بالضغط، هتفتح رسالة واتساب فيها بياناتك — مش بنخزّن حاجة على الموقع.</p>
-      </form>
-    </div>
-  </section>
+    <form class="quote-form" id="quoteForm" novalidate>
+      <label>الاسم<input name="name" type="text" placeholder="اسمك" required></label>
+      <label>المادة اللي بتدرّسها<input name="subject" type="text" placeholder="مثال: رياضيات — ثانوية عامة"></label>
+      <label>لينك صفحتك<input name="page" type="url" placeholder="https://facebook.com/..." dir="ltr"></label>
+      <label>الباقة أو الخدمة
+        <select name="plan">
+          <option value="">مش متأكد لسه</option>
+          <option value="باقة الجنى — 525 جنيه (6 أماكن بس)">باقة الجنى — 525 جنيه (6 أماكن بس)</option>
+          <option value="انطلاقة الترم — 650 جنيه">انطلاقة الترم — 650 جنيه</option>
+          <option value="الانتشار والتميز — 1,050 جنيه">الانتشار والتميز — 1,050 جنيه</option>
+          <option value="البراند المتكامل — 1,750 جنيه">البراند المتكامل — 1,750 جنيه</option>
+          <option value="تصميم بوستر — 150 جنيه">تصميم بوستر — 150 جنيه</option>
+          <option value="بروفايل + غلاف — 400 جنيه">بروفايل + غلاف — 400 جنيه</option>
+          <option value="ريلز">ريلز / فيديو</option>
+          <option value="تنسيق ملزمة">تنسيق ملزمة</option>
+        </select>
+      </label>
+      <label class="full">أي تفاصيل تحب تضيفها<textarea name="note" rows="3" placeholder="مثال: عايز أبدأ بصفحة جديدة لمادة جديدة"></textarea></label>
+      <button class="btn btn-gold full" type="submit">ابعتها على واتساب</button>
+      <p class="form-note full">بالضغط، هتفتح رسالة واتساب فيها بياناتك — مش بنخزّن حاجة على الموقع.</p>
+    </form>
+  </div>
+</section>
 </main>
-
-<footer class="k-foot">
-  <div class="k-wrap h-foot">
-    <div class="h-foot-brand">
-      <a class="k-brand" href="index.html"><img src="assets/img/logo.png" alt="" width="46" height="46"><span><b>KIRO</b><small>Creative Agency</small></span></a>
-      <p>سيب التصميم علينا.</p>
-    </div>
-    <nav class="h-foot-links" aria-label="روابط">
-      <a href="packages.html">الباقات</a>
-      <a href="services.html">خدمات فردية</a>
-      <a href="reels.html">ريلز</a>
-      <a href="notes.html">ملازم</a>
-      <a href="work.html">أعمالنا</a>
-      <a href="faq.html">أسئلة</a>
-    </nav>
-    <div class="h-foot-links">
-      <a href="https://wa.me/201055663606" target="_blank" rel="noopener">واتساب</a>
-      <a href="https://www.behance.net/gallery/256569251/_" target="_blank" rel="noopener">Behance</a>
-      <a href="account.html">حسابي</a>
-      <a href="signup.html">حساب جديد</a>
-      <a href="privacy.html">الخصوصية</a>
-    </div>
-    <p class="h-foot-fine">© 2026 KIRO Creative Agency · الأسعار بالجنيه المصري · الجيزة، مصر</p>
+<footer class="site-foot">
+  <div class="foot-top">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="46" height="46"><span class="brand-txt"><b>KIRO</b><small>Creative Agency</small></span></a>
+    <p class="foot-tag">سيب التصميم علينا.</p>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 KIRO Creative Agency</span>
+    <a href="https://www.behance.net/gallery/256569251/_" target="_blank" rel="noopener">Behance</a>
+    <a href="https://wa.me/201055663606" target="_blank" rel="noopener">واتساب</a>
+    <a href="login.html">الدخول</a>
+    <a href="privacy.html">الخصوصية</a>
+    <span>الأسعار بالجنيه المصري · الجيزة، مصر</span>
   </div>
 </footer>
-
-<div class="h-lightbox" id="lb" hidden>
-  <button class="h-lb-close" id="lbClose" type="button" aria-label="إغلاق">×</button>
-  <button class="h-lb-nav h-lb-prev" id="lbPrev" type="button" aria-label="السابق">›</button>
-  <img id="lbImg" alt="">
-  <button class="h-lb-nav h-lb-next" id="lbNext" type="button" aria-label="التالي">‹</button>
-  <span class="h-lb-count" id="lbCount"></span>
-</div>
-
-<script src="assets/js/k-ui.js"></script>
-<script src="assets/js/k-motion.js"></script>
-<script src="assets/js/k-home.js"></script>
+<script src="script.js?v=oldlook1"></script>
+<script type="module" src="perks.js?v=oldlook1"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
   --burgundy-2:#3a0410;
   --red:#850000;
   --red-bright:#b0121c;
-  --gold:#ffb400;
-  --gold-soft:rgba(255,180,0,.12);
+  --gold:#C9A15C;
+  --gold-soft:rgba(201,161,92,.12);
   --cream:#f7efe3;
   --muted:#c6aeb0;
   --line:rgba(247,239,227,.14);
@@ -14,6 +14,8 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+/* a block the page hides stays hidden, even when a class sets its display */
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{
   background:var(--ink);color:var(--cream);
@@ -142,6 +144,7 @@ h1 .l3{font-size:clamp(34px,4.4vw,62px);color:var(--cream);opacity:.92;margin-to
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
 
 /* ---------- sections ---------- */
+.plan-dep{margin-top:14px;font-size:13.5px;color:var(--muted);letter-spacing:.01em}
 .sec{padding:clamp(62px,7vw,104px) clamp(18px,4vw,52px)}
 .sec>.sec-head,.sec>.index,.sec>.plan-grid,.sec>.fineprint,.sec>.work-grid,.sec>.work-foot,
 .sec>.why-grid,.sec>.steps,.sec>.faq-list{max-width:var(--max);margin-inline:auto}
