@@ -549,6 +549,7 @@ html[dir="rtl"] .strip-track{animation-name:stripMoveRTL}
   transition:border-color .25s,transform .25s var(--ease)}
 html[dir="rtl"] .pcard{padding:8px 8px 8px 14px}
 .pcard:hover{border-color:rgba(var(--gold-rgb),.45);transform:translateY(-2px)}
+.pcard:focus-visible{outline:2px solid rgba(var(--gold-rgb),.65);outline-offset:2px}
 .pcard-img{width:66px;height:66px;border-radius:13px;overflow:hidden;flex:0 0 auto;background:var(--red)}
 .pcard-img img{width:100%;height:100%;object-fit:cover}
 .pcard-img.pcard-initial{display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--gold);background:rgba(var(--gold-rgb),.14)}
