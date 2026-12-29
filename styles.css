@@ -555,9 +555,9 @@ html[dir="rtl"] .pcard{padding:8px 8px 8px 14px}
 .pcard-body{display:flex;flex-direction:column;line-height:1.4;min-width:0}
 .pcard-body b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pcard-body small{color:var(--muted);font-size:12px}
-.pcard-imgonly{justify-content:center;padding:8px}
+.pcard-imgonly{justify-content:center;padding:8px;min-width:0;width:auto}
 .pcard-imgonly:hover{border-color:var(--line);background:rgba(var(--cream-rgb),.03);transform:none;cursor:default}
-.pcard-imgonly .pcard-img{width:78px;height:78px;border-radius:10px}
+.pcard-imgonly .pcard-img{width:96px;height:96px;border-radius:10px}
 .pcard.is-empty{opacity:.6;border-style:dashed;justify-content:center;color:var(--muted);font-size:14px}
 .strip-note{max-width:var(--max);margin:14px auto 0;padding:0 clamp(18px,4vw,52px);
   color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center}
