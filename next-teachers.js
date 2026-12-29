@@ -1,6 +1,7 @@
 /* Teachers KIRO is working with from the start of 2027.
    Add one object per teacher to the list below:
    { name: "الاسم", subject: "المادة", page: "https://facebook.com/...", img: "assets/img/people/xxx.webp" }
+   page is kept for the record only; the card itself is not a link.
    img is optional; without it the card shows the first letter in the gold tile.
    Order in the list is the order on the strip. */
 window.KIRO_NEXT_TEACHERS = [
@@ -8,10 +9,11 @@ window.KIRO_NEXT_TEACHERS = [
 
 (function () {
   function card(t, dup) {
-    var a = document.createElement('a');
+    /* a card, not a link: nothing on this strip sends anyone off to the
+       teacher's own page. page stays in the data as the source of the entry. */
+    var a = document.createElement('span');
     a.className = 'pcard';
-    if (t.page) { a.href = t.page; a.target = '_blank'; a.rel = 'noopener'; }
-    if (dup) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; }
+    if (dup) a.setAttribute('aria-hidden', 'true');
     var tile = document.createElement('span');
     tile.className = 'pcard-img';
     if (t.img) {
