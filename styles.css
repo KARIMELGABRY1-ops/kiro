@@ -551,6 +551,7 @@ html[dir="rtl"] .pcard{padding:8px 8px 8px 14px}
 .pcard:hover{border-color:rgba(var(--gold-rgb),.45);transform:translateY(-2px)}
 .pcard-img{width:66px;height:66px;border-radius:13px;overflow:hidden;flex:0 0 auto;background:var(--red)}
 .pcard-img img{width:100%;height:100%;object-fit:cover}
+.pcard-img.pcard-initial{display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--gold);background:rgba(var(--gold-rgb),.14)}
 .pcard-body{display:flex;flex-direction:column;line-height:1.4;min-width:0}
 .pcard-body b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pcard-body small{color:var(--muted);font-size:12px}
