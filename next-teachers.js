@@ -5,6 +5,24 @@
    img is optional; without it the card shows the first letter in the gold tile.
    Order in the list is the order on the strip. */
 window.KIRO_NEXT_TEACHERS = [
+  {
+    name: 'هيستوريا - Historia',
+    subject: 'مدرس',
+    page: 'https://www.facebook.com/profile.php?id=61595773037514',
+    img: 'assets/img/people/2027-historia.webp'
+  },
+  {
+    name: 'أ.حمدي علاء - Mr. Hamdy Alaa',
+    subject: 'لغة عربية',
+    page: 'https://www.facebook.com/a.hmdy.la.mr.hamdy.alaa',
+    img: 'assets/img/people/2027-hamdy-alaa.webp'
+  },
+  {
+    name: 'بالعربي كود - Bl3arabycode',
+    subject: 'برمجة',
+    page: 'https://www.facebook.com/profile.php?id=61594122833207',
+    img: 'assets/img/people/2027-bl3arabycode.webp'
+  }
 ];
 
 (function () {
