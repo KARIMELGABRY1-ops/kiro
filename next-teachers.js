@@ -7,7 +7,7 @@
 window.KIRO_NEXT_TEACHERS = [
   {
     name: 'هيستوريا - Historia',
-    subject: 'مدرس',
+    subject: 'تاريخ',
     page: 'https://www.facebook.com/profile.php?id=61595773037514',
     img: 'assets/img/people/2027-historia.webp'
   },
