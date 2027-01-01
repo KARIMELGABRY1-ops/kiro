@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /kiro/login.html
+Disallow: /kiro/signup.html
+Disallow: /kiro/account.html
 
 Sitemap: https://karimelgabry1-ops.github.io/kiro/sitemap.xml

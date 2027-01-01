@@ -1,0 +1,21 @@
+/* KIRO upgrade layer — sticky mobile CTA, back-to-top, skip link.
+   Sits on top of styles.css and uses its tokens only. */
+
+/* skip to content (keyboard users) */
+.skip-link{position:absolute;inset-inline-start:-999px;top:10px;z-index:300;background:var(--gold);color:var(--burgundy);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
+.skip-link:focus{inset-inline-start:12px}
+
+/* back-to-top: appears after scrolling, mobile only */
+.k-top{position:fixed;inset-inline-end:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:95;width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--gold-rgb),.45);background:var(--ink);color:var(--gold);display:none;place-items:center;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.k-top.on{opacity:1;transform:none;pointer-events:auto}
+.k-top:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* sticky WhatsApp CTA bar: mobile only */
+.k-sticky{position:fixed;inset-inline:0;bottom:0;z-index:94;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--ink);border-top:1px solid rgba(var(--gold-rgb),.25);box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.k-sticky .btn{flex:1;justify-content:center;padding-block:12px}
+
+@media (max-width:719px){
+  .k-sticky{display:flex}
+  .k-top{display:grid}
+  body{padding-bottom:78px}
+}
